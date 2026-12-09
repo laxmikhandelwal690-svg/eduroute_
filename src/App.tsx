@@ -78,7 +78,8 @@ const PageLoader = () => (
   </div>
 );
 
-const PREVIEW_ENTRY_PATHS = new Set(['/', '/login', '/signin', '/sign-in', '/signup', '/sign-up', '/register', '/verify-otp', '/verify-college']);
+// Leave the landing page visible in preview. Clicking any auth entry skips the form and opens the app.
+const PREVIEW_ENTRY_PATHS = new Set(['/login', '/signin', '/sign-in', '/signup', '/sign-up', '/register', '/verify-otp', '/verify-college']);
 
 function PreviewAutoSignInGate({ children }: { children: ReactNode }) {
   const location = useLocation();
