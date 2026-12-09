@@ -24,6 +24,7 @@ const HERO_VIDEO_LOCAL = '/videos/hero-coding.mp4';
 /** Real nav links */
 const NAV = [
   { label: 'Home', href: '#home' },
+  { label: 'Choose Path', href: '/explore' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Roadmaps', href: '/roadmaps' },
   { label: 'Internships', href: '/internships' },
@@ -67,6 +68,7 @@ const JOURNEY = [
 
 const QUICK_LINKS = [
   { label: 'Home', href: '#home' },
+  { label: 'Choose Path', href: '/explore' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Roadmaps', href: '/roadmaps' },
   { label: 'Internships', href: '/internships' },

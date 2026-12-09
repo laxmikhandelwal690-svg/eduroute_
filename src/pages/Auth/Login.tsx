@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Lock,
@@ -48,8 +48,13 @@ const ROLE_OPTIONS: { id: UserRole; label: string; icon: typeof GraduationCap }[
 
 export const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isDark } = useTheme();
-  const [role, setRole] = useState<UserRole>('student');
+  // Role pre-selected when arriving from /explore/college via router state
+  const presetRole = (location.state as { role?: UserRole } | null)?.role;
+  const [role, setRole] = useState<UserRole>(
+    presetRole && ROLE_OPTIONS.some((opt) => opt.id === presetRole) ? presetRole : 'student',
+  );
   const [error, setError] = useState('');
   const [socialMsg, setSocialMsg] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);

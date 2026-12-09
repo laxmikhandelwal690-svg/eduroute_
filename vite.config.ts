@@ -16,4 +16,9 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  server: {
+    host: true,
+    // Allow dev-server access through the Arena preview host.
+    allowedHosts: true,
+  },
 });

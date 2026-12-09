@@ -135,6 +135,15 @@ const CollegeLayout = lazy(() =>
 const PlacementDashboard = lazy(() =>
   import('./pages/Admin/PlacementDashboard').then((module) => ({ default: module.PlacementDashboard })),
 );
+const PortalSelect = lazy(() =>
+  import('./pages/Portal/PortalSelect').then((module) => ({ default: module.PortalSelect })),
+);
+const KidClasses = lazy(() =>
+  import('./pages/Portal/KidClasses').then((module) => ({ default: module.KidClasses })),
+);
+const CollegeRoles = lazy(() =>
+  import('./pages/Portal/CollegeRoles').then((module) => ({ default: module.CollegeRoles })),
+);
 
 const DASHBOARD_ROUTES = [
   '/dashboard',
@@ -197,6 +206,9 @@ export function App() {
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/explore" element={<PortalSelect />} />
+          <Route path="/explore/kid" element={<KidClasses />} />
+          <Route path="/explore/college" element={<CollegeRoles />} />
           <Route path="/signup" element={<PublicOnlyRoute><Signup /></PublicOnlyRoute>} />
           <Route path="/sign-up" element={<Navigate to="/signup" replace />} />
           <Route path="/register" element={<Navigate to="/signup" replace />} />
