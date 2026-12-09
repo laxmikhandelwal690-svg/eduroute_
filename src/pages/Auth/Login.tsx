@@ -19,6 +19,7 @@ import { apiRoleLogin } from '../../utils/authApi';
 import { saveAuthSession, type UserRole } from '../../utils/rbacAuth';
 import { setAdminSession, validateAdminPassword } from '../../utils/adminSession';
 import { isAuthDbConfigError, localDemoLogin } from '../../utils/localDemoAuth';
+import { isKidStudent } from '../../utils/studentPrefs';
 import { handleSocialAuth } from '../../utils/socialAuth';
 import { INDUSTRY_DEMO_CREDENTIALS } from '../../utils/industryStore';
 import { FACULTY_DEMO_CREDENTIALS } from '../../utils/facultyStore';
@@ -88,6 +89,9 @@ export const Login = () => {
     else if (userRole === 'industry') navigate('/industry', { replace: true });
     else if (userRole === 'college') navigate('/college/placements', { replace: true });
     else if (userRole === 'faculty') navigate('/faculty', { replace: true });
+    // Kid students (Nursery → Class 12) get their own experience;
+    // everyone else keeps the original dashboard.
+    else if (isKidStudent()) navigate('/kid/dashboard', { replace: true });
     else navigate('/dashboard', { replace: true });
   };
 

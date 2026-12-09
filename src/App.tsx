@@ -2,6 +2,7 @@ import { Suspense, lazy, type ReactElement } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { isAdminSessionActive } from './utils/adminSession';
 import { getAuthUser, isAuthenticated } from './utils/rbacAuth';
+import { isKidStudent } from './utils/studentPrefs';
 import { ThemeToggle } from './components/ThemeToggle';
 
 const ProtectedRoute = ({ children }: { children: ReactElement }) => {
@@ -77,8 +78,23 @@ const PageLoader = () => (
   </div>
 );
 
+/* Kid section (Nursery → Class 12) — completely separate from college */
+const KidRoute = ({ children }: { children: ReactElement }) => {
+  if (!isKidStudent()) return <Navigate to="/dashboard" replace />;
+  return children;
+};
+
+const KidAwareDashboard = () => {
+  if (isKidStudent()) return <Navigate to="/kid/dashboard" replace />;
+  return <Dashboard />;
+};
+
 const LandingPage = lazy(() => import('./pages/LandingPage').then((module) => ({ default: module.LandingPage })));
 const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
+const KidLayout = lazy(() => import('./layouts/KidLayout').then((module) => ({ default: module.KidLayout })));
+const KidDashboard = lazy(() => import('./pages/Kid/KidDashboard').then((module) => ({ default: module.KidDashboard })));
+const KidLearn = lazy(() => import('./pages/Kid/KidLearn').then((module) => ({ default: module.KidLearn })));
+const KidVideos = lazy(() => import('./pages/Kid/KidVideos').then((module) => ({ default: module.KidVideos })));
 const MyCourses = lazy(() => import('./pages/MyCourses').then((module) => ({ default: module.MyCourses })));
 const BrowseCourses = lazy(() => import('./pages/BrowseCourses').then((module) => ({ default: module.BrowseCourses })));
 const CourseDetails = lazy(() => import('./pages/CourseDetails').then((module) => ({ default: module.CourseDetails })));
@@ -147,6 +163,7 @@ const CollegeRoles = lazy(() =>
 
 const DASHBOARD_ROUTES = [
   '/dashboard',
+  '/kid',
   '/courses',
   '/browse',
   '/paths',
@@ -270,7 +287,7 @@ export function App() {
           </Route>
 
           <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
-            <Route path="/dashboard" element={<RoleRoute role="student"><Dashboard /></RoleRoute>} />
+            <Route path="/dashboard" element={<RoleRoute role="student"><KidAwareDashboard /></RoleRoute>} />
             <Route path="/courses" element={<RoleRoute role="student"><MyCourses /></RoleRoute>} />
             <Route path="/browse" element={<RoleRoute role="student"><BrowseCourses /></RoleRoute>} />
             <Route path="/course/:id" element={<RoleRoute role="student"><CourseDetails /></RoleRoute>} />
@@ -293,6 +310,14 @@ export function App() {
             <Route path="/profile" element={<RoleRoute role="student"><ProfileDashboard /></RoleRoute>} />
             <Route path="/skill-profile" element={<RoleRoute role="student"><SkillProfile /></RoleRoute>} />
             <Route path="/portfolio" element={<RoleRoute role="student"><DigitalPortfolio /></RoleRoute>} />
+          </Route>
+
+          {/* ===== Kid section: own layout, own nav, own dashboards ===== */}
+          <Route element={<ProtectedRoute><KidRoute><KidLayout /></KidRoute></ProtectedRoute>}>
+            <Route path="/kid" element={<Navigate to="/kid/dashboard" replace />} />
+            <Route path="/kid/dashboard" element={<KidDashboard />} />
+            <Route path="/kid/learn" element={<KidLearn />} />
+            <Route path="/kid/videos" element={<KidVideos />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

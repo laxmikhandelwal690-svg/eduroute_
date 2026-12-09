@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 
@@ -7,6 +7,7 @@ import { apiRegisterUser } from '../../utils/authApi';
 import { saveAuthSession } from '../../utils/rbacAuth';
 import { parseGoogleCredential, saveUserProfile } from '../../utils/userProfile';
 import { isAuthDbConfigError, localDemoRegister } from '../../utils/localDemoAuth';
+import { saveStudentPrefs } from '../../utils/studentPrefs';
 import { handleSocialAuth } from '../../utils/socialAuth';
 import { ThemeToggle } from '../../components/ThemeToggle';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -45,7 +46,11 @@ const validateForm = (formData: SignupForm): FormErrors => {
 
 export const Signup = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isDark } = useTheme();
+  // Kid flow: /explore/kid passes the chosen class (Nursery → Class 12).
+  // College signups arrive without it and keep the original flow untouched.
+  const kidClassLevel = (location.state as { classLevel?: string } | null)?.classLevel?.trim() || '';
   const [formData, setFormData] = useState<SignupForm>({ name: '', email: '', password: '' });
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [apiError, setApiError] = useState<string | null>(null);
@@ -95,7 +100,12 @@ export const Signup = () => {
               role: 'student',
               verificationStatus: 'pending',
             });
-            goToCollegeIdUpload();
+            if (kidClassLevel) {
+              saveStudentPrefs(kidClassLevel);
+              navigate('/kid/dashboard', { replace: true });
+            } else {
+              goToCollegeIdUpload();
+            }
           },
         });
         googleButtonRef.current.innerHTML = '';
@@ -162,7 +172,14 @@ export const Signup = () => {
         role: 'student',
         verificationStatus: user.verificationStatus || 'pending',
       });
-      goToCollegeIdUpload();
+      if (kidClassLevel) {
+        // Kid signup: remember the class, skip college verification,
+        // and land in the age-appropriate kid experience.
+        saveStudentPrefs(kidClassLevel);
+        navigate('/kid/dashboard', { replace: true });
+      } else {
+        goToCollegeIdUpload();
+      }
     } catch (error) {
       setApiError(error instanceof Error ? error.message : 'Signup failed.');
     } finally {
@@ -196,12 +213,18 @@ export const Signup = () => {
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-88px)] max-w-6xl flex-col items-center gap-10 px-4 pb-12 pt-4 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-10">
         <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} className="hidden max-w-lg flex-1 lg:block">
-          <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.2em] ${isDark ? 'text-violet-300/90' : 'text-violet-600'}`}>Your education · Your path · Your future</p>
+          <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.2em] ${isDark ? 'text-violet-300/90' : 'text-violet-600'}`}>{kidClassLevel ? 'Play · Learn · Grow' : 'Your education · Your path · Your future'}</p>
           <h1 className={`text-4xl font-black leading-tight md:text-5xl ${isDark ? 'text-white' : 'text-slate-900'}`}>
-            Join <span className="bg-gradient-to-r from-violet-500 to-indigo-500 bg-clip-text text-transparent">EduRoute</span>
+            {kidClassLevel ? (
+              <>Join <span className="bg-gradient-to-r from-violet-500 to-indigo-500 bg-clip-text text-transparent">EduRoute</span> Kids</>
+            ) : (
+              <>Join <span className="bg-gradient-to-r from-violet-500 to-indigo-500 bg-clip-text text-transparent">EduRoute</span></>
+            )}
           </h1>
           <p className={`mt-4 text-base leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-            Create your account, verify your college ID, and start building skills and applying to internships.
+            {kidClassLevel
+              ? `Create your ${kidClassLevel} account and jump into a personal learning playground — videos, stories, quizzes, rewards and more.`
+              : 'Create your account, verify your college ID, and start building skills and applying to internships.'}
           </p>
         </motion.div>
 
@@ -211,8 +234,17 @@ export const Signup = () => {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-black text-white">E</div>
               <span className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>EDUROUTE</span>
             </div>
-            <h2 className={`text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>Create account</h2>
-            <p className={`mt-1 text-sm ${muted}`}>Start your learning journey today</p>
+            <h2 className={`text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              Create account
+              {kidClassLevel && (
+                <span className="ml-2 align-middle rounded-full bg-violet-100 px-2.5 py-1 text-xs font-black text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
+                  🧸 {kidClassLevel}
+                </span>
+              )}
+            </h2>
+            <p className={`mt-1 text-sm ${muted}`}>
+              {kidClassLevel ? 'Your learning adventure starts here' : 'Start your learning journey today'}
+            </p>
 
             <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
               <div>
