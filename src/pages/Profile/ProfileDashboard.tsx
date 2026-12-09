@@ -9,6 +9,7 @@ import {
   Trophy,
   Info,
   ArrowRight,
+  GraduationCap,
 } from 'lucide-react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import { getProfileDashboardData } from '../../services/profileDashboardApi';
@@ -176,6 +177,12 @@ export const ProfileDashboard = () => {
               </div>
             </div>
             <div className="flex flex-wrap gap-3">
+              <Link
+                to="/class-selection"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-elevated)] px-5 py-3 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--accent)]"
+              >
+                <GraduationCap className="h-4 w-4" /> Learning profile
+              </Link>
               <Link
                 to="/skill-profile"
                 className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-default)] bg-[var(--accent-soft)] px-5 py-3 text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent-muted)]"

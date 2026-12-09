@@ -79,6 +79,8 @@ const PageLoader = () => (
 
 const LandingPage = lazy(() => import('./pages/LandingPage').then((module) => ({ default: module.LandingPage })));
 const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
+const LegacyDashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.LegacyDashboard })));
+const ClassSelection = lazy(() => import('./pages/ClassSelection').then((module) => ({ default: module.ClassSelection })));
 const MyCourses = lazy(() => import('./pages/MyCourses').then((module) => ({ default: module.MyCourses })));
 const BrowseCourses = lazy(() => import('./pages/BrowseCourses').then((module) => ({ default: module.BrowseCourses })));
 const CourseDetails = lazy(() => import('./pages/CourseDetails').then((module) => ({ default: module.CourseDetails })));
@@ -138,6 +140,8 @@ const PlacementDashboard = lazy(() =>
 
 const DASHBOARD_ROUTES = [
   '/dashboard',
+  '/career-dashboard',
+  '/class-selection',
   '/courses',
   '/browse',
   '/paths',
@@ -257,8 +261,11 @@ export function App() {
             <Route path="/admin/settings" element={<AdminDashboard />} />
           </Route>
 
+          <Route path="/class-selection" element={<ProtectedRoute><RoleRoute role="student"><ClassSelection /></RoleRoute></ProtectedRoute>} />
+
           <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
             <Route path="/dashboard" element={<RoleRoute role="student"><Dashboard /></RoleRoute>} />
+            <Route path="/career-dashboard" element={<RoleRoute role="student"><LegacyDashboard /></RoleRoute>} />
             <Route path="/courses" element={<RoleRoute role="student"><MyCourses /></RoleRoute>} />
             <Route path="/browse" element={<RoleRoute role="student"><BrowseCourses /></RoleRoute>} />
             <Route path="/course/:id" element={<RoleRoute role="student"><CourseDetails /></RoleRoute>} />

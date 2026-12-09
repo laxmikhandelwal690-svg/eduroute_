@@ -33,6 +33,7 @@ import {
   saveActiveMessages,
 } from '../utils/buddyConversations';
 import { buildBuddyOnboardingContext } from '../utils/onboardingStore';
+import { getBuddyLearningContext, getLearningBand, isPersonalInfoPrompt, needsYoungLearnerPrivacyGuard, readStudentPreferences } from '../data/classLearning';
 
 type ChatMsg = { id: number; role: 'user' | 'ai'; text: string };
 type PanelView = 'home' | 'chat';
@@ -141,6 +142,11 @@ export function FloatingBuddyWidget() {
   const navigate = useNavigate();
   const user = getAuthUser();
   const userId = user?.id || 'demo-student-101';
+  const studentLearningProfile = readStudentPreferences();
+  const learningBand = getLearningBand(studentLearningProfile?.className);
+  const quickActions = learningBand === 'play' || learningBand === 'adventure' || learningBand === 'explorer'
+    ? QUICK.filter((item) => !['/roadmaps', '/skill-profile', '/internships', '/events', '/cv-builder'].includes(item.path))
+    : QUICK;
   const hideOnBuddy = location.pathname.startsWith('/buddy');
 
   const [open, setOpen] = useState(false);
@@ -243,12 +249,16 @@ export function FloatingBuddyWidget() {
       persistSharedMessages(userId, next);
       return next;
     });
+    if (needsYoungLearnerPrivacyGuard(studentLearningProfile) && isPersonalInfoPrompt(q)) {
+      const notice: ChatMsg = { id: Date.now() + 1, role: 'ai', text: 'Let’s keep private details safe. Please ask a grown-up before sharing personal information. Want to learn about a subject instead?' };
+      setMessages((m) => { const next = [...m, notice]; persistSharedMessages(userId, next); return next; });
+      return;
+    }
     setTyping(true);
     try {
       const onboard = buildBuddyOnboardingContext();
-      const messageWithContext = onboard.summary
-        ? `[Student profile] ${onboard.summary}\n\n${q}`
-        : q;
+      const learningContext = getBuddyLearningContext(readStudentPreferences());
+      const messageWithContext = `${learningContext}${onboard.summary ? `[Student profile] ${onboard.summary}\\n` : ''}${q}`;
       const res = await sendBuddyMessage({
         userId,
         message: messageWithContext,
@@ -361,7 +371,7 @@ export function FloatingBuddyWidget() {
             {view === 'home' && (
               <div className="rounded-2xl border border-white/70 bg-white/70 p-3 shadow-sm backdrop-blur-sm dark:border-slate-700/60 dark:bg-slate-900/70">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {QUICK.map((item) => (
+                  {quickActions.map((item) => (
                     <button
                       key={item.label}
                       type="button"

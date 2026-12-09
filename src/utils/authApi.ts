@@ -139,6 +139,13 @@ export const apiVerifyOtp = async (payload: { email: string; otp: string }) =>
     body: JSON.stringify(payload),
   });
 
+export const apiGetStudentLearningProfile = () => apiRequest<{ data: Record<string, unknown> | null }>('/student/learning-profile');
+export const apiSaveStudentLearningProfile = (profile: Record<string, unknown>) =>
+  apiRequest<{ data: Record<string, unknown> }>('/student/learning-profile', {
+    method: 'PUT',
+    body: JSON.stringify(profile),
+  });
+
 export const apiGetCourses = () => apiRequest<{ data: any[] }>('/courses');
 export const apiGetProfileDashboard = () => apiRequest<{ data: any }>('/profile/dashboard');
 export const apiGetProblemSubmissions = () =>

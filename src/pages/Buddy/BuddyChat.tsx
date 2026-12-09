@@ -13,6 +13,7 @@ import {
 } from '../../utils/buddyConversations';
 import { buildBuddyOnboardingContext } from '../../utils/onboardingStore';
 import { BuddyChatView } from './BuddyChatView';
+import { getBuddyLearningContext, isPersonalInfoPrompt, needsYoungLearnerPrivacyGuard, readStudentPreferences } from '../../data/classLearning';
 
 const timestamp = () =>
   new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -506,14 +507,20 @@ export const BuddyChat = () => {
     inputLatest.current = '';
     const userMsg: BuddyMessage = { id: Date.now(), role: 'user', text, timestamp: timestamp() };
     setMessages((prev) => [...prev, userMsg]);
+    const studentLearningProfile = readStudentPreferences();
+    if (needsYoungLearnerPrivacyGuard(studentLearningProfile) && isPersonalInfoPrompt(text)) {
+      const privacyReply = 'Let’s keep private details safe. Please ask a grown-up before sharing personal information. Want to learn about a subject instead?';
+      setMessages((prev) => [...prev, { id: Date.now() + 1, role: 'ai', text: privacyReply, timestamp: timestamp() }]);
+      return;
+    }
     setIsTyping(true);
     try {
       const onboard = buildBuddyOnboardingContext();
       const response = await sendBuddyMessage({
         userId: currentUserId,
-        message: text,
+        message: `${getBuddyLearningContext(readStudentPreferences())}${onboard?.summary ? `[Learning profile: ${onboard.summary}]\\n` : ''}${text}`,
         language,
-        onboardingContext: onboard || undefined,
+        context: { missingSkills: onboard?.missingSkills || [] },
       });
       const replyText = String(response?.reply ?? '').trim() || 'I could not generate a reply. Please try again.';
       setMessages((prev) => [

@@ -21,6 +21,7 @@ import {
   FolderOpen,
   FileText,
   Bell,
+  GraduationCap,
   type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -28,6 +29,7 @@ import { ThemeToggle } from '../components/ThemeToggle';
 import { FloatingBuddyWidget } from '../components/FloatingBuddyWidget';
 import { GlobalSearch } from '../components/GlobalSearch';
 import { EduRouteLogo } from '../components/EduRouteLogo';
+import { getLearningBand, readStudentPreferences } from '../data/classLearning';
 
 type NavItem = { name: string; path: string; icon: LucideIcon };
 type NavGroup = { label: string; items: NavItem[] };
@@ -37,6 +39,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Learn',
     items: [
       { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+      { name: 'Class & subjects', path: '/class-selection', icon: GraduationCap },
       { name: 'Roadmaps', path: '/roadmaps', icon: Map },
       { name: 'Assessments', path: '/assessments', icon: ClipboardCheck },
       { name: 'AI Buddy', path: '/buddy', icon: MessageSquare },
@@ -45,6 +48,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Career',
     items: [
+      { name: 'Career & skills hub', path: '/career-dashboard', icon: LayoutDashboard },
       { name: 'Internships', path: '/internships', icon: Briefcase },
       { name: 'Certifications', path: '/certifications', icon: Award },
       { name: 'CV Builder', path: '/cv-builder', icon: FileText },
@@ -61,8 +65,6 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
 ];
-
-const FLAT_NAV = NAV_GROUPS.flatMap((g) => g.items);
 
 const SIDEBAR_KEY = 'eduroute-sidebar-collapsed';
 
@@ -100,6 +102,22 @@ export const MainLayout = () => {
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState(SAMPLE_NOTIFICATIONS);
   const notifRef = useRef<HTMLDivElement>(null);
+  const learningProfile = readStudentPreferences();
+  const learningBand = getLearningBand(learningProfile?.className);
+  const studentMode = learningBand === 'play' || learningBand === 'adventure' || learningBand === 'explorer';
+  const ageManagedMode = studentMode || learningBand === 'board';
+  const visibleGroups: NavGroup[] = ageManagedMode
+    ? NAV_GROUPS.map((group) => ({
+        ...group,
+        items: group.items.filter((item) => {
+          if (studentMode && ['/career-dashboard', '/internships', '/certifications', '/cv-builder', '/portfolio', '/events'].includes(item.path)) return false;
+          if (learningBand === 'board' && ['/career-dashboard', '/internships', '/cv-builder', '/portfolio', '/events'].includes(item.path)) return false;
+          if (learningBand === 'play') return ['/dashboard', '/class-selection', '/assessments', '/buddy', '/rewards'].includes(item.path);
+          return true;
+        }),
+      })).filter((group) => group.items.length > 0)
+    : NAV_GROUPS;
+  const visibleFlatNav = visibleGroups.flatMap((group) => group.items);
 
   const unreadCount = notifications.filter((n) => n.unread).length;
 
@@ -193,7 +211,7 @@ export const MainLayout = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className={`learning-shell learning-shell-${learningBand || 'default'} flex h-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]`}>
       <aside
         className={`er-sidebar !hidden lg:!flex shrink-0 transition-[width] duration-300 ease-out ${
           collapsed ? '!w-[72px]' : ''
@@ -230,8 +248,8 @@ export const MainLayout = () => {
 
         <nav className={`flex-1 overflow-y-auto py-2 ${collapsed ? 'px-2 space-y-0.5' : 'px-3 space-y-3'}`}>
           {collapsed
-            ? FLAT_NAV.map((item) => renderNavLink(item))
-            : NAV_GROUPS.map((group) => (
+            ? visibleFlatNav.map((item) => renderNavLink(item))
+            : visibleGroups.map((group) => (
                 <div key={group.label}>
                   <div className="mb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
                     {group.label}
@@ -409,7 +427,7 @@ export const MainLayout = () => {
               <GlobalSearch variant="full" />
             </div>
             <nav className="flex-1 overflow-y-auto px-3 space-y-3">
-              {NAV_GROUPS.map((group) => (
+              {visibleGroups.map((group) => (
                 <div key={group.label}>
                   <div className="mb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
                     {group.label}

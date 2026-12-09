@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { PersonalizedDashboard } from './PersonalizedDashboard';
+import { readStudentPreferences, syncStudentPreferences } from '../data/classLearning';
 import {
   CheckCircle2,
   Flame,
@@ -25,7 +27,7 @@ import {
   type InternshipApplication,
 } from '../utils/internshipApplications';
 
-export const Dashboard = () => {
+export const LegacyDashboard = () => {
   const currentUser = getCurrentUser();
   const firstName = getDisplayFirstName() || 'there';
   const enrolledCourses = COURSES.filter((c) => currentUser.enrolledCourses.includes(c.id)).slice(0, 2);
@@ -481,3 +483,20 @@ function RecommendCard({ course, badgeIndex }: { course: Course; badgeIndex: num
     </Link>
   );
 }
+
+/** Personalized entry point; the existing career/student dashboard remains available to adult learners. */
+export const Dashboard = () => {
+  const navigate = useNavigate();
+  const [profile, setProfile] = useState(readStudentPreferences);
+  const [syncing, setSyncing] = useState(true);
+  useEffect(() => {
+    let active = true;
+    void syncStudentPreferences().then((next) => { if (active) setProfile(next); }).finally(() => { if (active) setSyncing(false); });
+    const refresh = () => setProfile(readStudentPreferences());
+    window.addEventListener('eduroute:student-profile-updated', refresh);
+    return () => { active = false; window.removeEventListener('eduroute:student-profile-updated', refresh); };
+  }, []);
+  if (syncing && !profile) return <div className="flex min-h-[60vh] items-center justify-center text-sm font-semibold text-slate-500">Preparing your learning space…</div>;
+  if (!profile) return <Navigate to="/class-selection" replace />;
+  return <PersonalizedDashboard profile={profile} onChangeClass={() => navigate('/class-selection')} />;
+};
