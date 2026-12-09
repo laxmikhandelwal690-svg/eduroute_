@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { isArenaPreviewHost } from '../utils/localDemoAuth';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -14,7 +15,12 @@ export const AuthModal = ({ isOpen, onClose }: AuthModalProps) => {
 
   const handleSignup = () => {
     onClose();
-    navigate('/signup');
+    navigate(isArenaPreviewHost() ? '/dashboard' : '/signup');
+  };
+
+  const handleSignin = () => {
+    onClose();
+    navigate(isArenaPreviewHost() ? '/dashboard' : '/login');
   };
 
   return (
@@ -47,10 +53,7 @@ export const AuthModal = ({ isOpen, onClose }: AuthModalProps) => {
               Create Account
             </button>
             <button
-              onClick={() => {
-                onClose();
-                navigate('/login');
-              }}
+              onClick={handleSignin}
               className="w-full py-4 bg-white border border-slate-200 text-slate-900 rounded-2xl font-bold hover:bg-slate-50 transition-all"
             >
               Sign In
