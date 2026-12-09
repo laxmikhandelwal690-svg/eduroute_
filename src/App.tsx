@@ -1,7 +1,8 @@
-import { Suspense, lazy, type ReactElement } from 'react';
+import { Suspense, lazy, useEffect, useState, type ReactElement, type ReactNode } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { isAdminSessionActive } from './utils/adminSession';
-import { getAuthUser, isAuthenticated } from './utils/rbacAuth';
+import { getAuthUser, isAuthenticated, saveAuthSession } from './utils/rbacAuth';
+import { isArenaPreviewHost, localPreviewStudentLogin } from './utils/localDemoAuth';
 import { ThemeToggle } from './components/ThemeToggle';
 
 const ProtectedRoute = ({ children }: { children: ReactElement }) => {
@@ -76,6 +77,32 @@ const PageLoader = () => (
     <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent" />
   </div>
 );
+
+const PREVIEW_ENTRY_PATHS = new Set(['/', '/login', '/signin', '/sign-in', '/signup', '/sign-up', '/register', '/verify-otp', '/verify-college']);
+
+function PreviewAutoSignInGate({ children }: { children: ReactNode }) {
+  const location = useLocation();
+  const isPreview = isArenaPreviewHost();
+  const [ready, setReady] = useState(() => !isPreview || isAuthenticated());
+
+  useEffect(() => {
+    if (!isPreview) return;
+    try {
+      if (!isAuthenticated()) {
+        const demo = localPreviewStudentLogin();
+        saveAuthSession(demo.token, demo.user);
+      }
+    } catch {
+      // If browser storage is disabled, allow the normal login UI to explain the issue.
+    } finally {
+      setReady(true);
+    }
+  }, [isPreview]);
+
+  if (!ready) return <PageLoader />;
+  if (isPreview && PREVIEW_ENTRY_PATHS.has(location.pathname)) return <Navigate to="/dashboard" replace />;
+  return <>{children}</>;
+}
 
 const LandingPage = lazy(() => import('./pages/LandingPage').then((module) => ({ default: module.LandingPage })));
 const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
@@ -197,8 +224,10 @@ const GlobalThemeButton = () => {
 export function App() {
   return (
     <Router>
-      <GlobalThemeButton />
-      <Suspense fallback={<PageLoader />}>
+      <PreviewAutoSignInGate>
+        <>
+          <GlobalThemeButton />
+          <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/signup" element={<PublicOnlyRoute><Signup /></PublicOnlyRoute>} />
@@ -292,7 +321,9 @@ export function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Suspense>
+          </Suspense>
+        </>
+      </PreviewAutoSignInGate>
     </Router>
   );
 }
