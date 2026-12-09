@@ -1,5 +1,6 @@
 import { apiGetStudentLearningProfile, apiSaveStudentLearningProfile } from '../utils/authApi';
 import { getAuthToken } from '../utils/rbacAuth';
+import { isArenaPreviewHost } from '../utils/localDemoAuth';
 
 export type StudentClass = 'Nursery' | 'LKG' | 'UKG' | `Class ${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}`;
 export type LearningBand = 'play' | 'adventure' | 'explorer' | 'board' | 'senior';
@@ -88,7 +89,7 @@ export const readStudentPreferences = (): StudentPreferences | null => {
 /** Fetch the account-backed record when available; local storage remains the offline fallback. */
 export const syncStudentPreferences = async (): Promise<StudentPreferences | null> => {
   const local = readStudentPreferences();
-  if (!getAuthToken()) return local;
+  if (isArenaPreviewHost() || !getAuthToken()) return local;
   try {
     const response = await apiGetStudentLearningProfile();
     const remote = normalizeStudentPreferences(response.data);
@@ -109,7 +110,7 @@ export const syncStudentPreferences = async (): Promise<StudentPreferences | nul
 
 export const saveStudentPreferences = (profile: StudentPreferences) => {
   saveLocalPreferences(profile);
-  if (getAuthToken()) {
+  if (!isArenaPreviewHost() && getAuthToken()) {
     void apiSaveStudentLearningProfile(profile as unknown as Record<string, unknown>).catch(() => {
       /* locally saved copy remains available until server sync is restored */
     });
