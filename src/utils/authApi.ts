@@ -74,7 +74,7 @@ const parseResponseData = async <T>(response: Response): Promise<ApiResponse<T>>
 
   const rawText = await response.text();
   return {
-    success: response.ok,
+    success: false,
     error: sanitizeErrorMessage(rawText, response.status),
   } as ApiResponse<T>;
 };

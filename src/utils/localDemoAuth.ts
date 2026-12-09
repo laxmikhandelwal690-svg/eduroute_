@@ -42,6 +42,8 @@ export function isAuthDbConfigError(message: string | undefined): boolean {
   const m = message.toLowerCase();
   return (
     m.includes('auth database not configured') ||
+    m.includes('server returned an unexpected response') ||
+    m.includes('invalid json response') ||
     m.includes('mysql_url') ||
     m.includes('mysql_host') ||
     (m.includes('cannot reach auth') && m.includes('mysql')) ||
@@ -127,4 +129,27 @@ export function localDemoLogin(payload: {
     verificationStatus: account.verificationStatus,
   };
   return { token: `local-demo-${account.id}`, user };
+}
+
+/** Arena previews have no attached MySQL service by default. Keep this demo identity preview-only. */
+export const isArenaPreviewHost = () =>
+  typeof window !== 'undefined' && window.location.hostname.endsWith('.e2b.app');
+
+export function localPreviewStudentLogin(): { token: string; user: AuthUser } {
+  if (!isArenaPreviewHost()) throw new Error('Preview learner access is only enabled on Arena preview hosts.');
+  const email = 'preview.student@eduroute.demo';
+  const password = 'Learn2026!';
+  const accounts = readAccounts();
+  if (!accounts.some((account) => account.email === email)) {
+    accounts.push({
+      id: 'arena-preview-student',
+      name: 'Preview Learner',
+      email,
+      password,
+      role: 'student',
+      verificationStatus: 'verified',
+    });
+    writeAccounts(accounts);
+  }
+  return localDemoLogin({ email, password, role: 'student' });
 }

@@ -18,7 +18,7 @@ import {
 import { apiRoleLogin } from '../../utils/authApi';
 import { saveAuthSession, type UserRole } from '../../utils/rbacAuth';
 import { setAdminSession, validateAdminPassword } from '../../utils/adminSession';
-import { isAuthDbConfigError, localDemoLogin } from '../../utils/localDemoAuth';
+import { isArenaPreviewHost, isAuthDbConfigError, localDemoLogin, localPreviewStudentLogin } from '../../utils/localDemoAuth';
 import { handleSocialAuth } from '../../utils/socialAuth';
 import { INDUSTRY_DEMO_CREDENTIALS } from '../../utils/industryStore';
 import { FACULTY_DEMO_CREDENTIALS } from '../../utils/facultyStore';
@@ -84,6 +84,16 @@ export const Login = () => {
     else if (userRole === 'college') navigate('/college/placements', { replace: true });
     else if (userRole === 'faculty') navigate('/faculty', { replace: true });
     else navigate('/dashboard', { replace: true });
+  };
+
+  const enterPreviewAsLearner = () => {
+    try {
+      const demo = localPreviewStudentLogin();
+      saveAuthSession(demo.token, demo.user);
+      goHome('student');
+    } catch (previewError) {
+      setError(previewError instanceof Error ? previewError.message : 'Preview sign-in is unavailable.');
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -349,6 +359,16 @@ export const Login = () => {
                 {!isLoading && <ArrowRight className="h-4 w-4" />}
               </button>
             </form>
+
+            {isArenaPreviewHost() && role === 'student' && (
+              <div className="mt-4 rounded-2xl border border-indigo-200 bg-indigo-50/80 p-4 text-center">
+                <p className="text-xs font-semibold text-indigo-900">Preview environment · no school account needed</p>
+                <button type="button" onClick={enterPreviewAsLearner} className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700">
+                  Continue as preview learner <ArrowRight className="h-4 w-4" />
+                </button>
+                <p className="mt-2 text-[10px] text-indigo-700">Creates a local-only demo session in this browser.</p>
+              </div>
+            )}
 
             <div className="my-5 flex items-center gap-3">
               <div className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-slate-200'}`} />
