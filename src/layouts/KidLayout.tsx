@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   PlayCircle,
+  School,
   Sparkles,
   Target,
   Trophy,
@@ -40,6 +41,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     group: 'Learn',
     items: [
+      { to: '/kid/classes', label: 'Classes', icon: School },
       { to: '/kid/videos', label: 'Video Lessons', icon: PlayCircle },
       { to: '/kid/practice', label: 'Practice', icon: Target },
     ],
@@ -54,11 +56,11 @@ const NAV_GROUPS: NavGroup[] = [
 ];
 
 const MOBILE_ITEMS: NavItem[] = [
-  NAV_GROUPS[0].items[0],
-  NAV_GROUPS[0].items[1],
-  NAV_GROUPS[1].items[0],
-  NAV_GROUPS[2].items[0],
-  NAV_GROUPS[2].items[1],
+  NAV_GROUPS[0].items[0], // Dashboard
+  NAV_GROUPS[1].items[0], // Classes
+  NAV_GROUPS[1].items[1], // Videos
+  NAV_GROUPS[2].items[0], // Buddy
+  NAV_GROUPS[2].items[1], // Rewards
 ];
 
 export const KidLayout = () => {
