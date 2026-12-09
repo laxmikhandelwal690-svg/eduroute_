@@ -6,6 +6,7 @@ import {
   Briefcase,
   ClipboardCheck,
   Code2,
+  GraduationCap,
   Instagram,
   Mail,
   Map,
@@ -292,6 +293,12 @@ export const LandingPage = () => {
             >
               Contact
             </a>
+            <Link
+              to="/class-selection"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 transition hover:border-amber-300 hover:bg-amber-100 sm:px-4 sm:text-sm"
+            >
+              <GraduationCap className="h-4 w-4" /> Junior learning
+            </Link>
             <button
               type="button"
               onClick={() => setIsAuthOpen(true)}

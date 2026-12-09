@@ -497,6 +497,6 @@ export const Dashboard = () => {
     return () => { active = false; window.removeEventListener('eduroute:student-profile-updated', refresh); };
   }, []);
   if (syncing && !profile) return <div className="flex min-h-[60vh] items-center justify-center text-sm font-semibold text-slate-500">Preparing your learning space…</div>;
-  if (!profile) return <Navigate to="/class-selection" replace />;
+  if (!profile) return <Navigate to="/career-dashboard" replace />;
   return <PersonalizedDashboard profile={profile} onChangeClass={() => navigate('/class-selection')} />;
 };

@@ -41,7 +41,7 @@ const LOCAL_STAFF = {
 const ROLE_OPTIONS: { id: UserRole; label: string; icon: typeof GraduationCap }[] = [
   { id: 'student', label: 'Student', icon: GraduationCap },
   { id: 'faculty', label: 'Faculty', icon: BookOpen },
-  { id: 'industry', label: 'Industry', icon: Briefcase },
+  { id: 'industry', label: 'Industry / Company', icon: Briefcase },
   { id: 'college', label: 'College', icon: Building2 },
   { id: 'admin', label: 'Staff', icon: UserCog },
 ];
@@ -83,7 +83,7 @@ export const Login = () => {
     else if (userRole === 'industry') navigate('/industry', { replace: true });
     else if (userRole === 'college') navigate('/college/placements', { replace: true });
     else if (userRole === 'faculty') navigate('/faculty', { replace: true });
-    else navigate('/dashboard', { replace: true });
+    else navigate('/career-dashboard', { replace: true });
   };
 
   const enterPreviewAsLearner = () => {
@@ -103,10 +103,22 @@ export const Login = () => {
     setUsedDemoMode(false);
     if (isAuthBypassEnabled()) {
       try {
-        const demo = localBypassStudentLogin();
-        saveAuthSession(demo.token, demo.user);
+        if (role === 'student') {
+          const demo = localBypassStudentLogin();
+          saveAuthSession(demo.token, demo.user);
+        } else {
+          const bypassUser = {
+            id: `test-${role}`,
+            name: `Test ${role.charAt(0).toUpperCase()}${role.slice(1)}`,
+            email: `${role}@eduroute.test`,
+            role,
+            verificationStatus: 'verified',
+          };
+          saveAuthSession(`test-session-${role}`, bypassUser);
+          if (role === 'admin') setAdminSession(true);
+        }
         setUsedDemoMode(true);
-        goHome('student');
+        goHome(role);
       } catch (bypassError) {
         setError(bypassError instanceof Error ? bypassError.message : 'Unable to enter the test session.');
       } finally {

@@ -39,7 +39,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Learn',
     items: [
       { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-      { name: 'Class & subjects', path: '/class-selection', icon: GraduationCap },
+      { name: 'Junior learning', path: '/class-selection', icon: GraduationCap },
       { name: 'Roadmaps', path: '/roadmaps', icon: Map },
       { name: 'Assessments', path: '/assessments', icon: ClipboardCheck },
       { name: 'AI Buddy', path: '/buddy', icon: MessageSquare },
@@ -106,7 +106,7 @@ export const MainLayout = () => {
   const learningBand = getLearningBand(learningProfile?.className);
   const studentMode = learningBand === 'play' || learningBand === 'adventure' || learningBand === 'explorer';
   const ageManagedMode = studentMode || learningBand === 'board';
-  const visibleGroups: NavGroup[] = ageManagedMode
+  let visibleGroups: NavGroup[] = ageManagedMode
     ? NAV_GROUPS.map((group) => ({
         ...group,
         items: group.items.filter((item) => {
@@ -117,6 +117,14 @@ export const MainLayout = () => {
         }),
       })).filter((group) => group.items.length > 0)
     : NAV_GROUPS;
+  if (!learningProfile) {
+    visibleGroups = visibleGroups.map((group) => ({
+      ...group,
+      items: group.items.map((item) => item.path === '/dashboard'
+        ? { ...item, name: 'Career dashboard', path: '/career-dashboard' }
+        : item),
+    }));
+  }
   const visibleFlatNav = visibleGroups.flatMap((group) => group.items);
 
   const unreadCount = notifications.filter((n) => n.unread).length;

@@ -128,7 +128,7 @@ export const Signup = () => {
       try {
         const demo = localBypassStudentLogin();
         saveAuthSession(demo.token, demo.user);
-        navigate('/dashboard', { replace: true });
+        navigate('/career-dashboard', { replace: true });
       } catch (bypassError) {
         setApiError(bypassError instanceof Error ? bypassError.message : 'Unable to enter the test session.');
       }
