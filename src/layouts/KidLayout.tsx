@@ -3,10 +3,13 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   BookOpen,
+  Bot,
   LayoutDashboard,
   LogOut,
   PlayCircle,
   Sparkles,
+  Target,
+  Trophy,
 } from 'lucide-react';
 
 import { cn } from '../utils/cn';
@@ -14,6 +17,7 @@ import { getStudentPrefs, isKidStudent } from '../utils/studentPrefs';
 import { ageGroupForClass } from '../design/ageGroups';
 import { clearAuthSession } from '../utils/rbacAuth';
 import { getDisplayFirstName } from '../utils/userProfile';
+import { readKidRewards } from '../utils/kidRewards';
 import { ThemeToggle } from '../components/ThemeToggle';
 
 /**
@@ -34,8 +38,18 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    group: 'Watch',
-    items: [{ to: '/kid/videos', label: 'Video Lessons', icon: PlayCircle }],
+    group: 'Learn',
+    items: [
+      { to: '/kid/videos', label: 'Video Lessons', icon: PlayCircle },
+      { to: '/kid/practice', label: 'Practice', icon: Target },
+    ],
+  },
+  {
+    group: 'Friends',
+    items: [
+      { to: '/kid/buddy', label: 'Buddy Chat', icon: Bot },
+      { to: '/kid/rewards', label: 'Rewards', icon: Trophy },
+    ],
   },
 ];
 
@@ -43,6 +57,8 @@ const MOBILE_ITEMS: NavItem[] = [
   NAV_GROUPS[0].items[0],
   NAV_GROUPS[0].items[1],
   NAV_GROUPS[1].items[0],
+  NAV_GROUPS[2].items[0],
+  NAV_GROUPS[2].items[1],
 ];
 
 export const KidLayout = () => {
@@ -55,6 +71,7 @@ export const KidLayout = () => {
   const prefs = isKidStudent() ? getStudentPrefs() : null;
   const group = ageGroupForClass(prefs?.classLevel);
   const cozy = group.navDensity === 'cozy';
+  const rewards = readKidRewards();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -132,16 +149,26 @@ export const KidLayout = () => {
 
       {/* Class badge + logout */}
       <div className="border-t border-slate-200/80 p-3 dark:border-white/10">
-        <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2.5 dark:bg-white/5">
-          <div className="min-w-0">
-            <p className="truncate text-xs font-bold text-slate-500 dark:text-slate-400">
-              {prefs?.classLevel || 'Student'}
-            </p>
-            <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">
-              {getDisplayFirstName()}
-            </p>
+        <div className="mb-2 rounded-xl bg-white/80 px-3 py-2.5 dark:bg-white/5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-bold text-slate-500 dark:text-slate-400">
+                {prefs?.classLevel || 'Student'}
+              </p>
+              <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">
+                {getDisplayFirstName()}
+              </p>
+            </div>
+            <ThemeToggle />
           </div>
-          <ThemeToggle />
+          <div className="mt-2 flex items-center gap-3 text-[11px] font-black text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1" aria-label={`${rewards.stars} stars`}>
+              ⭐ {rewards.stars}
+            </span>
+            <span className="inline-flex items-center gap-1" aria-label={`Streak ${rewards.streak} days`}>
+              🔥 {rewards.streak}
+            </span>
+          </div>
         </div>
         <button
           type="button"

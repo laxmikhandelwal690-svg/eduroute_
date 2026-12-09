@@ -95,6 +95,9 @@ const KidLayout = lazy(() => import('./layouts/KidLayout').then((module) => ({ d
 const KidDashboard = lazy(() => import('./pages/Kid/KidDashboard').then((module) => ({ default: module.KidDashboard })));
 const KidLearn = lazy(() => import('./pages/Kid/KidLearn').then((module) => ({ default: module.KidLearn })));
 const KidVideos = lazy(() => import('./pages/Kid/KidVideos').then((module) => ({ default: module.KidVideos })));
+const KidPractice = lazy(() => import('./pages/Kid/KidPractice').then((module) => ({ default: module.KidPractice })));
+const KidBuddy = lazy(() => import('./pages/Kid/KidBuddy').then((module) => ({ default: module.KidBuddy })));
+const KidRewards = lazy(() => import('./pages/Kid/KidRewards').then((module) => ({ default: module.KidRewards })));
 const MyCourses = lazy(() => import('./pages/MyCourses').then((module) => ({ default: module.MyCourses })));
 const BrowseCourses = lazy(() => import('./pages/BrowseCourses').then((module) => ({ default: module.BrowseCourses })));
 const CourseDetails = lazy(() => import('./pages/CourseDetails').then((module) => ({ default: module.CourseDetails })));
@@ -318,6 +321,9 @@ export function App() {
             <Route path="/kid/dashboard" element={<KidDashboard />} />
             <Route path="/kid/learn" element={<KidLearn />} />
             <Route path="/kid/videos" element={<KidVideos />} />
+            <Route path="/kid/practice" element={<KidPractice />} />
+            <Route path="/kid/buddy" element={<KidBuddy />} />
+            <Route path="/kid/rewards" element={<KidRewards />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

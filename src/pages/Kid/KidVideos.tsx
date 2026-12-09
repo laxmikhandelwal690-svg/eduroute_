@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Clock, ExternalLink, PlayCircle, Search, X } from 'lucide-react';
 
@@ -10,6 +10,7 @@ import {
   staggerItem,
   useKidAge,
 } from './parts';
+import { awardKidAction } from '../../utils/kidRewards';
 
 /**
  * Kid section — Video lesson library.
@@ -67,9 +68,14 @@ export const KidVideos = () => {
     );
   }, [all, query]);
 
-  // Close modal on Escape
+  // Close modal on Escape + award a star for watching (once per lesson session)
+  const watchedRef = useRef<Set<string>>(new Set());
   useEffect(() => {
     if (!active) return;
+    if (!watchedRef.current.has(active.key)) {
+      watchedRef.current.add(active.key);
+      awardKidAction('video', 1);
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActive(null);
     };
