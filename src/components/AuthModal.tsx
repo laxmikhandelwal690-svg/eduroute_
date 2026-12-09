@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { isArenaPreviewHost } from '../utils/localDemoAuth';
+import { isAuthBypassEnabled } from '../utils/localDemoAuth';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -15,12 +15,12 @@ export const AuthModal = ({ isOpen, onClose }: AuthModalProps) => {
 
   const handleSignup = () => {
     onClose();
-    navigate(isArenaPreviewHost() ? '/dashboard' : '/signup');
+    navigate(isAuthBypassEnabled() ? '/dashboard' : '/signup');
   };
 
   const handleSignin = () => {
     onClose();
-    navigate(isArenaPreviewHost() ? '/dashboard' : '/login');
+    navigate(isAuthBypassEnabled() ? '/dashboard' : '/login');
   };
 
   return (

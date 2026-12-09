@@ -18,7 +18,7 @@ import {
 import { apiRoleLogin } from '../../utils/authApi';
 import { saveAuthSession, type UserRole } from '../../utils/rbacAuth';
 import { setAdminSession, validateAdminPassword } from '../../utils/adminSession';
-import { isArenaPreviewHost, isAuthDbConfigError, localDemoLogin, localPreviewStudentLogin } from '../../utils/localDemoAuth';
+import { isAuthBypassEnabled, isAuthDbConfigError, localBypassStudentLogin, localDemoLogin } from '../../utils/localDemoAuth';
 import { handleSocialAuth } from '../../utils/socialAuth';
 import { INDUSTRY_DEMO_CREDENTIALS } from '../../utils/industryStore';
 import { FACULTY_DEMO_CREDENTIALS } from '../../utils/facultyStore';
@@ -88,7 +88,7 @@ export const Login = () => {
 
   const enterPreviewAsLearner = () => {
     try {
-      const demo = localPreviewStudentLogin();
+      const demo = localBypassStudentLogin();
       saveAuthSession(demo.token, demo.user);
       goHome('student');
     } catch (previewError) {
@@ -101,6 +101,19 @@ export const Login = () => {
     setError('');
     setIsLoading(true);
     setUsedDemoMode(false);
+    if (isAuthBypassEnabled()) {
+      try {
+        const demo = localBypassStudentLogin();
+        saveAuthSession(demo.token, demo.user);
+        setUsedDemoMode(true);
+        goHome('student');
+      } catch (bypassError) {
+        setError(bypassError instanceof Error ? bypassError.message : 'Unable to enter the test session.');
+      } finally {
+        setIsLoading(false);
+      }
+      return;
+    }
     try {
       if (role === 'industry') {
         const ok =
@@ -323,8 +336,8 @@ export const Login = () => {
                 <div className="relative">
                   <Mail className={`absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${muted}`} />
                   <input
-                    type="email"
-                    required
+                    type={isAuthBypassEnabled() ? 'text' : 'email'}
+                    required={!isAuthBypassEnabled()}
                     value={formData.email}
                     onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
                     placeholder="you@college.edu"
@@ -339,7 +352,7 @@ export const Login = () => {
                   <Lock className={`absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${muted}`} />
                   <input
                     type={showPass ? 'text' : 'password'}
-                    required
+                    required={!isAuthBypassEnabled()}
                     value={formData.password}
                     onChange={(e) => setFormData((p) => ({ ...p, password: e.target.value }))}
                     placeholder="••••••••"
@@ -360,9 +373,9 @@ export const Login = () => {
               </button>
             </form>
 
-            {isArenaPreviewHost() && role === 'student' && (
+            {isAuthBypassEnabled() && role === 'student' && (
               <div className="mt-4 rounded-2xl border border-indigo-200 bg-indigo-50/80 p-4 text-center">
-                <p className="text-xs font-semibold text-indigo-900">Preview environment · no school account needed</p>
+                <p className="text-xs font-semibold text-indigo-900">Test mode · credentials are skipped</p>
                 <button type="button" onClick={enterPreviewAsLearner} className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700">
                   Continue as preview learner <ArrowRight className="h-4 w-4" />
                 </button>

@@ -131,12 +131,10 @@ export function localDemoLogin(payload: {
   return { token: `local-demo-${account.id}`, user };
 }
 
-/** Arena previews have no attached MySQL service by default. Keep this demo identity preview-only. */
-export const isArenaPreviewHost = () =>
-  typeof window !== 'undefined' && window.location.hostname.endsWith('.e2b.app');
+/** TEMPORARY PR testing mode: turn this off to restore normal frontend auth checks. */
+export const isAuthBypassEnabled = () => true;
 
-export function localPreviewStudentLogin(): { token: string; user: AuthUser } {
-  if (!isArenaPreviewHost()) throw new Error('Preview learner access is only enabled on Arena preview hosts.');
+export function localBypassStudentLogin(): { token: string; user: AuthUser } {
   const email = 'preview.student@eduroute.demo';
   const password = 'Learn2026!';
   const accounts = readAccounts();

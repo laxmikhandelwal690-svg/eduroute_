@@ -6,7 +6,7 @@ import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { apiRegisterUser } from '../../utils/authApi';
 import { saveAuthSession } from '../../utils/rbacAuth';
 import { parseGoogleCredential, saveUserProfile } from '../../utils/userProfile';
-import { isAuthDbConfigError, localDemoRegister } from '../../utils/localDemoAuth';
+import { isAuthBypassEnabled, isAuthDbConfigError, localBypassStudentLogin, localDemoRegister } from '../../utils/localDemoAuth';
 import { handleSocialAuth } from '../../utils/socialAuth';
 import { ThemeToggle } from '../../components/ThemeToggle';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -124,6 +124,16 @@ export const Signup = () => {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (isAuthBypassEnabled()) {
+      try {
+        const demo = localBypassStudentLogin();
+        saveAuthSession(demo.token, demo.user);
+        navigate('/dashboard', { replace: true });
+      } catch (bypassError) {
+        setApiError(bypassError instanceof Error ? bypassError.message : 'Unable to enter the test session.');
+      }
+      return;
+    }
     setApiError(null);
     setDemoHint(false);
     const errors = validateForm(formData);

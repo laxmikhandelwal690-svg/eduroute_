@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState, type ReactElement, type ReactNode 
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { isAdminSessionActive } from './utils/adminSession';
 import { getAuthUser, isAuthenticated, saveAuthSession } from './utils/rbacAuth';
-import { isArenaPreviewHost, localPreviewStudentLogin } from './utils/localDemoAuth';
+import { isAuthBypassEnabled, localBypassStudentLogin } from './utils/localDemoAuth';
 import { ThemeToggle } from './components/ThemeToggle';
 
 const ProtectedRoute = ({ children }: { children: ReactElement }) => {
@@ -54,7 +54,7 @@ const AdminAccessRoute = ({ children }: { children: ReactElement }) => {
 };
 
 const PublicOnlyRoute = ({ children }: { children: ReactElement }) => {
-  if (isAuthenticated()) {
+  if (!isAuthBypassEnabled() && isAuthenticated()) {
     const user = getAuthUser();
     if (user?.role === 'college') return <Navigate to="/college/placements" replace />;
     if (user?.role === 'admin') return <Navigate to="/admin/pending-approvals" replace />;
@@ -78,19 +78,16 @@ const PageLoader = () => (
   </div>
 );
 
-// Leave the landing page visible in preview. Clicking any auth entry skips the form and opens the app.
-const PREVIEW_ENTRY_PATHS = new Set(['/login', '/signin', '/sign-in', '/signup', '/sign-up', '/register', '/verify-otp', '/verify-college']);
-
-function PreviewAutoSignInGate({ children }: { children: ReactNode }) {
-  const location = useLocation();
-  const isPreview = isArenaPreviewHost();
-  const [ready, setReady] = useState(() => !isPreview || isAuthenticated());
+// Temporary test bypass: establish a local student session while leaving auth/backend code intact.
+function AuthBypassSessionGate({ children }: { children: ReactNode }) {
+  const bypassEnabled = isAuthBypassEnabled();
+  const [ready, setReady] = useState(() => !bypassEnabled || isAuthenticated());
 
   useEffect(() => {
-    if (!isPreview) return;
+    if (!bypassEnabled) return;
     try {
       if (!isAuthenticated()) {
-        const demo = localPreviewStudentLogin();
+        const demo = localBypassStudentLogin();
         saveAuthSession(demo.token, demo.user);
       }
     } catch {
@@ -98,10 +95,9 @@ function PreviewAutoSignInGate({ children }: { children: ReactNode }) {
     } finally {
       setReady(true);
     }
-  }, [isPreview]);
+  }, [bypassEnabled]);
 
   if (!ready) return <PageLoader />;
-  if (isPreview && PREVIEW_ENTRY_PATHS.has(location.pathname)) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 }
 
@@ -225,7 +221,7 @@ const GlobalThemeButton = () => {
 export function App() {
   return (
     <Router>
-      <PreviewAutoSignInGate>
+      <AuthBypassSessionGate>
         <>
           <GlobalThemeButton />
           <Suspense fallback={<PageLoader />}>
@@ -324,7 +320,7 @@ export function App() {
         </Routes>
           </Suspense>
         </>
-      </PreviewAutoSignInGate>
+      </AuthBypassSessionGate>
     </Router>
   );
 }
