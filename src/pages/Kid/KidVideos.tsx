@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Clock, ExternalLink, PlayCircle, Search, X } from 'lucide-react';
+import { Clock, ExternalLink, PlayCircle, Search, X } from 'lucide-react';
 
-import { COURSES } from '../../data/mockData';
-import type { Course, Module } from '../../types';
+import { KID_VIDEOS, type KidVideo } from './content/kidVideos';
 import {
   KidPage,
   SectionTitle,
@@ -14,57 +13,30 @@ import { awardKidAction } from '../../utils/kidRewards';
 
 /**
  * Kid section — Video lesson library.
- * Flattens every video lesson from the real course catalogue.
- * Player boundary: lessons don't ship with hosted media URLs, so the
- * modal offers a real "find this lesson on YouTube" action (same
+ * Reads ONLY from the kid content folder (content/kidVideos.ts) — the
+ * college catalogue is never touched. Age-filtered to this student's
+ * group. Player boundary: lessons don't ship with hosted media URLs, so
+ * the modal offers a real "find this lesson on YouTube" action (same
  * pattern the app already uses for DSA topic videos).
  */
 
-type VideoEntry = {
-  key: string;
-  course: Course;
-  lessonId: string;
-  title: string;
-  duration: string;
-  completed: boolean;
-  topic: string;
-};
-
-function collectVideos(): VideoEntry[] {
-  const out: VideoEntry[] = [];
-  for (const course of COURSES) {
-    for (const mod of course.modules as Module[]) {
-      for (const lesson of mod.lessons) {
-        if (lesson.type !== 'video') continue;
-        out.push({
-          key: `${course.id}-${lesson.id}`,
-          course,
-          lessonId: lesson.id,
-          title: lesson.title,
-          duration: lesson.duration,
-          completed: Boolean(lesson.completed),
-          topic: `${lesson.title} ${course.title}`,
-        });
-      }
-    }
-  }
-  return out;
-}
+type VideoEntry = KidVideo;
 
 export const KidVideos = () => {
   const group = useKidAge();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState<VideoEntry | null>(null);
 
-  const all = useMemo(collectVideos, []);
+  // Kid-only library, filtered to this age group — never college content.
+  const all = useMemo(() => KID_VIDEOS.filter((v) => v.ageGroups.includes(group.key)), [group.key]);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return all;
     return all.filter(
       (v) =>
         v.title.toLowerCase().includes(q) ||
-        v.course.title.toLowerCase().includes(q) ||
-        v.course.category.toLowerCase().includes(q),
+        v.track.toLowerCase().includes(q) ||
+        v.category.toLowerCase().includes(q),
     );
   }, [all, query]);
 
@@ -72,8 +44,8 @@ export const KidVideos = () => {
   const watchedRef = useRef<Set<string>>(new Set());
   useEffect(() => {
     if (!active) return;
-    if (!watchedRef.current.has(active.key)) {
-      watchedRef.current.add(active.key);
+    if (!watchedRef.current.has(active.id)) {
+      watchedRef.current.add(active.id);
       awardKidAction('video', 1);
     }
     const onKey = (e: KeyboardEvent) => {
@@ -126,7 +98,7 @@ export const KidVideos = () => {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((entry) => (
               <motion.button
-                key={entry.key}
+                key={entry.id}
                 type="button"
                 variants={staggerItem}
                 whileHover={{ y: -4 }}
@@ -135,7 +107,7 @@ export const KidVideos = () => {
               >
                 <div className="relative h-36 w-full overflow-hidden">
                   <img
-                    src={entry.course.thumbnail}
+                    src={entry.thumbnail}
                     alt=""
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                     loading="lazy"
@@ -154,16 +126,11 @@ export const KidVideos = () => {
                   <span className="absolute bottom-2 right-2 rounded-md bg-slate-900/80 px-2 py-0.5 text-[11px] font-black text-white">
                     {entry.duration}
                   </span>
-                  {entry.completed && (
-                    <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-black text-white">
-                      <CheckCircle2 className="h-3 w-3" aria-hidden /> Done
-                    </span>
-                  )}
                 </div>
                 <div className="p-3.5">
                   <p className="line-clamp-2 text-sm font-black leading-snug">{entry.title}</p>
                   <p className="mt-1 truncate text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    {entry.course.title}
+                    {entry.track} · {entry.category}
                   </p>
                 </div>
               </motion.button>
@@ -195,7 +162,7 @@ export const KidVideos = () => {
             >
               {/* Frame */}
               <div className="relative h-48 w-full overflow-hidden">
-                <img src={active.course.thumbnail} alt="" className="h-full w-full object-cover" />
+                <img src={active.thumbnail} alt="" className="h-full w-full object-cover" />
                 <span className="absolute inset-0 flex items-center justify-center bg-slate-900/45">
                   <motion.span
                     className="flex h-16 w-16 items-center justify-center rounded-full text-white shadow-xl"
@@ -222,7 +189,7 @@ export const KidVideos = () => {
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5" aria-hidden /> {active.duration}
                   </span>
-                  <span className="truncate">{active.course.title}</span>
+                  <span className="truncate">{active.track}</span>
                 </p>
 
                 <a

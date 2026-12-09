@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, PlayCircle } from 'lucide-react';
 
 import { cn } from '../../utils/cn';
-import { COURSES } from '../../data/mockData';
+import { KID_COURSES } from './content/kidCourses';
 import type { Course, Module } from '../../types';
 import { getStudentPrefs } from '../../utils/studentPrefs';
 import { ageGroupForClass, type AgeGroup } from '../../design/ageGroups';
@@ -71,10 +71,10 @@ export function lessonStats(course: Course): Omit<CourseStats, 'course'> {
   };
 }
 
-/** Course with the most progress that still has lessons left. */
+/** Kid course with the most progress that still has lessons left. */
 export function getContinueCourse(): CourseStats | null {
   let finished: CourseStats | null = null;
-  for (const course of COURSES) {
+  for (const course of KID_COURSES) {
     const stats = lessonStats(course);
     if (!stats.total) continue;
     const entry: CourseStats = { course, ...stats };
@@ -85,7 +85,7 @@ export function getContinueCourse(): CourseStats | null {
 }
 
 export function nextUncompletedLesson(): { course: Course; title: string; duration: string } | null {
-  for (const course of COURSES) {
+  for (const course of KID_COURSES) {
     const { lessons } = lessonStats(course);
     const next = lessons.find((l) => !l.completed);
     if (next) return { course, title: next.title, duration: next.duration };

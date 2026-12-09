@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ChevronDown, Clock, PlayCircle, Search, Star, Users } from 'lucide-react';
 
 import { cn } from '../../utils/cn';
-import { COURSES } from '../../data/mockData';
-import type { Course, Module } from '../../types';
+import { KID_COURSES, type KidCourse } from './content/kidCourses';
+import type { Module } from '../../types';
 import {
   ContinueLearningCard,
   KidPage,
@@ -72,9 +72,18 @@ export const KidLearn = () => {
   const [openCourse, setOpenCourse] = useState<string | null>(null);
   const [query, setQuery] = useState('');
 
-  const categories = useMemo(() => ['All', ...Array.from(new Set(COURSES.map((c) => c.category)))], []);
+  // Kid-only catalogue: only this student's age group — never college content.
+  const courses = useMemo(
+    () => KID_COURSES.filter((c) => c.ageGroups.includes(group.key)),
+    [group.key],
+  );
 
-  const filtered = COURSES.filter((course) => {
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(courses.map((c) => c.category)))],
+    [courses],
+  );
+
+  const filtered = courses.filter((course) => {
     const catOk = category === 'All' || course.category === category;
     const q = query.trim().toLowerCase();
     const qOk =
@@ -207,7 +216,7 @@ function CourseRow({
   open,
   onToggle,
 }: {
-  course: Course;
+  course: KidCourse;
   accent: string;
   accentDeep: string;
   open: boolean;

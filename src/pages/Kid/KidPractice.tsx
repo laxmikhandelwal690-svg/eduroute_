@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Clock, Sparkles, Target, XCircle } from 'lucide-react';
 
-import { ASSESSMENTS, QUIZ_QUESTIONS_BY_ASSESSMENT } from '../Assessments/assessmentsData';
+import { KID_QUIZZES } from './content/kidQuizzes';
 import {
   KidPage,
   SectionTitle,
@@ -32,9 +32,13 @@ export const KidPractice = () => {
   const [finished, setFinished] = useState<{ id: string; score: number; total: number } | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
 
-  const quizzes = ASSESSMENTS;
+  // Kid-only quizzes, filtered to this age group — never college assessments.
+  const quizzes = useMemo(
+    () => KID_QUIZZES.filter((q) => q.ageGroups.includes(group.key)),
+    [group.key],
+  );
   const questions = useMemo(
-    () => (runner ? QUIZ_QUESTIONS_BY_ASSESSMENT[runner.id] ?? [] : []),
+    () => (runner ? KID_QUIZZES.find((q) => q.id === runner.id)?.bank ?? [] : []),
     [runner],
   );
 
@@ -262,7 +266,7 @@ export const KidPractice = () => {
                     {quiz.category} · {quiz.level}
                   </p>
                   <p className="mt-2 flex items-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    <span>{quiz.questions} questions</span>
+                    <span>{quiz.bank.length} questions</span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5" aria-hidden /> {quiz.time}
                     </span>
