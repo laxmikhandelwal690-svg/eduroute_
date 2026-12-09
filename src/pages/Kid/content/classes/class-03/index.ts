@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 3 */
 export const CLASS_03: ClassContent = {
@@ -103,4 +103,68 @@ export const CLASS_03: ClassContent = {
       [vid('c3-h1v1', 'हिन्दी पत्र लेखन कक्षा 3', 'हिन्दी पत्र लेखन कक्षा 3', '7m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 3 big thinker \ud83d\udcda",
+  "focus": "Today: what is half of 24?",
+  "subjects": [
+    {
+      "emoji": "\ud83e\uddee",
+      "name": "Mathematics",
+      "note": "Fractions intro"
+    },
+    {
+      "emoji": "\ud83d\udcda",
+      "name": "English",
+      "note": "Punctuation"
+    },
+    {
+      "emoji": "\ud83c\udf3f",
+      "name": "EVS",
+      "note": "Environment & safety"
+    },
+    {
+      "emoji": "\ud83d\udcdd",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "note": "\u092a\u0924\u094d\u0930 \u0932\u0947\u0916\u0928"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-03-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-03"
+    },
+    {
+      "id": "class-03-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-03-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Fractions & grammar",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-03-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-03-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Draw the fraction before solving \u2014 pictures make maths almost impossible to get wrong."
+},
 };

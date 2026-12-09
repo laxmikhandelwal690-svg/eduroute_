@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 7 */
 export const CLASS_07: ClassContent = {
@@ -105,4 +105,68 @@ export const CLASS_07: ClassContent = {
       [vid('c7-e1v1', 'All tenses class 7', 'all tenses english class 7', '10m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 7 lab coat on \u2697\ufe0f",
+  "focus": "Today: acids vs bases \u2014 guess before you test!",
+  "subjects": [
+    {
+      "emoji": "\ud83d\udcd0",
+      "name": "Mathematics",
+      "note": "Algebra begins"
+    },
+    {
+      "emoji": "\ud83e\uddea",
+      "name": "Science",
+      "note": "Acids, bases & heat"
+    },
+    {
+      "emoji": "\ud83c\udff0",
+      "name": "Social Science",
+      "note": "Mughal Empire"
+    },
+    {
+      "emoji": "\ud83d\udcd6",
+      "name": "English",
+      "note": "All tenses"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-07-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-07"
+    },
+    {
+      "id": "class-07-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-07-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Algebra & chemistry",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-07-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-07-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Make a formula card for every chapter \u2014 revise it for 2 minutes before sleeping."
+},
 };

@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 4 */
 export const CLASS_04: ClassContent = {
@@ -105,4 +105,68 @@ export const CLASS_04: ClassContent = {
       [vid('c4-h1v1', 'संधि समास कक्षा 4', 'संधि और समास कक्षा 4 हिन्दी', '8m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 4 pathfinder \ud83e\udded",
+  "focus": "Today: find the perimeter of your study table!",
+  "subjects": [
+    {
+      "emoji": "\ud83e\uddee",
+      "name": "Mathematics",
+      "note": "Perimeter & area"
+    },
+    {
+      "emoji": "\ud83d\udcda",
+      "name": "English",
+      "note": "Adjectives & stories"
+    },
+    {
+      "emoji": "\ud83c\udf0d",
+      "name": "Social Science",
+      "note": "Maps & continents"
+    },
+    {
+      "emoji": "\ud83d\udcdd",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "note": "\u0938\u0902\u0927\u093f \u0938\u092e\u093e\u0938"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-04-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-04"
+    },
+    {
+      "id": "class-04-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-04-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Maths & maps",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-04-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-04-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Learn one map skill a day \u2014 continents, compass, scale \u2014 and Social Science becomes easy marks."
+},
 };

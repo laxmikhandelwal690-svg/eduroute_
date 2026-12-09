@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 8 */
 export const CLASS_08: ClassContent = {
@@ -105,4 +105,68 @@ export const CLASS_08: ClassContent = {
       [vid('c8-e1v1', 'Reported speech class 8', 'reported speech class 8 english', '9m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 8 momentum builder \u2699\ufe0f",
+  "focus": "Today: solve one linear equation from start to finish!",
+  "subjects": [
+    {
+      "emoji": "\ud83d\udcd0",
+      "name": "Mathematics",
+      "note": "Equations & mensuration"
+    },
+    {
+      "emoji": "\ud83e\uddea",
+      "name": "Science",
+      "note": "Force & electricity"
+    },
+    {
+      "emoji": "\ud83c\uddee\ud83c\uddf3",
+      "name": "Social Science",
+      "note": "Freedom struggle"
+    },
+    {
+      "emoji": "\ud83d\udcd6",
+      "name": "English",
+      "note": "Reported speech"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-08-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-08"
+    },
+    {
+      "id": "class-08-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-08-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Equations & forces",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-08-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-08-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Class 8 is the launchpad to boards \u2014 keep a weekly revision ritual from now on."
+},
 };

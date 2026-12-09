@@ -30,6 +30,35 @@ export type ClassChapter = {
   videos: ClassVideo[];
 };
 
+export type ClassSubjectCard = {
+  emoji: string;
+  name: string;
+  note: string;
+};
+
+export type ClassFeature = {
+  id: string;
+  emoji: string;
+  title: string;
+  note: string;
+  /** Must point inside the kid section (/kid/…) */
+  to: string;
+};
+
+/**
+ * EVERY class has its own dashboard config (stored in its own folder)
+ * so class dashboards are never merged or shared.
+ */
+export type ClassDashboard = {
+  headline: string;
+  focus: string;
+  subjects: ClassSubjectCard[];
+  features: ClassFeature[];
+  tip: string;
+  /** Optional countdown widget (board classes) */
+  countdown?: { label: string };
+};
+
 export type ClassContent = {
   id: string;
   label: string;
@@ -37,6 +66,7 @@ export type ClassContent = {
   ageGroup: AgeGroupKey;
   tagline: string;
   chapters: ClassChapter[];
+  dashboard: ClassDashboard;
 };
 
 /* Compact builders used by the per-class files */

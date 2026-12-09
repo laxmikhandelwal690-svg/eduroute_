@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 6 */
 export const CLASS_06: ClassContent = {
@@ -105,4 +105,68 @@ export const CLASS_06: ClassContent = {
       [vid('c6-e1v1', 'Subject verb agreement class 6', 'subject verb agreement class 6 english', '7m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 6 innovator, launch sequence \ud83d\udd2d",
+  "focus": "Today: integers \u2014 what is 5 + (\u22122)?",
+  "subjects": [
+    {
+      "emoji": "\ud83d\udcd0",
+      "name": "Mathematics",
+      "note": "Integers & ratio"
+    },
+    {
+      "emoji": "\ud83d\udd2c",
+      "name": "Science",
+      "note": "Cells & motion"
+    },
+    {
+      "emoji": "\ud83d\uddfa\ufe0f",
+      "name": "Social Science",
+      "note": "Maps & Earth"
+    },
+    {
+      "emoji": "\ud83d\udcd6",
+      "name": "English",
+      "note": "Subject\u2013verb agreement"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-06-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-06"
+    },
+    {
+      "id": "class-06-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-06-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Maths & science",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-06-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-06-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Middle school rewards curiosity \u2014 ask Buddy \"why\" as often as you ask \"what\"."
+},
 };

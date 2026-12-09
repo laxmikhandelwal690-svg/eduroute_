@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 10 — board year */
 export const CLASS_10: ClassContent = {
@@ -121,4 +121,71 @@ export const CLASS_10: ClassContent = {
       [vid('c10-ss1v1', 'Economics class 10', 'sectors economy class 10 social science', '11m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 10 board warrior \ud83c\udf93",
+  "focus": "Board season ahead \u2014 revise V = IR and the quadratic formula today!",
+  "subjects": [
+    {
+      "emoji": "\ud83d\udcd0",
+      "name": "Mathematics",
+      "note": "Quadratics & trigonometry"
+    },
+    {
+      "emoji": "\u26a1",
+      "name": "Science",
+      "note": "Electricity & life processes"
+    },
+    {
+      "emoji": "\ud83d\uddf3\ufe0f",
+      "name": "Social Science",
+      "note": "Economics & modern world"
+    },
+    {
+      "emoji": "\ud83d\udcd6",
+      "name": "English",
+      "note": "Board writing formats"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-10-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-10"
+    },
+    {
+      "id": "class-10-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Board videos",
+      "note": "Topic explainers",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-10-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Board-level questions",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-10-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-10-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Solve one previous-year question set every Sunday \u2014 patterns repeat more than you think.",
+  "countdown": {
+    "label": "March board season"
+  }
+},
 };

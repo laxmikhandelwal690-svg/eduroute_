@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** LKG — sounds, shapes, counting fun and stories. */
 export const CLASS_LKG: ClassContent = {
@@ -76,4 +76,68 @@ export const CLASS_LKG: ClassContent = {
       [vid('lkg-4v1', 'The Thirsty Crow story', 'thirsty crow story for kids', '5m')],
     ),
   ],
+  dashboard: {
+  "headline": "Ready, set, learn \ud83c\udf3c",
+  "focus": "Today: trace letters N\u2013Z and count to 20!",
+  "subjects": [
+    {
+      "emoji": "\ud83d\udd24",
+      "name": "Letter sounds",
+      "note": "N\u2013Z"
+    },
+    {
+      "emoji": "\ud83d\udd22",
+      "name": "Numbers 11\u201320",
+      "note": "Count big!"
+    },
+    {
+      "emoji": "\ud83d\udcd6",
+      "name": "Stories",
+      "note": "Tiny tales"
+    },
+    {
+      "emoji": "\ud83c\udf3f",
+      "name": "My world",
+      "note": "Body & family"
+    }
+  ],
+  "features": [
+    {
+      "id": "lkg-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/lkg"
+    },
+    {
+      "id": "lkg-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Story videos",
+      "note": "Watch & listen",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "lkg-f3",
+      "emoji": "\ud83e\udde9",
+      "title": "Practice play",
+      "note": "Quick quiz time",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "lkg-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Your learning friend",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "lkg-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Read one small story every day \u2014 even if you just look at the pictures first."
+},
 };

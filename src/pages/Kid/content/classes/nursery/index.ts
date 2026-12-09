@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Nursery — first playful steps: letters, numbers, rhymes, habits. */
 export const CLASS_NURSERY: ClassContent = {
@@ -81,4 +81,68 @@ export const CLASS_NURSERY: ClassContent = {
       [vid('nur-4v1', 'Good habits song for kids', 'good habits song for kids nursery', '4m')],
     ),
   ],
+  dashboard: {
+  "headline": "Little steps, big smiles \ud83e\uddf8",
+  "focus": "Today: sing the alphabet and count to 10!",
+  "subjects": [
+    {
+      "emoji": "\ud83d\udd24",
+      "name": "Alphabet",
+      "note": "A\u2013M sounds"
+    },
+    {
+      "emoji": "\ud83d\udd22",
+      "name": "Numbers",
+      "note": "Count 1\u201310"
+    },
+    {
+      "emoji": "\ud83c\udfb5",
+      "name": "Rhymes",
+      "note": "Sing along"
+    },
+    {
+      "emoji": "\ud83c\udfa8",
+      "name": "Colours",
+      "note": "Red, blue, green"
+    }
+  ],
+  "features": [
+    {
+      "id": "nursery-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/nursery"
+    },
+    {
+      "id": "nursery-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Alphabet videos",
+      "note": "Songs & cartoons",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "nursery-f3",
+      "emoji": "\ud83e\udde9",
+      "title": "Play practice",
+      "note": "Fun little quiz",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "nursery-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Your learning friend",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "nursery-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Learn through play \u2014 10 minutes of rhymes beats an hour of sitting still."
+},
 };

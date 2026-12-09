@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 2 */
 export const CLASS_02: ClassContent = {
@@ -103,4 +103,68 @@ export const CLASS_02: ClassContent = {
       [vid('c2-h1v1', 'हिन्दी कक्षा 2 वाक्य रचना', 'हिन्दी कक्षा 2 वाक्य रचना', '6m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 2 high-flyer \ud83c\udf88",
+  "focus": "Today: learn times tables 2 to 5!",
+  "subjects": [
+    {
+      "emoji": "\ud83e\uddee",
+      "name": "Mathematics",
+      "note": "3-digit numbers"
+    },
+    {
+      "emoji": "\ud83d\udcda",
+      "name": "English",
+      "note": "Tenses"
+    },
+    {
+      "emoji": "\ud83c\udf3f",
+      "name": "EVS",
+      "note": "Plants & water"
+    },
+    {
+      "emoji": "\ud83d\udcdd",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "note": "\u0936\u0941\u0926\u094d\u0927 \u0935\u0930\u094d\u0923\u0928"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-02-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-02"
+    },
+    {
+      "id": "class-02-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-02-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Tables & grammar",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-02-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-02-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Tables in 5-minute daily bursts stick better than cramming the night before."
+},
 };

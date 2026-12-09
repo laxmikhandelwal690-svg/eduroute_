@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 12 — board year across all streams */
 export const CLASS_12: ClassContent = {
@@ -121,4 +121,71 @@ export const CLASS_12: ClassContent = {
       [vid('c12-pav1', 'Political science class 12', 'world order cold war class 12', '12m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 12 final sprint \ud83c\udfdb\ufe0f",
+  "focus": "Board year: one calculus problem + one physics revision daily.",
+  "subjects": [
+    {
+      "emoji": "\u269b\ufe0f",
+      "name": "Physics",
+      "note": "Electrostatics & circuits"
+    },
+    {
+      "emoji": "\ud83e\uddea",
+      "name": "Chemistry",
+      "note": "Solutions & cells"
+    },
+    {
+      "emoji": "\ud83d\udcd0",
+      "name": "Mathematics",
+      "note": "Calculus toolkit"
+    },
+    {
+      "emoji": "\ud83d\udcbc",
+      "name": "Commerce & Arts",
+      "note": "Business, economics, pol-science"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-12-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-12"
+    },
+    {
+      "id": "class-12-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Board videos",
+      "note": "Topic explainers",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-12-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Board-level questions",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-12-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Study plan & doubts",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-12-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Revise notes weekly, not yearly \u2014 spaced repetition is the board topper\u2019s secret.",
+  "countdown": {
+    "label": "March board season"
+  }
+},
 };

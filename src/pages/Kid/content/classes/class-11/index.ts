@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 11 — stream foundations (PCM / PCB / Commerce / Arts) */
 export const CLASS_11: ClassContent = {
@@ -121,4 +121,68 @@ export const CLASS_11: ClassContent = {
       [vid('c11-huv1', 'Ancient india class 11 history', 'ancient india harappan class 11', '13m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 11 stream builder \ud83c\udf93",
+  "focus": "Pick your stream focus \u2014 PCM, PCB, Commerce or Arts \u2014 and start today.",
+  "subjects": [
+    {
+      "emoji": "\u269b\ufe0f",
+      "name": "Physics",
+      "note": "Kinematics & units"
+    },
+    {
+      "emoji": "\ud83e\uddea",
+      "name": "Chemistry",
+      "note": "Mole & atomic structure"
+    },
+    {
+      "emoji": "\ud83d\udcca",
+      "name": "Commerce",
+      "note": "Accountancy basics"
+    },
+    {
+      "emoji": "\ud83c\udfdb\ufe0f",
+      "name": "Arts",
+      "note": "History & geography"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-11-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-11"
+    },
+    {
+      "id": "class-11-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Stream videos",
+      "note": "PCM \u00b7 PCB \u00b7 Commerce \u00b7 Arts",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-11-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Foundation questions",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-11-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-11-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Class 11 marks your stream for life \u2014 master the fundamentals before chasing entrance exams."
+},
 };

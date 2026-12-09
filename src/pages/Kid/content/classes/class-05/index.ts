@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 5 */
 export const CLASS_05: ClassContent = {
@@ -105,4 +105,68 @@ export const CLASS_05: ClassContent = {
       [vid('c5-h1v1', 'मुहावरे कक्षा 5', 'मुहावरे और लोकोक्तियाँ कक्षा 5', '7m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 5 junior champion \ud83c\udfc6",
+  "focus": "Today: revise decimals \u2014 \u20b912.50 means what?",
+  "subjects": [
+    {
+      "emoji": "\ud83e\uddee",
+      "name": "Mathematics",
+      "note": "Decimals & data"
+    },
+    {
+      "emoji": "\ud83d\udcda",
+      "name": "English",
+      "note": "Active & passive"
+    },
+    {
+      "emoji": "\ud83d\udd2c",
+      "name": "Science",
+      "note": "Matter & food chains"
+    },
+    {
+      "emoji": "\ud83d\udcdd",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "note": "\u092e\u0941\u0939\u093e\u0935\u0930\u0947"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-05-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-05"
+    },
+    {
+      "id": "class-05-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-05-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Decimals & science",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-05-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-05-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Class 5 builds Class 6 foundations \u2014 give fractions and tables extra time this year."
+},
 };

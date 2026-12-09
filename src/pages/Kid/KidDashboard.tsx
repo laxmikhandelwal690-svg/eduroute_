@@ -1,32 +1,11 @@
-import { useKidAge } from './parts';
-import MagicWorld from './dashboards/MagicWorld';
-import JuniorAdventure from './dashboards/JuniorAdventure';
-import ExplorerHub from './dashboards/ExplorerHub';
-import ExcellenceDesk from './dashboards/ExcellenceDesk';
-import SeniorStudio from './dashboards/SeniorStudio';
+import ClassDashboard from './ClassDashboard';
 
 /**
- * Routes each student to one of five genuinely different dashboards
- * based on their class (Nursery → Class 12). College students never
- * reach this file — they keep the original dashboard.
+ * Kid home — routes to THIS student's per-class dashboard.
+ * Every class has its own folder (content/classes/<class>/) with its own
+ * dashboard config, so class dashboards are never merged. The previous
+ * five shared age-group dashboards are superseded by ClassDashboard.
  */
-export const KidDashboard = () => {
-  const group = useKidAge();
-
-  switch (group.key) {
-    case 'magic':
-      return <MagicWorld />;
-    case 'junior':
-      return <JuniorAdventure />;
-    case 'explorer':
-      return <ExplorerHub />;
-    case 'excellence':
-      return <ExcellenceDesk />;
-    case 'senior':
-      return <SeniorStudio />;
-    default:
-      return <JuniorAdventure />;
-  }
-};
+export const KidDashboard = () => <ClassDashboard />;
 
 export default KidDashboard;

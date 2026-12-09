@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** UKG — school readiness: sight words, numbers to 50, EVS and Hindi start. */
 export const CLASS_UKG: ClassContent = {
@@ -77,4 +77,68 @@ export const CLASS_UKG: ClassContent = {
       [vid('ukg-4v1', 'हिन्दी वर्णमाला बच्चों के लिए', 'हिन्दी वर्णमाला UKG के लिए', '6m')],
     ),
   ],
+  dashboard: {
+  "headline": "Big school, here I come \u2b50",
+  "focus": "Today: read 3 sight words and write your name!",
+  "subjects": [
+    {
+      "emoji": "\ud83d\udcda",
+      "name": "Sight words",
+      "note": "the, and, is\u2026"
+    },
+    {
+      "emoji": "\ud83d\udd22",
+      "name": "Numbers to 50",
+      "note": "Count & add"
+    },
+    {
+      "emoji": "\ud83c\udf3f",
+      "name": "EVS",
+      "note": "Five senses"
+    },
+    {
+      "emoji": "\ud83d\udcdd",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "note": "\u0935\u0930\u094d\u0923\u092e\u093e\u0932\u093e"
+    }
+  ],
+  "features": [
+    {
+      "id": "ukg-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/ukg"
+    },
+    {
+      "id": "ukg-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch & learn",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "ukg-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Prove it!",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "ukg-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Your learning friend",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "ukg-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Practise writing 5 letters every day \u2014 neat handwriting wins easy marks in Class 1."
+},
 };

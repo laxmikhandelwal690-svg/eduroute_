@@ -1,4 +1,4 @@
-import { ch, note, vid, type ClassContent } from './types';
+import { ch, note, vid, type ClassContent } from '../types';
 
 /** Class 1 */
 export const CLASS_01: ClassContent = {
@@ -103,4 +103,68 @@ export const CLASS_01: ClassContent = {
       [vid('c1-h1v1', 'हिन्दी कक्षा 1 पाठ', 'हिन्दी कक्षा 1 वाक्य बनाना', '6m')],
     ),
   ],
+  dashboard: {
+  "headline": "Class 1 explorer, reporting in \ud83c\udf92",
+  "focus": "Today: master numbers up to 99!",
+  "subjects": [
+    {
+      "emoji": "\ud83e\uddee",
+      "name": "Mathematics",
+      "note": "Numbers to 99"
+    },
+    {
+      "emoji": "\ud83d\udcda",
+      "name": "English",
+      "note": "Short stories"
+    },
+    {
+      "emoji": "\ud83c\udf3f",
+      "name": "EVS",
+      "note": "My body & family"
+    },
+    {
+      "emoji": "\ud83d\udcdd",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "note": "\u0935\u093e\u0915\u094d\u092f \u0930\u091a\u0928\u093e"
+    }
+  ],
+  "features": [
+    {
+      "id": "class-01-f1",
+      "emoji": "\ud83d\udcda",
+      "title": "My Class",
+      "note": "Chapters, notes & videos",
+      "to": "/kid/classes/class-01"
+    },
+    {
+      "id": "class-01-f2",
+      "emoji": "\ud83c\udfac",
+      "title": "Lesson videos",
+      "note": "Watch each topic",
+      "to": "/kid/videos"
+    },
+    {
+      "id": "class-01-f3",
+      "emoji": "\ud83e\udde0",
+      "title": "Practice quiz",
+      "note": "Maths & EVS quiz",
+      "to": "/kid/practice"
+    },
+    {
+      "id": "class-01-f4",
+      "emoji": "\ud83e\udd16",
+      "title": "Ask Buddy",
+      "note": "Doubts, instantly",
+      "to": "/kid/buddy"
+    },
+    {
+      "id": "class-01-f5",
+      "emoji": "\u2b50",
+      "title": "My stars",
+      "note": "See your rewards",
+      "to": "/kid/rewards"
+    }
+  ],
+  "tip": "Use your fingers for addition \u2014 then check by counting objects around you."
+},
 };
