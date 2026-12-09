@@ -15,7 +15,20 @@ import {
   Users,
 } from 'lucide-react';
 import { AuthModal } from '../components/AuthModal';
+import { PathPickerModal } from '../components/PathPickerModal';
 import { OfferStackSection } from '../components/OfferStackSection';
+
+/** 9-dot "apps" launcher icon (matches the reference grid button). */
+function AppsGridIcon({ className = '' }: { className?: string }) {
+  const dots = [4.5, 12, 19.5];
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+      {dots.flatMap((cy) =>
+        dots.map((cx) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.3" />),
+      )}
+    </svg>
+  );
+}
 
 const HERO_VIDEO_CDN =
   'https://videos.pexels.com/video-files/2278095/2278095-hd_1920_1080_30fps.mp4';
@@ -214,6 +227,7 @@ function NavItem({
 
 export const LandingPage = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isPathPickerOpen, setIsPathPickerOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [heroVideoSrc, setHeroVideoSrc] = useState(HERO_VIDEO_CDN);
@@ -265,6 +279,7 @@ export const LandingPage = () => {
   return (
     <div id="home" className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
+      <PathPickerModal isOpen={isPathPickerOpen} onClose={() => setIsPathPickerOpen(false)} />
 
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
@@ -294,6 +309,15 @@ export const LandingPage = () => {
             >
               Contact
             </a>
+            <button
+              type="button"
+              onClick={() => setIsPathPickerOpen(true)}
+              aria-label="Choose path"
+              title="Choose your path"
+              className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              <AppsGridIcon className="h-5 w-5" />
+            </button>
             <button
               type="button"
               onClick={() => setIsAuthOpen(true)}
