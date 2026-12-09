@@ -1,4 +1,5 @@
 import { getAuthToken } from './rbacAuth';
+import { BACKEND_ENABLED } from './backendSwitch';
 
 const isBrowser = typeof window !== 'undefined';
 
@@ -80,6 +81,12 @@ const parseResponseData = async <T>(response: Response): Promise<ApiResponse<T>>
 };
 
 const apiRequest = async <T>(path: string, options: RequestInit = {}): Promise<T> => {
+  // ⏸️ TEMPORARY: backend/DB wiring stopped — never touch the network.
+  // Original fetch flow below stays untouched; flip BACKEND_ENABLED to restore.
+  if (!BACKEND_ENABLED) {
+    throw new Error('Backend temporarily disabled (local mode).');
+  }
+
   let response: Response;
 
   try {
@@ -181,6 +188,10 @@ export const apiSubmitCollegeVerification = (file: File) => {
 };
 
 export const apiFetchVerificationDocument = async (verificationId: string) => {
+  // ⏸️ TEMPORARY: backend wiring stopped.
+  if (!BACKEND_ENABLED) {
+    throw new Error('Backend temporarily disabled (local mode).');
+  }
   const response = await fetch(
     `${API_BASE_URL}/admin/verifications/${encodeURIComponent(verificationId)}/document`,
     {

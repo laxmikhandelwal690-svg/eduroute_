@@ -8,6 +8,7 @@ import { saveAuthSession } from '../../utils/rbacAuth';
 import { parseGoogleCredential, saveUserProfile } from '../../utils/userProfile';
 import { isAuthDbConfigError, localDemoRegister } from '../../utils/localDemoAuth';
 import { saveStudentPrefs } from '../../utils/studentPrefs';
+import { BACKEND_ENABLED } from '../../utils/backendSwitch';
 import { handleSocialAuth } from '../../utils/socialAuth';
 import { ThemeToggle } from '../../components/ThemeToggle';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -136,6 +137,30 @@ export const Signup = () => {
     event.preventDefault();
     setApiError(null);
     setDemoHint(false);
+
+    // ⏸️ TEMPORARY (PR review mode): NO validation / DB / backend checking.
+    // Whatever details are entered create a local session → /dashboard
+    // (kid signups keep their class and auto-route to /kid/dashboard;
+    // OTP & college verification are skipped while stopped). The full flow
+    // below is intentionally left in place and re-activates when
+    // BACKEND_ENABLED flips back to true.
+    if (!BACKEND_ENABLED) {
+      const bypassEmail = formData.email.trim().toLowerCase() || 'student@eduroute.local';
+      const bypassName = formData.name.trim() || bypassEmail.split('@')[0] || 'Student';
+      saveUserProfile({ name: bypassName, email: bypassEmail });
+      saveAuthSession(`local-signup-${Date.now()}`, {
+        id: 'local-signup-student',
+        name: bypassName,
+        email: bypassEmail,
+        role: 'student',
+        verificationStatus: 'verified',
+      });
+      if (kidClassLevel) saveStudentPrefs(kidClassLevel);
+      setIsSubmitting(false);
+      navigate('/dashboard', { replace: true });
+      return;
+    }
+
     const errors = validateForm(formData);
     setFormErrors(errors);
     if (Object.keys(errors).length > 0) return;

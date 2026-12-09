@@ -20,6 +20,7 @@ import { saveAuthSession, type UserRole } from '../../utils/rbacAuth';
 import { setAdminSession, validateAdminPassword } from '../../utils/adminSession';
 import { isAuthDbConfigError, localDemoLogin } from '../../utils/localDemoAuth';
 import { isKidStudent } from '../../utils/studentPrefs';
+import { BACKEND_ENABLED } from '../../utils/backendSwitch';
 import { handleSocialAuth } from '../../utils/socialAuth';
 import { INDUSTRY_DEMO_CREDENTIALS } from '../../utils/industryStore';
 import { FACULTY_DEMO_CREDENTIALS } from '../../utils/facultyStore';
@@ -100,6 +101,26 @@ export const Login = () => {
     setError('');
     setIsLoading(true);
     setUsedDemoMode(false);
+
+    // ⏸️ TEMPORARY (PR review mode): NO credential / DB / backend checking.
+    // Whatever email + password is entered signs in locally → /dashboard
+    // (RoleRoute then resolves the chosen section; kids auto-route to
+    // /kid/dashboard). The full verification flow below is intentionally
+    // left in place and re-activates when BACKEND_ENABLED flips to true.
+    if (!BACKEND_ENABLED) {
+      const bypassEmail = formData.email.trim() || 'student@eduroute.local';
+      saveAuthSession(`local-bypass-${Date.now()}`, {
+        id: `local-bypass-${role}`,
+        name: bypassEmail.split('@')[0] || 'Student',
+        email: bypassEmail,
+        role,
+        verificationStatus: 'verified',
+      });
+      setIsLoading(false);
+      navigate('/dashboard', { replace: true });
+      return;
+    }
+
     try {
       if (role === 'industry') {
         const ok =

@@ -1,4 +1,5 @@
 import type { BuddyLanguage, BuddyProgress } from '../types/buddy';
+import { BACKEND_ENABLED } from '../utils/backendSwitch';
 
 const BASE = '/api';
 const buddyStorageKey = (userId: string) => `buddy-local-cache-v1:${userId}`;
@@ -117,6 +118,10 @@ function buildLocalGamification(previous?: BuddyProgress, extra = 5) {
 export async function fetchBuddyProgress(
   userId: string
 ): Promise<{ progress: BuddyProgress; history: Array<{ role: string; text: string }> }> {
+  // ⏸️ TEMPORARY: skip network — serve the local Buddy store directly.
+  if (!BACKEND_ENABLED) {
+    return readBuddyStore(userId);
+  }
   try {
     const response = await fetch(`${BASE}/buddy-progress?userId=${encodeURIComponent(userId)}`);
     const data = await response.json();
@@ -159,6 +164,21 @@ export async function sendBuddyMessage(params: {
       ].slice(-20),
     });
   };
+
+  // ⏸️ TEMPORARY: backend wiring stopped — reply from the local template
+  // (same path the original catch fallback uses). Original fetch stays below.
+  if (!BACKEND_ENABLED) {
+    const reply = localFallbackReply(params.message, params.language);
+    const gamification = buildLocalGamification(readBuddyStore(params.userId).progress);
+    persist(reply, gamification);
+    return {
+      ok: true,
+      reply,
+      usedWebSearch: false,
+      sources: [] as Array<{ title: string; url: string }>,
+      gamification,
+    };
+  }
 
   try {
     const response = await fetch(`${BASE}/buddy-chat`, {
@@ -233,6 +253,13 @@ export async function sendBuddyMessage(params: {
 }
 
 export async function saveSkillGap(params: { userId: string; missingSkills: string[] }) {
+  // ⏸️ TEMPORARY: backend wiring stopped — keep it in the local store only.
+  if (!BACKEND_ENABLED) {
+    const local = readBuddyStore(params.userId);
+    const progress = { ...local.progress, missingSkills: params.missingSkills };
+    writeBuddyStore(params.userId, { progress, history: local.history });
+    return { ok: true, progress };
+  }
   try {
     const response = await fetch(`${BASE}/buddy-progress`, {
       method: 'POST',
@@ -257,6 +284,10 @@ export async function saveSkillGap(params: { userId: string; missingSkills: stri
 }
 
 export async function fetchRoadmaps(adminSecret?: string) {
+  // ⏸️ TEMPORARY: backend wiring stopped.
+  if (!BACKEND_ENABLED) {
+    throw new Error('Backend temporarily disabled (local mode).');
+  }
   const headers: Record<string, string> = {};
   if (adminSecret) headers['x-admin-secret'] = adminSecret;
 
@@ -270,6 +301,10 @@ export async function fetchRoadmaps(adminSecret?: string) {
 }
 
 export async function upsertRoadmap(roadmap: unknown, adminSecret?: string) {
+  // ⏸️ TEMPORARY: backend wiring stopped.
+  if (!BACKEND_ENABLED) {
+    throw new Error('Backend temporarily disabled (local mode).');
+  }
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (adminSecret) headers['x-admin-secret'] = adminSecret;
 

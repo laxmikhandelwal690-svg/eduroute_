@@ -6,6 +6,8 @@
  * Redirect URIs in provider apps must match: {origin}/auth/callback/github|linkedin
  */
 
+import { BACKEND_ENABLED } from './backendSwitch';
+
 export type SocialProvider = 'github' | 'linkedin';
 export type SocialMode = 'signup' | 'login';
 
@@ -95,6 +97,12 @@ export function handleSocialAuth(
   mode: SocialMode,
   onError: (message: string) => void,
 ): void {
+  // ⏸️ TEMPORARY: OAuth wiring stopped — use email & password sign-in instead.
+  // Original provider flows below stay untouched; flip BACKEND_ENABLED to restore.
+  if (!BACKEND_ENABLED) {
+    onError('Social sign-in is temporarily disabled — use email & password for now.');
+    return;
+  }
   if (provider === 'github') {
     if (startGitHubOAuth(mode)) return;
     onError(
