@@ -265,3 +265,11 @@ Optional env (cloud auth / Buddy): `MYSQL_URL` · `JWT_SECRET` · `GROQ_API_KEY`
 **EDUROUTE — Learn · Map skills · Match · Get hired**
 
 **Live demo:** https://eduroutee.netlify.app/
+
+### Class-specific discovery (6–10)
+
+- Classes 6–8 use bilingual curiosity cards: two-line introductions, three builds, a wonder fact, and a short inline task per zone. Correct answers award one Curiosity Star per zone per class and transparently update Talent Radar; junior cards contain no stream/exam tables.
+- Each class has its own five scenarios and three Brain-Breakers, progressing from Level 1 observation to Level 5 pre-stream roleplay. Navbar changes immediately remount class content and cancel pending lab timers.
+- Classes 6–7 use the three-switch flood sensor; Class 8 resolves conflicting rules in a four-rule energy saver; Class 9 explores stall profit; Class 10 adds marketing cost and competitor demand events.
+- Discovery answers, puzzles, stars, lab configurations and results persist separately for each class. Legacy generic discovery results are cleared on migration, while senior academic preparation remains intact. Reset clears school-owned progress without touching college authentication and keeps the selected grade.
+- Verification: `node --test tests/school.test.mjs` covers content uniqueness, bilingual tasks, idempotent stars, class transitions, defensive restoration, priority conflicts, market events, plus existing career/prep tests. Browser regression checks also exercise live switches, interrupted timers, persistence, mobile layout, PNG export, career comparisons, exam sprints and spaced revision.

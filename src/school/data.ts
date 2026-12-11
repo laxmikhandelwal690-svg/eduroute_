@@ -1,3 +1,5 @@
+import { gradeDecks, discoveryGrade } from "./gradeContent";
+import { curiosityZones } from "./curiosityData";
 export const axes = [
   "Logic",
   "Creativity",
@@ -17,109 +19,14 @@ export const baseline: Scores = {
   Communication: 15,
   Leadership: 15,
 };
-export const scenarios = [
-  {
-    title: "The fest is losing money.",
-    story:
-      "Ticket sales are great, but your school fest budget is in the red. What is your first move?",
-    icon: "01",
-    options: [
-      {
-        text: "Audit the costs and rebuild the budget.",
-        gains: [12, 0, 18, 0, 0, 5],
-      },
-      {
-        text: "Pitch a creative sponsorship package.",
-        gains: [0, 10, 8, 0, 12, 5],
-      },
-      {
-        text: "Rally the team to test a smaller event.",
-        gains: [5, 5, 0, 7, 5, 13],
-      },
-    ],
-  },
-  {
-    title: "Your robot stops moving.",
-    story:
-      "The robotics showcase starts in ten minutes. The robot has power, but its wheels will not turn.",
-    icon: "02",
-    options: [
-      {
-        text: "Test the motor circuit, one variable at a time.",
-        gains: [15, 0, 0, 18, 0, 2],
-      },
-      {
-        text: "Redesign the demo around what still works.",
-        gains: [5, 18, 0, 5, 0, 7],
-      },
-      {
-        text: "Assign checks and explain the problem to visitors.",
-        gains: [5, 0, 0, 5, 12, 13],
-      },
-    ],
-  },
-  {
-    title: "Win over a local sponsor.",
-    story:
-      "A neighbourhood business can support one school project. You have a minute to convince them.",
-    icon: "03",
-    options: [
-      {
-        text: "Show the numbers: reach, costs, and value.",
-        gains: [8, 0, 17, 0, 10, 0],
-      },
-      {
-        text: "Tell a memorable story with a bold visual.",
-        gains: [0, 17, 0, 0, 18, 0],
-      },
-      {
-        text: "Demonstrate our useful science prototype.",
-        gains: [7, 5, 0, 18, 5, 0],
-      },
-    ],
-  },
-  {
-    title: "The team cannot agree.",
-    story:
-      "Two teammates want opposite ideas for your exhibition. Everyone has stopped working.",
-    icon: "04",
-    options: [
-      {
-        text: "Listen to both and agree on a shared goal.",
-        gains: [0, 0, 0, 0, 18, 17],
-      },
-      {
-        text: "Run a fair experiment to compare the ideas.",
-        gains: [17, 0, 0, 18, 0, 0],
-      },
-      {
-        text: "Combine both ideas within our budget.",
-        gains: [0, 15, 13, 0, 0, 7],
-      },
-    ],
-  },
-  {
-    title: "Make the poster impossible to ignore.",
-    story:
-      "Your school fest needs a poster that gets people curious, not just another announcement.",
-    icon: "05",
-    options: [
-      {
-        text: "Design a visual story people will share.",
-        gains: [0, 22, 0, 0, 13, 0],
-      },
-      {
-        text: "Test two versions and measure responses.",
-        gains: [18, 5, 0, 12, 0, 0],
-      },
-      {
-        text: "Lead a student campaign with a clear offer.",
-        gains: [0, 0, 10, 0, 10, 15],
-      },
-    ],
-  },
-];
-export function signalEvidence(answers: number[], businessComplete = false) {
+// Compatibility export; the live quiz selects the active grade's own deck.
+export const scenarios = gradeDecks[10].scenarios;
+export function signalEvidence(
+  answers: number[],
+  businessComplete = false,
+  grade = 10,
+  stars: number[] = [],
+) {
   const running = { ...baseline };
   const evidence: { trait: keyof Scores; source: string; points: number }[] =
     [];
@@ -129,7 +36,8 @@ export function signalEvidence(answers: number[], businessComplete = false) {
     if (applied > 0) evidence.push({ trait, source, points: applied });
   }
   answers.forEach((choice, index) => {
-    const option = scenarios[index]?.options[choice];
+    const option =
+      gradeDecks[discoveryGrade(grade)].scenarios[index]?.options[choice];
     option?.gains.forEach((gain, axis) =>
       add(axes[axis], gain, `Card ${index + 1}: ${option.text}`),
     );
@@ -139,13 +47,21 @@ export function signalEvidence(answers: number[], businessComplete = false) {
     add("Logic", 4, "Compared simulated revenue against total stall cost");
     add("Leadership", 3, "Made and tested a stall business decision");
   }
+  if (grade <= 8)
+    for (const zone of [...new Set(stars)]) {
+      curiosityZones[zone]?.gains.forEach((gain, axis) =>
+        add(axes[axis], gain, `Curiosity Star: ${curiosityZones[zone].name}`),
+      );
+    }
   return { scores: running, evidence };
 }
 export function calculateScores(
   answers: number[],
   businessComplete = false,
+  grade = 10,
+  stars: number[] = [],
 ): Scores {
-  return signalEvidence(answers, businessComplete).scores;
+  return signalEvidence(answers, businessComplete, grade, stars).scores;
 }
 export function streamFits(scores: Scores) {
   const fit = (keys: (keyof Scores)[]) =>

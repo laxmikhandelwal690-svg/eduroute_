@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
-import { scenarios } from "./data";
-import { hinglishScenarios } from "./juniorQuizCopy";
+import { gradeDecks, discoveryGrade } from "./gradeContent";
 import { useSchool } from "./SchoolState";
 export default function ScenarioQuiz() {
   const { session, update } = useSchool();
   const [review, setReview] = useState<number | null>(null);
   const index = review ?? Math.min(session.answers.length, 4);
+  const deck = gradeDecks[discoveryGrade(session.grade)];
+  const scenarios = deck.scenarios;
   const scenario = scenarios[index];
   const junior = session.grade <= 8;
   const hinglish = junior && session.language === "hinglish";
   const copy = hinglish
-    ? hinglishScenarios[index]
+    ? scenario.hinglish
     : {
         title: scenario.title,
         story: scenario.story,
@@ -26,9 +27,14 @@ export default function ScenarioQuiz() {
   }
   return (
     <section className="s-card quiz-card">
+      <span className="s-chip">
+        Class {session.grade} · Level {deck.level} — {deck.focus}
+      </span>
       <div className="s-between">
         <span className="s-eyebrow">
-          {hinglish ? "SCHOOL FEST KA CHALLENGE" : "THE SCHOOL FEST CHALLENGE"}
+          {hinglish
+            ? "SOCHO AUR EXPLORE KARO"
+            : "YOUR CLASS DISCOVERY CHALLENGE"}
         </span>
         <span className="s-small">
           {complete ? "5 / 5 complete" : `CARD ${index + 1} / 5`}
@@ -98,7 +104,9 @@ export default function ScenarioQuiz() {
         </div>
       ) : (
         <>
-          <div className="s-quiz-number">FEST / {scenario.icon}</div>
+          <div className="s-quiz-number">
+            CLASS {session.grade} / CASE {scenario.icon}
+          </div>
           <h2>{copy.title}</h2>
           <p>{copy.story}</p>
           <div className="s-choices">

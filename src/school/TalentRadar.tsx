@@ -2,9 +2,11 @@ import { axes, type Scores } from "./data";
 export default function TalentRadar({
   scores,
   count,
+  starsCount = 0,
 }: {
   scores: Scores;
   count: number;
+  starsCount?: number;
 }) {
   const point = (i: number, radius: number) => {
     const angle = ((i * 60 - 90) * Math.PI) / 180;
@@ -79,8 +81,10 @@ export default function TalentRadar({
         ))}
       </div>
       <p className="s-small">
-        {count}/5 scenarios explored · Interest signals, not an aptitude
-        diagnosis. Start at 15; choices add affinity points.
+        {count}/5 class scenarios explored
+        {starsCount > 0 ? ` · ${starsCount} Curiosity Stars` : ""} · Interest
+        signals, not an aptitude diagnosis. Start at 15; choices add affinity
+        points.
       </p>
     </section>
   );

@@ -1,3 +1,5 @@
+import EnergySaverLab from "./EnergySaverLab";
+import { gradeDecks, discoveryGrade } from "./gradeContent";
 import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
@@ -22,9 +24,19 @@ export default function HandsOnMiniLab() {
     [],
   );
   if (session.grade >= 11) return null;
+  if (session.grade === 8) return <EnergySaverLab />;
   const tests = testedRules ? testFloodRules(testedRules) : [];
   const allPass = tests.length === 3 && tests.every((test) => test.pass);
-  const business = simulateStall(session.labPrice, session.labBudget);
+  const business = simulateStall(
+    session.labPrice,
+    session.labBudget,
+    session.grade === 10
+      ? {
+          marketingBoost: session.marketingBoost,
+          competitorDiscount: session.competitorDiscount,
+        }
+      : {},
+  );
   const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
   function runLogic() {
     if (running) return;
@@ -52,21 +64,48 @@ export default function HandsOnMiniLab() {
         </span>
         <span className="s-chip">BUILD → TEST → IMPROVE</span>
       </div>
+      <span className="s-chip">
+        Class {session.grade} · Level{" "}
+        {gradeDecks[discoveryGrade(session.grade)].level} —{" "}
+        {gradeDecks[discoveryGrade(session.grade)].focus}
+      </span>
       {junior ? (
         <>
           <h3>Build a Smart Flood Sensor.</h3>
           <p>
-            You are the logic engineer. Switch on the three IF / THEN rules,
-            then test your design against rising water, a dry tank, and a broken
-            sensor.
+            {session.grade === 6
+              ? "Your garden pond is filling in the rain. Build three simple rules: move extra water away, stop when it is low, and ask a grown-up if the sensor breaks."
+              : "Your school tank fills during the day. Follow two linked effects: rising water starts the pump; falling water stops it. A broken sensor must stop the pump and alert the team."}
           </p>
           <div className="s-lab-builder">
             <div className="s-rule-stack">
-              {[
-                ["Water is HIGH", "Turn pump ON"],
-                ["Water is LOW", "Turn pump OFF"],
-                ["Sensor has a FAULT", "Turn pump OFF + alert"],
-              ].map(([condition, action], i) => (
+              {(session.grade === 6
+                ? [
+                    [
+                      "The pond is getting too full",
+                      "Switch the pump ON to move water away",
+                    ],
+                    ["The water is low again", "Switch the pump OFF"],
+                    [
+                      "The water checker breaks",
+                      "Stop the pump and ask a grown-up",
+                    ],
+                  ]
+                : [
+                    [
+                      "Water rises above the red mark",
+                      "Start pumping water away",
+                    ],
+                    [
+                      "Water falls below the low mark",
+                      "Stop pumping so it does not run dry",
+                    ],
+                    [
+                      "The sensor stops giving a reliable reading",
+                      "Stop the pump and alert the school team",
+                    ],
+                  ]
+              ).map(([condition, action], i) => (
                 <label
                   className={`s-logic-rule ${session.labRules[i] ? "enabled" : ""}`}
                   key={condition}
@@ -163,6 +202,36 @@ export default function HandsOnMiniLab() {
             budget, then watch how affordability and spending change the crowd
             and margin.
           </p>
+          {session.grade === 10 && (
+            <div className="s-lab-events">
+              <label className="s-toggle">
+                <input
+                  type="checkbox"
+                  checked={session.marketingBoost}
+                  onChange={(e) => {
+                    update({ marketingBoost: e.target.checked });
+                    setTestedBusiness(false);
+                  }}
+                />
+                Marketing boost · +60 potential visitors, costs ₹750
+              </label>
+              <label className="s-toggle">
+                <input
+                  type="checkbox"
+                  checked={session.competitorDiscount}
+                  onChange={(e) => {
+                    update({ competitorDiscount: e.target.checked });
+                    setTestedBusiness(false);
+                  }}
+                />
+                Event: competitor discount · crowd falls 25%
+              </label>
+              <p className="s-small">
+                Class 10 challenge: compare price, spending and an external
+                market event. A bigger crowd does not always mean more profit.
+              </p>
+            </div>
+          )}
           <div className="s-two s-align-start">
             <div>
               <label className="s-range">
@@ -221,6 +290,12 @@ export default function HandsOnMiniLab() {
               </div>
             </div>
           </div>
+          {session.grade === 10 && (
+            <p className="s-small">
+              Marketing cost: ₹{business.marketingCost} · Total simulated cost:
+              ₹{business.totalCost}
+            </p>
+          )}
           <button
             className="s-button"
             onClick={() => {
@@ -231,6 +306,10 @@ export default function HandsOnMiniLab() {
                 labBusinessSnapshot: {
                   price: previous.labPrice,
                   budget: previous.labBudget,
+                  marketingBoost:
+                    previous.grade === 10 && previous.marketingBoost,
+                  competitorDiscount:
+                    previous.grade === 10 && previous.competitorDiscount,
                 },
               }));
             }}
@@ -252,8 +331,12 @@ export default function HandsOnMiniLab() {
             <summary>How does this sample model work?</summary>
             <p>
               Crowd = round(clamp(260 − 2 × price + 0.007 × budget, 20, 300)).
-              Revenue = crowd × price. Profit = revenue − budget. Margin =
-              profit ÷ revenue × 100. Budget is the total assumed cost.
+              {session.grade === 10
+                ? "Marketing adds 60 before the crowd cap and costs ₹750; a competitor discount multiplies estimated demand by 0.75 before rounding/capping. "
+                : ""}
+              Revenue = crowd × price. Profit = revenue − budget − marketing
+              cost. Margin = profit ÷ revenue × 100. Budget is the total assumed
+              cost.
             </p>
             <p>
               Fictional learning model, not a real demand forecast. Higher

@@ -28,7 +28,11 @@ export function testFloodRules(rules: boolean[]) {
     },
   ];
 }
-export function simulateStall(ticketPrice: number, stallBudget: number) {
+export function simulateStall(
+  ticketPrice: number,
+  stallBudget: number,
+  events: { marketingBoost?: boolean; competitorDiscount?: boolean } = {},
+) {
   const price = Math.max(
     10,
     Math.min(100, Number.isFinite(ticketPrice) ? ticketPrice : 30),
@@ -38,10 +42,19 @@ export function simulateStall(ticketPrice: number, stallBudget: number) {
     Math.min(10000, Number.isFinite(stallBudget) ? stallBudget : 3000),
   );
   const crowd = Math.round(
-    Math.max(20, Math.min(300, 260 - 2 * price + 0.007 * budget)),
+    Math.max(
+      20,
+      Math.min(
+        300,
+        (260 - 2 * price + 0.007 * budget + (events.marketingBoost ? 60 : 0)) *
+          (events.competitorDiscount ? 0.75 : 1),
+      ),
+    ),
   );
   const revenue = crowd * price;
-  const profit = revenue - budget;
+  const marketingCost = events.marketingBoost ? 750 : 0;
+  const totalCost = budget + marketingCost;
+  const profit = revenue - totalCost;
   return {
     crowd,
     revenue,
@@ -49,5 +62,65 @@ export function simulateStall(ticketPrice: number, stallBudget: number) {
     margin: Math.round((profit / revenue) * 100),
     budget,
     price,
+    marketingCost,
+    totalCost,
   };
+}
+export function testEnergyRules(
+  rules: boolean[],
+  priority: "safety" | "energy",
+) {
+  const cases = [
+    {
+      name: "People arrive after dark",
+      people: true,
+      day: false,
+      alarm: false,
+      before: false,
+      expected: true,
+    },
+    {
+      name: "Everyone leaves after dark",
+      people: false,
+      day: false,
+      alarm: false,
+      before: true,
+      expected: false,
+    },
+    {
+      name: "Fire alarm in an empty bright corridor",
+      people: false,
+      day: true,
+      alarm: true,
+      before: false,
+      expected: true,
+    },
+    {
+      name: "Bright daylight with people present",
+      people: true,
+      day: true,
+      alarm: false,
+      before: true,
+      expected: false,
+    },
+  ];
+  return cases.map((test) => {
+    const safety = () => (rules[2] && test.alarm ? true : undefined);
+    const energy = () =>
+      rules[3] && test.day
+        ? false
+        : rules[1] && !test.people
+          ? false
+          : undefined;
+    const first = priority === "safety" ? safety() : energy();
+    const second = priority === "safety" ? energy() : safety();
+    const on =
+      first ?? second ?? (rules[0] && test.people ? true : test.before);
+    return {
+      name: test.name,
+      expected: test.expected ? "Lights ON" : "Lights OFF",
+      actual: on ? "Lights ON" : "Lights OFF",
+      pass: on === test.expected,
+    };
+  });
 }

@@ -1,19 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import ts from "typescript";
+import { build } from "esbuild";
 const require = createRequire(import.meta.url);
 async function importTS(path) {
-  const source = await readFile(new URL(path, import.meta.url), "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
+  const result = await build({
+    entryPoints: [fileURLToPath(new URL(path, import.meta.url))],
+    bundle: true,
+    write: false,
+    platform: "node",
+    format: "esm",
   });
   return import(
-    `data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`
+    `data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`
   );
 }
 const data = await importTS("../src/school/data.ts");
@@ -216,6 +216,8 @@ test("business model updates turnout and profit with bounded finite outputs", as
   assert.deepEqual(simulateStall(30, 3000), {
     price: 30,
     budget: 3000,
+    marketingCost: 0,
+    totalCost: 3000,
     crowd: 221,
     revenue: 6630,
     profit: 3630,
@@ -428,4 +430,140 @@ test("revision vault covers each stream with rules and clearly separated exam tr
       assert.ok(sheet.check);
     }
   }
+});
+
+test("each Class 6–10 has a distinct five-scenario and three-puzzle bank with calibrated levels", async () => {
+  const { gradeDecks, gradePuzzles } = await importTS(
+    "../src/school/gradeContent.ts",
+  );
+  const scenarioIds = new Set(),
+    scenarioTitles = new Set(),
+    puzzleQuestions = new Set();
+  for (let grade = 6; grade <= 10; grade++) {
+    const deck = gradeDecks[grade];
+    assert.equal(deck.level, grade - 5);
+    assert.equal(deck.scenarios.length, 5);
+    assert.equal(gradePuzzles[grade].length, 3);
+    for (const scenario of deck.scenarios) {
+      assert.ok(!scenarioIds.has(scenario.id));
+      scenarioIds.add(scenario.id);
+      scenarioTitles.add(scenario.title);
+      assert.equal(scenario.options.length, 3);
+      scenario.options.forEach((option) =>
+        assert.equal(option.gains.length, 6),
+      );
+      if (grade <= 8) {
+        assert.notEqual(scenario.hinglish.title, scenario.title);
+        assert.equal(scenario.hinglish.options.length, 3);
+      }
+    }
+    for (const puzzle of gradePuzzles[grade]) {
+      puzzleQuestions.add(puzzle.question);
+      assert.ok(puzzle.options[puzzle.correct]);
+      assert.ok(puzzle.hint);
+    }
+  }
+  assert.equal(scenarioIds.size, 25);
+  assert.equal(scenarioTitles.size, 25);
+  assert.equal(puzzleQuestions.size, 15);
+});
+test("junior zones offer bilingual projects, wonder facts and grade-specific tasks without stream/exam data", async () => {
+  const { curiosityZones, curiosityTasks } = await importTS(
+    "../src/school/curiosityData.ts",
+  );
+  assert.equal(curiosityZones.length, 6);
+  for (const zone of curiosityZones) {
+    for (const lang of ["en", "hi"]) {
+      assert.equal(zone[lang].about.length, 2);
+      assert.equal(zone[lang].projects.length, 3);
+      assert.ok(zone[lang].fact);
+    }
+    assert.equal(zone.gains.length, 6);
+    assert.ok(
+      !("exams" in zone) && !("stream" in zone) && !("careers" in zone),
+    );
+  }
+  const questions = new Set();
+  for (const grade of [6, 7, 8]) {
+    assert.equal(curiosityTasks[grade].length, 6);
+    for (const task of curiosityTasks[grade]) {
+      questions.add(task.en.question);
+      assert.equal(task.en.options.length, task.hi.options.length);
+      assert.ok(task.en.options[task.correct]);
+      assert.ok(task.hi.options[task.correct]);
+    }
+  }
+  assert.equal(questions.size, 18);
+});
+test("curiosity stars update appropriate radar axes once only and never affect senior/decider axes", () => {
+  const before = data.calculateScores([], false, 6, []);
+  const one = data.calculateScores([], false, 6, [0]);
+  assert.ok(one.Finance > before.Finance);
+  assert.deepEqual(one, data.calculateScores([], false, 6, [0, 0, 0]));
+  assert.deepEqual(
+    data.calculateScores([], false, 9, [0, 1]),
+    data.calculateScores([], false, 9, []),
+  );
+});
+test("Class 8 four-rule energy lab requires conflict resolution and every rule", async () => {
+  const { testEnergyRules } = await importTS("../src/school/miniLabModel.ts");
+  assert.ok(
+    testEnergyRules([true, true, true, true], "safety").every((t) => t.pass),
+  );
+  assert.ok(
+    !testEnergyRules([true, true, true, true], "energy").every((t) => t.pass),
+  );
+  for (let missing = 0; missing < 4; missing++) {
+    const rules = [true, true, true, true];
+    rules[missing] = false;
+    assert.ok(!testEnergyRules(rules, "safety").every((t) => t.pass));
+  }
+});
+test("Class 10 market events affect turnout and costs while Class 9 defaults stay unchanged", async () => {
+  const { simulateStall } = await importTS("../src/school/miniLabModel.ts");
+  const base = simulateStall(30, 3000);
+  const marketing = simulateStall(30, 3000, { marketingBoost: true });
+  const competitor = simulateStall(30, 3000, { competitorDiscount: true });
+  assert.equal(marketing.marketingCost, 750);
+  assert.equal(marketing.totalCost, 3750);
+  assert.ok(marketing.crowd > base.crowd);
+  assert.ok(competitor.crowd < base.crowd);
+  assert.equal(base.totalCost, 3000);
+});
+test("discovery progress switches atomically by class and safely restores malformed data", async () => {
+  const m = await importTS("../src/school/discoveryProgress.ts");
+  let current = {
+    ...m.freshDiscovery(),
+    grade: 6,
+    discoveryGrade: 6,
+    gradeProgress: {},
+    answers: [1],
+    curiosityStars: [0],
+  };
+  let next = m.transitionDiscovery(current, { ...current, grade: 7 });
+  assert.deepEqual(next.answers, []);
+  assert.deepEqual(next.curiosityStars, []);
+  assert.equal(next.discoveryGrade, 7);
+  next = { ...next, answers: [2, 0], gamesSolved: [1] };
+  let back = m.transitionDiscovery(next, { ...next, grade: 6 });
+  assert.deepEqual(back.answers, [1]);
+  assert.deepEqual(back.curiosityStars, [0]);
+  assert.deepEqual(back.gamesSolved, []);
+  const senior = m.transitionDiscovery(back, { ...back, grade: 12 });
+  assert.deepEqual(senior.answers, [1]);
+  assert.equal(senior.discoveryGrade, 6);
+  const grade7 = m.transitionDiscovery(senior, { ...senior, grade: 7 });
+  assert.deepEqual(grade7.answers, [2, 0]);
+  assert.deepEqual(grade7.gamesSolved, [1]);
+  assert.deepEqual(m.restoreDiscovery(null), m.freshDiscovery());
+  const bad = m.restoreDiscovery({
+    curiosityStars: [0, 0, 99, -1],
+    trafficRules: [null],
+    trafficPriority: "invalid",
+    answers: [9, 1],
+  });
+  assert.deepEqual(bad.curiosityStars, [0]);
+  assert.deepEqual(bad.trafficRules, [false, false, false, false]);
+  assert.equal(bad.trafficPriority, "energy");
+  assert.deepEqual(bad.answers, [1]);
 });

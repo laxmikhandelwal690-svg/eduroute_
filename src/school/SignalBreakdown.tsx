@@ -6,10 +6,12 @@ export default function SignalBreakdown() {
   const { evidence } = signalEvidence(
     session.answers,
     session.labCompleted.business,
+    session.discoveryGrade,
+    session.curiosityStars,
   );
   const snapshot = session.labBusinessSnapshot;
   const experiment = snapshot
-    ? simulateStall(snapshot.price, snapshot.budget)
+    ? simulateStall(snapshot.price, snapshot.budget, snapshot)
     : null;
   return (
     <details className="s-signal-breakdown">
@@ -44,8 +46,10 @@ export default function SignalBreakdown() {
         <p className="s-small">
           Last tested mini-lab: ticket ₹{snapshot!.price}, budget ₹
           {snapshot!.budget}; estimated crowd {experiment.crowd}, simulated
-          profit ₹{experiment.profit}. Finance +8, Logic +4, Leadership +3 are
-          awarded once for testing, regardless of profit/loss.
+          profit ₹{experiment.profit}. Marketing boost:{" "}
+          {snapshot!.marketingBoost ? "on" : "off"}; competitor discount:{" "}
+          {snapshot!.competitorDiscount ? "on" : "off"}. Finance +8, Logic +4,
+          Leadership +3 are awarded once for testing, regardless of profit/loss.
         </p>
       )}
       {session.labCompleted.business && !experiment && (

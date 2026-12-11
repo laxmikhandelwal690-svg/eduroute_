@@ -1,45 +1,23 @@
+import { gradePuzzles, gradeDecks, discoveryGrade } from "./gradeContent";
 import { useState } from "react";
 import { CheckCircle2, Puzzle, Award } from "lucide-react";
 import { useSchool } from "./SchoolState";
 import { SectionHeading } from "./SchoolUI";
-const puzzles = [
-  {
-    title: "Pattern detective",
-    question: "2, 6, 12, 20… What comes next?",
-    options: ["28", "30", "40"],
-    correct: 1,
-    hint: "Look at the gaps: +4, +6, +8. What is the next gap?",
-  },
-  {
-    title: "The fair-share challenge",
-    question:
-      "Three teams share 24 tokens equally. How many does each team get?",
-    options: ["6", "12", "8"],
-    correct: 2,
-    hint: "Divide the total into three equal groups.",
-  },
-  {
-    title: "Test like a scientist",
-    question:
-      "To test whether light affects plant growth, what should change between two otherwise similar groups?",
-    options: [
-      "Only the light",
-      "Light, water and soil",
-      "Only the plant names",
-    ],
-    correct: 0,
-    hint: "A fair experiment changes one variable and keeps the others the same.",
-  },
-];
 export default function BrainBreakers({
   compact = false,
 }: {
   compact?: boolean;
 }) {
   const { session, setSession } = useSchool();
+  const grade = discoveryGrade(session.grade);
+  const puzzles = gradePuzzles[grade];
   const [feedback, setFeedback] = useState<Record<number, string>>({});
   return (
     <section>
+      <span className="s-chip">
+        Class {session.grade} · Level {gradeDecks[grade].level} —{" "}
+        {gradeDecks[grade].focus}
+      </span>
       <SectionHeading
         eyebrow="BRAIN-BREAKER GAMES"
         title={
@@ -105,14 +83,24 @@ export function SkillBadges() {
   const { session } = useSchool();
   const badges = [
     {
+      name: "Curiosity Scout",
+      earned: session.curiosityStars.length > 0,
+      description: "Earn your first Curiosity Star in an interest zone.",
+    },
+    {
+      name: "Six-Star Discoverer",
+      earned: session.curiosityStars.length === 6,
+      description: "Explore all six curiosity zones for your class.",
+    },
+    {
       name: "First Spark",
       earned: session.answers.length > 0,
-      description: "Answer your first School Fest scenario.",
+      description: "Answer your first class discovery scenario.",
     },
     {
       name: "Talent Explorer",
       earned: session.answers.length === 5,
-      description: "Complete all five School Fest scenarios.",
+      description: "Complete all five discovery scenarios for your class.",
     },
     {
       name: "Brain Breaker",

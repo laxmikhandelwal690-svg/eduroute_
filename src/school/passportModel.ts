@@ -13,21 +13,27 @@ export function passportSummary(
   labComplete: boolean,
   junior: boolean,
   practiceBoost = false,
+  curiosityBoost = false,
 ) {
   if (answerCount === 5) {
     const ranked = (Object.keys(scores) as (keyof Scores)[]).sort(
       (a, b) => scores[b] - scores[a],
     );
     const tied = ranked.filter((axis) => scores[axis] === scores[ranked[0]]);
+    const sourceLabel = curiosityBoost
+      ? "Quiz + curiosity signals"
+      : practiceBoost
+        ? "Quiz + lab signals"
+        : "Quiz signals";
     return {
       unlocked: true,
       ...traits[ranked[0]],
       source:
         tied.length > 1
-          ? `${practiceBoost ? "Quiz + lab signals" : "Quiz signals"} · joint top: ${tied.join(" + ")}`
-          : `${practiceBoost ? "Quiz + lab signals" : "Quiz signals"} · ${ranked[0]}`,
+          ? `${sourceLabel} · joint top: ${tied.join(" + ")}`
+          : `${sourceLabel} · ${ranked[0]}`,
       footnote:
-        "Based on five playful choices—not a validated aptitude assessment. Explore every stream.",
+        "Based on class discovery signals—not a validated aptitude assessment. Explore every stream.",
     };
   }
   return {

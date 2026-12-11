@@ -30,7 +30,11 @@ function GradeDashboard() {
         />
         <HandsOnMiniLab />
         <div className="s-two s-align-start">
-          <TalentRadar scores={scores} count={session.answers.length} />
+          <TalentRadar
+            scores={scores}
+            count={session.answers.length}
+            starsCount={session.curiosityStars.length}
+          />
           <StreamReport />
         </div>
         <details className="s-card s-radar-refresh">
@@ -55,7 +59,11 @@ function GradeDashboard() {
       </div>
       <div className="s-lab-grid">
         <ScenarioQuiz />
-        <TalentRadar scores={scores} count={session.answers.length} />
+        <TalentRadar
+          scores={scores}
+          count={session.answers.length}
+          starsCount={session.curiosityStars.length}
+        />
       </div>
       <div className="s-workspace-section">
         <SkillPassport />
@@ -126,7 +134,7 @@ export default function SchoolWorkspace() {
   };
   return (
     <div
-      key={`${getGradeTier(session.grade)}-${requested}`}
+      key={`${session.grade}-${requested}`}
       className="s-grade-workspace"
       data-grade-tier={getGradeTier(session.grade)}
     >

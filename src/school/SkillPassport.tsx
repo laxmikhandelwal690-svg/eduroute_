@@ -21,6 +21,7 @@ export default function SkillPassport() {
     junior ? session.labCompleted.logic : session.labCompleted.business,
     junior,
     !junior && session.labCompleted.business,
+    junior && session.curiosityStars.length > 0,
   );
   const displayName = name.trim() || "Curious Explorer";
   async function saveCard() {
@@ -147,7 +148,7 @@ export default function SkillPassport() {
           <p>
             Finish all five quiz cards{" "}
             {junior
-              ? "or pass the three logic-lab tests"
+              ? "or pass your class logic-lab tests"
               : "or run your stall experiment"}{" "}
             to unlock a free Skill Passport. No account needed.
           </p>

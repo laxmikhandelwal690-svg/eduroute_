@@ -1,3 +1,10 @@
+import {
+  freshDiscovery,
+  restoreDiscovery,
+  transitionDiscovery,
+  type DiscoveryGrade,
+  type DiscoveryProgress,
+} from "./discoveryProgress";
 import { captureTime, logSprintErrors } from "./sprintModel";
 import {
   createContext,
@@ -6,16 +13,18 @@ import {
   useMemo,
   useState,
   type ReactNode,
+  type SetStateAction,
 } from "react";
 import { calculateScores, streams, type ErrorEntry, type Stream } from "./data";
 import { restoreSprint, type Sprint, type SprintError } from "./sprintModel";
 import { examQuestions } from "./examData";
-type Session = {
+type Session = DiscoveryProgress & {
   grade: number;
   sprints: Partial<Record<Stream, Sprint>>;
   sprintErrors: SprintError[];
-  labBusinessSnapshot: { price: number; budget: number } | null;
-  answers: number[];
+  discoveryVersion: 2;
+  discoveryGrade: DiscoveryGrade;
+  gradeProgress: Partial<Record<DiscoveryGrade, DiscoveryProgress>>;
   stream: Stream;
   errors: ErrorEntry[];
   attempts: Record<string, number[]>;
@@ -24,19 +33,16 @@ type Session = {
   budget: number[];
   debate: string;
   started: boolean;
-  gamesSolved: number[];
   language: "en" | "hinglish";
-  labRules: boolean[];
-  labPrice: number;
-  labBudget: number;
-  labCompleted: { logic: boolean; business: boolean };
 };
 const initial: Session = {
   grade: 10,
+  discoveryVersion: 2,
+  discoveryGrade: 10,
+  gradeProgress: {},
+  ...freshDiscovery(),
   sprints: {},
   sprintErrors: [],
-  labBusinessSnapshot: null,
-  answers: [],
   stream: "Science",
   errors: [],
   attempts: {},
@@ -45,12 +51,7 @@ const initial: Session = {
   budget: [4000, 3000, 3000],
   debate: "",
   started: false,
-  gamesSolved: [],
   language: "en",
-  labRules: [false, false, false],
-  labPrice: 30,
-  labBudget: 3000,
-  labCompleted: { logic: false, business: false },
 };
 function load(): Session {
   try {
@@ -59,6 +60,24 @@ function load(): Session {
     );
     if (!raw || !Number.isInteger(raw.grade) || raw.grade < 6 || raw.grade > 12)
       return initial;
+    const discoveryGrade =
+      raw.grade <= 10
+        ? (raw.grade as DiscoveryGrade)
+        : [6, 7, 8, 9, 10].includes(raw.discoveryGrade)
+          ? (raw.discoveryGrade as DiscoveryGrade)
+          : 10;
+    const gradeProgress =
+      raw.discoveryVersion === 2
+        ? Object.fromEntries(
+            [6, 7, 8, 9, 10].flatMap((grade) =>
+              raw.gradeProgress?.[grade]
+                ? [[grade, restoreDiscovery(raw.gradeProgress[grade])]]
+                : [],
+            ),
+          )
+        : {};
+    const active =
+      raw.discoveryVersion === 2 ? restoreDiscovery(raw) : freshDiscovery();
     return {
       ...initial,
       grade: raw.grade,
@@ -103,44 +122,7 @@ function load(): Session {
             )
             .slice(0, 15)
         : [],
-      labBusinessSnapshot:
-        raw.labBusinessSnapshot &&
-        Number.isFinite(raw.labBusinessSnapshot.price) &&
-        raw.labBusinessSnapshot.price >= 10 &&
-        raw.labBusinessSnapshot.price <= 100 &&
-        Number.isFinite(raw.labBusinessSnapshot.budget) &&
-        raw.labBusinessSnapshot.budget >= 1000 &&
-        raw.labBusinessSnapshot.budget <= 10000
-          ? {
-              price: raw.labBusinessSnapshot.price,
-              budget: raw.labBusinessSnapshot.budget,
-            }
-          : null,
       language: raw.language === "hinglish" ? "hinglish" : "en",
-      labRules:
-        Array.isArray(raw.labRules) &&
-        raw.labRules.length === 3 &&
-        raw.labRules.every((v: unknown) => typeof v === "boolean")
-          ? raw.labRules
-          : initial.labRules,
-      labPrice: Number.isFinite(raw.labPrice)
-        ? Math.min(100, Math.max(10, Math.round(raw.labPrice / 5) * 5))
-        : initial.labPrice,
-      labBudget: Number.isFinite(raw.labBudget)
-        ? Math.min(10000, Math.max(1000, Math.round(raw.labBudget / 250) * 250))
-        : initial.labBudget,
-      labCompleted: {
-        logic: raw.labCompleted?.logic === true,
-        business: raw.labCompleted?.business === true,
-      },
-      answers: Array.isArray(raw.answers)
-        ? raw.answers
-            .slice(0, 5)
-            .filter(
-              (v: unknown) =>
-                Number.isInteger(v) && Number(v) >= 0 && Number(v) <= 2,
-            )
-        : [],
       stream: streams.includes(raw.stream) ? raw.stream : "Science",
       target: Number.isFinite(raw.target)
         ? Math.max(0, Math.min(100, raw.target))
@@ -157,16 +139,6 @@ function load(): Session {
           : initial.budget,
       debate: typeof raw.debate === "string" ? raw.debate.slice(0, 2000) : "",
       started: raw.started === true,
-      gamesSolved: Array.isArray(raw.gamesSolved)
-        ? [
-            ...new Set<number>(
-              raw.gamesSolved.filter(
-                (id: unknown) =>
-                  Number.isInteger(id) && Number(id) >= 0 && Number(id) < 3,
-              ),
-            ),
-          ]
-        : [],
       attempts: Object.fromEntries(
         streams.map((stream) => [
           stream,
@@ -194,13 +166,24 @@ function load(): Session {
             )
             .slice(0, 9)
         : [],
+      ...active,
+      discoveryVersion: 2,
+      discoveryGrade,
+      gradeProgress,
     };
   } catch {
     return initial;
   }
 }
 function useSession() {
-  const [session, setSession] = useState<Session>(load);
+  const [session, setRawSession] = useState<Session>(load);
+  function setSession(action: SetStateAction<Session>) {
+    setRawSession((previous) => {
+      const next = typeof action === "function" ? action(previous) : action;
+      if (next === previous || next.grade === previous.grade) return next;
+      return transitionDiscovery(previous, next);
+    });
+  }
   useEffect(() => {
     const expire = () =>
       setSession((previous) => {
@@ -245,9 +228,16 @@ function useSession() {
     () =>
       calculateScores(
         session.answers,
-        session.grade >= 9 && session.labCompleted.business,
+        session.discoveryGrade >= 9 && session.labCompleted.business,
+        session.discoveryGrade,
+        session.curiosityStars,
       ),
-    [session.answers, session.grade, session.labCompleted.business],
+    [
+      session.answers,
+      session.discoveryGrade,
+      session.labCompleted.business,
+      session.curiosityStars,
+    ],
   );
   function update(patch: Partial<Session>) {
     setSession((previous) => ({ ...previous, ...patch }));
@@ -267,7 +257,16 @@ function useSession() {
     askBuddy,
     storageWarning,
     reset: () => {
-      setSession(initial);
+      // Keep the selected grade while clearing progress. Changing tiers during
+      // reset can race a restricted route's redirect back to the landing page.
+      setRawSession((previous) => ({
+        ...initial,
+        ...freshDiscovery(),
+        grade: previous.grade,
+        discoveryGrade:
+          previous.grade <= 10 ? (previous.grade as DiscoveryGrade) : 10,
+        gradeProgress: {},
+      }));
       setBuddyOpen(false);
     },
   };
