@@ -1,0 +1,228 @@
+import "./school.css";
+import { Link, useParams } from "react-router-dom";
+import {
+  ArrowUpRight,
+  Check,
+  ShieldCheck,
+  PhoneOff,
+  SlidersHorizontal,
+} from "lucide-react";
+import { collegeSamples, streams, type Stream } from "./data";
+import { useSchool } from "./SchoolState";
+import { SectionHeading } from "./SchoolUI";
+export default function CollegeConnector() {
+  const { session, update, scores } = useSchool();
+  const eligible = collegeSamples.filter(
+    (college) =>
+      college.stream === session.stream && session.target >= college.threshold,
+  );
+  return (
+    <>
+      <SectionHeading
+        eyebrow="THE SCHOOL → COLLEGE BRIDGE"
+        title="Your next chapter. Not another spam call."
+        text="Compare transparent criteria before sharing anything. No phone number. No lead sales. No admission promises."
+      />
+      <div className="s-bridge-banner">
+        <ShieldCheck size={32} />
+        <div>
+          <h3>Verified Criteria Match — Zero Spam Guarantee</h3>
+          <p>
+            Exhibition simulation: fictional colleges, sample criteria, and
+            simulated blocked calls. No real verification or call-blocking
+            service is active.
+          </p>
+        </div>
+        <span className="s-chip">DEMO ONLY</span>
+      </div>
+      <div className="s-bridge-grid">
+        <aside className="s-card">
+          <span className="s-eyebrow">
+            <SlidersHorizontal size={15} /> YOUR MATCH INPUTS
+          </span>
+          <label className="s-label">
+            Target stream
+            <select
+              value={session.stream}
+              onChange={(e) => update({ stream: e.target.value as Stream })}
+            >
+              {streams.map((stream) => (
+                <option key={stream}>{stream}</option>
+              ))}
+            </select>
+          </label>
+          <label className="s-range">
+            <span>
+              Target academic score <b>{session.target}%</b>
+            </span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={session.target}
+              onChange={(e) => update({ target: Number(e.target.value) })}
+            />
+          </label>
+          <p className="s-small">
+            Normalised demo score, not an actual JEE/NEET/CUET cutoff. Real
+            entrance scores are not interchangeable.
+          </p>
+          <div className="s-divider" />
+          <h4>Talent signals used</h4>
+          {Object.entries(scores).map(([axis, score]) => (
+            <div className="s-between s-small" key={axis}>
+              <span>{axis}</span>
+              <b>{score}/100</b>
+            </div>
+          ))}
+          <p className="s-small">
+            Demo fit = 70% target academic score + 30% relevant affinity.
+            Eligibility uses an illustrative threshold, not a real admission
+            prediction.
+          </p>
+        </aside>
+        <div className="s-stack">
+          <p className="s-small" aria-live="polite">
+            {eligible.length} sample match{eligible.length !== 1 ? "es" : ""}{" "}
+            meet your stream and target criteria.
+          </p>
+          {!eligible.length && (
+            <section className="s-card s-empty">
+              <ShieldCheck />
+              <h3>No sample matches yet.</h3>
+              <p>
+                The {session.stream} sample requires at least{" "}
+                {
+                  collegeSamples.find((c) => c.stream === session.stream)
+                    ?.threshold
+                }
+                %. Adjust the target to explore; never treat this as a real
+                cutoff.
+              </p>
+            </section>
+          )}
+          {eligible.map((college) => {
+            const fit = Math.round(
+              session.target * 0.7 + scores[college.axis] * 0.3,
+            );
+            return (
+              <article className="s-card s-college" key={college.id}>
+                <div className="s-between">
+                  <span className="s-chip green">
+                    <ShieldCheck size={14} /> SAMPLE CRITERIA CHECKED
+                  </span>
+                  <span className="s-small">FICTIONAL INSTITUTION</span>
+                </div>
+                <h3>{college.name}</h3>
+                <p>
+                  {college.city} · {college.course}
+                </p>
+                <strong className="s-college-fit">
+                  {fit}% <small>Academic + {college.focus} Interest Fit</small>
+                </strong>
+                <ul className="s-checks">
+                  <li>
+                    <Check size={15} /> {session.stream} stream aligns with this
+                    programme
+                  </li>
+                  <li>
+                    <Check size={15} /> Target {session.target}% ≥ sample
+                    threshold {college.threshold}%
+                  </li>
+                  <li>
+                    <Check size={15} /> {college.axis} radar signal:{" "}
+                    {scores[college.axis]}/100
+                  </li>
+                  <li>
+                    <Check size={15} /> No personal contact details collected or
+                    shared
+                  </li>
+                </ul>
+                <Link
+                  className="s-button"
+                  to={`/college-discovery/${college.id}`}
+                >
+                  Open Full Profile in EDUROUTE College Portal{" "}
+                  <ArrowUpRight size={16} />
+                </Link>
+              </article>
+            );
+          })}
+          <section className="s-card s-spam">
+            <PhoneOff />
+            <div>
+              <h3>Unverified admission calls: blocked in this demo.</h3>
+              <p>
+                3 simulated requests rejected: unknown caller, unverified fees,
+                and guaranteed-seat pitch. This is a visual simulation, not
+                access to your phone or call history.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}
+export function CollegeProfilePreview() {
+  const { id } = useParams();
+  const college = collegeSamples.find((item) => item.id === id);
+  return (
+    <div className="school-app school-focus">
+      <header className="s-preview-header">
+        <Link className="s-brand" to="/">
+          EDUROUTE <span>College Portal</span>
+        </Link>
+        <Link className="s-button secondary" to="/school/bridge">
+          ← Back to School Bridge
+        </Link>
+      </header>
+      <main className="s-main">
+        <span className="s-chip">
+          EXHIBITION PROFILE PREVIEW · FICTIONAL INSTITUTION
+        </span>
+        {college ? (
+          <>
+            <h1>{college.name}</h1>
+            <p>
+              {college.city} · {college.course}
+            </p>
+            <div className="s-two">
+              <section className="s-card">
+                <h2>Programme snapshot</h2>
+                <p>{college.details}</p>
+                <p>Illustrative fee: {college.fee}</p>
+                <p>
+                  Entry route: {college.stream} stream, with a sample threshold
+                  of {college.threshold}% for demonstration only.
+                </p>
+              </section>
+              <section className="s-card">
+                <ShieldCheck size={32} />
+                <h2>Verify before you apply.</h2>
+                <p>
+                  This fictional profile demonstrates the school-to-college
+                  handoff. No real accreditation, placement results, or
+                  admission availability is claimed.
+                </p>
+                <p>
+                  For real applications, check official regulator records, the
+                  institution's prospectus, total fees, and written refund
+                  policies. Never pay a caller for a “guaranteed seat”.
+                </p>
+                <Link className="s-button" to="/">
+                  Explore the main College Portal <ArrowUpRight size={16} />
+                </Link>
+              </section>
+            </div>
+          </>
+        ) : (
+          <>
+            <h1>Sample college not found</h1>
+            <Link to="/school/bridge">Return to sample matches</Link>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

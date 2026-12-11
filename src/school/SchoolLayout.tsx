@@ -1,0 +1,100 @@
+import { useEffect } from "react";
+import { Link, Outlet, useLocation, useSearchParams } from "react-router-dom";
+import { Bot, ShieldCheck } from "lucide-react";
+import { SchoolProvider, useSchool } from "./SchoolState";
+import { getGradeTier, tierConfig } from "./gradeTiers";
+import SchoolNavbar from "./SchoolNavbar";
+import BuddyAIChat from "./BuddyAIChat";
+import "./school.css";
+function SchoolShell() {
+  const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
+    useSchool();
+  const location = useLocation();
+  const [params, setParams] = useSearchParams();
+  const gradeParam = params.get("class");
+  useEffect(() => {
+    if (!gradeParam) return;
+    const grade = Number(gradeParam);
+    if (Number.isInteger(grade) && grade >= 6 && grade <= 12)
+      update({ grade, started: true });
+    const next = new URLSearchParams(params);
+    next.delete("class");
+    setParams(next, { replace: true });
+    // Grade query is consumed once when entering from the main site's School card.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gradeParam]);
+  useEffect(() => {
+    document.title = "EDUROUTE School | Discover your next chapter";
+    return () => {
+      document.title = "EDUROUTE";
+    };
+  }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+  return (
+    <div
+      className={`school-app ${session.grade >= 11 ? "school-focus" : "school-play"}`}
+    >
+      <a className="s-skip" href="#school-main">
+        Skip to school content
+      </a>
+      <SchoolNavbar />
+      <main id="school-main" className="s-main">
+        <div className="s-context-line">
+          <span>
+            <i /> {tierConfig[getGradeTier(session.grade)].title.toUpperCase()}{" "}
+            / CLASS {session.grade}
+          </span>
+          <span>YOUR JOURNEY, YOUR PACE.</span>
+        </div>
+        {storageWarning && (
+          <p role="status" className="s-warning">
+            Browser storage is unavailable. Your demo works, but progress will
+            reset on refresh.
+          </p>
+        )}
+        {!gradeParam && <Outlet />}
+      </main>
+      <footer className="s-footer">
+        <Link to="/school" className="s-brand">
+          EDUROUTE <span>School</span>
+        </Link>
+        <p>
+          <ShieldCheck size={15} /> Exhibition prototype. Guidance, not
+          diagnosis. College data is fictional.
+        </p>
+        <button
+          onClick={() => {
+            if (
+              window.confirm(
+                "Reset all school demo progress saved in this browser?",
+              )
+            )
+              reset();
+          }}
+        >
+          Reset demo data
+        </button>
+      </footer>
+      <button className="s-buddy-launch" onClick={() => askBuddy()}>
+        <Bot size={22} />
+        <span>
+          Ask Buddy
+          <small>
+            {session.grade >= 11 ? "EXAM STRATEGIST" : "CURIOSITY CO-PILOT"}
+          </small>
+        </span>
+        <span className="s-buddy-dot" />
+      </button>
+      {buddyOpen && <BuddyAIChat key={session.grade >= 11 ? "exam" : "lab"} />}
+    </div>
+  );
+}
+export default function SchoolLayout() {
+  return (
+    <SchoolProvider>
+      <SchoolShell />
+    </SchoolProvider>
+  );
+}

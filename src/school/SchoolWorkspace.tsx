@@ -1,0 +1,125 @@
+import type { ReactNode } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useSchool } from "./SchoolState";
+import { canAccessSchoolPage, getGradeTier, tierConfig } from "./gradeTiers";
+import { SectionHeading } from "./SchoolUI";
+import ScenarioQuiz from "./ScenarioQuiz";
+import TalentRadar from "./TalentRadar";
+import Challenges from "./Challenges";
+import CareerExplorer from "./CareerExplorer";
+import StreamReport from "./StreamReport";
+import LaunchpadDashboard, { ParallelCareers } from "./LaunchpadDashboard";
+import ErrorNotebook from "./ErrorNotebook";
+import CollegeConnector from "./CollegeConnector";
+import BrainBreakers, { SkillBadges } from "./BrainBreakers";
+
+function GradeDashboard() {
+  const { session, scores } = useSchool();
+  const tier = getGradeTier(session.grade);
+  if (tier === "senior")
+    return (
+      <>
+        <LaunchpadDashboard />
+        <CollegeConnector />
+      </>
+    );
+  if (tier === "decider")
+    return (
+      <>
+        <SectionHeading
+          eyebrow={`CLASS ${session.grade} / ${tierConfig[tier].title}`}
+          title="Choose a direction. Not a label."
+          text="Your interests, subjects, and real careers—in one focused workspace for your next stream decision."
+        />
+        <div className="s-two s-align-start">
+          <TalentRadar scores={scores} count={session.answers.length} />
+          <StreamReport />
+        </div>
+        <details className="s-card s-radar-refresh">
+          <summary>
+            Discover or update my talent signals · 5 quick scenarios
+          </summary>
+          <ScenarioQuiz />
+        </details>
+        <CareerExplorer />
+      </>
+    );
+  return (
+    <>
+      <SectionHeading
+        eyebrow={`CLASS ${session.grade} / ${tierConfig[tier].title}`}
+        title="Explore your spark. One small challenge at a time."
+        text="Make five real-world choices, watch your talents grow, and give your brain a playful challenge."
+      />
+      <div className="s-lab-grid">
+        <ScenarioQuiz />
+        <TalentRadar scores={scores} count={session.answers.length} />
+      </div>
+      <div className="s-workspace-section">
+        <Challenges visualOnly />
+      </div>
+      <BrainBreakers compact />
+    </>
+  );
+}
+
+/** A render-time guard: hidden-tier modules never mount, including on direct URLs. */
+export default function SchoolWorkspace() {
+  const { session } = useSchool();
+  const { pathname, search } = useLocation();
+  const requested = pathname.replace(/^\/school\/?/, "");
+  // Preserve old bookmarks without letting an old link change the selected grade.
+  if (requested === "lab" || requested === "launchpad")
+    return <Navigate to={`/school/dashboard${search}`} replace />;
+  if (!canAccessSchoolPage(session.grade, requested))
+    return <Navigate to="/school/dashboard" replace />;
+  const pages: Record<string, ReactNode> = {
+    dashboard: <GradeDashboard />,
+    interests: <CareerExplorer />,
+    careers: <CareerExplorer />,
+    report: (
+      <>
+        <SectionHeading
+          eyebrow="STREAM & CAREER DECIDER"
+          title="Let your interests join the conversation."
+        />
+        <StreamReport />
+      </>
+    ),
+    games: (
+      <>
+        <BrainBreakers />
+        <Challenges />
+      </>
+    ),
+    badges: <SkillBadges />,
+    notebook: (
+      <>
+        <SectionHeading
+          eyebrow="EXAM & COLLEGE LAUNCHPAD"
+          title="Turn each mistake into your next strength."
+        />
+        <ErrorNotebook />
+      </>
+    ),
+    parallel: (
+      <>
+        <SectionHeading
+          eyebrow="BEYOND YOUR TARGET EXAM"
+          title="More than one path forward."
+        />
+        <ParallelCareers />
+      </>
+    ),
+    bridge: <CollegeConnector />,
+  };
+  return (
+    <div
+      key={`${getGradeTier(session.grade)}-${requested}`}
+      className="s-grade-workspace"
+      data-grade-tier={getGradeTier(session.grade)}
+    >
+      {pages[requested]}
+    </div>
+  );
+}
