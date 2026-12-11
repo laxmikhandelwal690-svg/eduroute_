@@ -2,28 +2,28 @@
 .school-app {
   --s-radius: 16px;
   --s-shadow: 0 3px 5px #0f172a03, 0 12px 34px #0f172a06;
-  --s-bg: #f8fafc;
-  --s-panel: #fff;
-  --s-panel2: #f1f5f9;
-  --s-line: #dce4ee;
-  --s-text: #18253c;
-  --s-muted: #56677e;
-  --s-accent: #4f46e5;
-  --s-accent-ink: #fff;
+  --s-bg: #0f172a;
+  --s-panel: #182338;
+  --s-panel2: #1e293b;
+  --s-line: #344158;
+  --s-text: #f1f5f9;
+  --s-muted: #b1bdd0;
+  --s-accent: #b3c4ff;
+  --s-accent-ink: #142345;
   background: var(--s-bg);
   color: var(--s-text);
-  color-scheme: light;
+  color-scheme: dark;
   line-height: 1.5;
 }
 .school-app.school-junior {
-  --s-bg: #f7fafc;
-  --s-accent: #4f46e5;
-  --s-accent-ink: #fff;
+  --s-bg: #111a2c;
+  --s-accent: #b7b2ff;
+  --s-accent-ink: #142345;
 }
 .school-app.school-decider {
-  --s-bg: #f4f7fb;
-  --s-accent: #0f766e;
-  --s-accent-ink: #fff;
+  --s-bg: #101c2a;
+  --s-accent: #76d0c4;
+  --s-accent-ink: #142345;
 }
 .school-app.school-senior {
   --s-bg: #0d1422;
@@ -236,9 +236,9 @@
   letter-spacing: 0.025em;
 }
 .school-app .s-chip.green {
-  background: #ecfdf5;
-  color: #047857;
-  border-color: #a7f3d0;
+  background: #173b35;
+  color: #86dfbc;
+  border-color: #326454;
 }
 .school-app .s-rule-card {
   background: var(--s-panel2);
@@ -487,14 +487,14 @@
   margin-top: 0;
 }
 .school-app .s-status-gap {
-  background: #fef2f2;
-  color: #b91c1c;
-  border-color: #fecaca;
+  background: #3e2530;
+  color: #f5a7ad;
+  border-color: #71404b;
 }
 .school-app .s-status-time {
-  background: #fffbeb;
-  color: #92400e;
-  border-color: #fde68a;
+  background: #3d3321;
+  color: #f4ce83;
+  border-color: #705b35;
 }
 .school-app .s-cause-0 [role="meter"] > span {
   background: #f87171;
@@ -566,10 +566,10 @@
   color: var(--s-accent-ink);
 }
 .school-app:not(.school-senior) :is(.s-test-pass, .s-curiosity-earned) {
-  color: #047857;
+  color: #86dfbc;
 }
 .school-app:not(.school-senior) .s-test-fail {
-  color: #92400e;
+  color: #f4ce83;
 }
 .school-app:not(.school-senior)
   :is(
@@ -592,7 +592,7 @@
   color: var(--s-text);
 }
 .school-app:not(.school-senior) .s-curiosity-stars {
-  color: #b45309;
+  color: #f4ce83;
 }
 .school-app .s-curiosity-stars svg {
   animation: s-star-pop 0.35s ease-out;
@@ -824,10 +824,10 @@
 .school-high-contrast
   .school-app:not(.school-senior)
   :is(p, small, label, summary) {
-  color: #1e293b;
+  color: #f1f5f9;
 }
 .school-high-contrast .school-app:not(.school-senior) .s-card {
-  border-color: #64748b;
+  border-color: #94a3b8;
 }
 .school-reduced-motion .school-app * {
   animation: none !important;
@@ -1062,8 +1062,8 @@
   color: var(--s-accent);
 }
 .school-app:not(.school-senior) .s-tags span {
-  color: #4338ca;
-  background: #eef2ff;
+  color: #c4b5fd;
+  background: #292c50;
 }
 @media print {
   .school-app .s-print-sheet {

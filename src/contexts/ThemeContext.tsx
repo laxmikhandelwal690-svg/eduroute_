@@ -18,40 +18,11 @@ type ThemeContextValue = {
 
 const STORAGE_KEY = "eduroute-theme";
 
-const ThemeContext = createContext<
-  ThemeContextValue | undefined
->(undefined);
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-/* =========================================================
-   GET INITIAL THEME
-
-   Priority:
-   1. Saved user preference (from toggle)
-   2. Default: dark (always open in dark mode)
-========================================================= */
-
-const getInitialTheme = (): Theme => {
-  if (typeof window === "undefined") {
-    return "dark";
-  }
-
-  try {
-    const savedTheme =
-      window.localStorage.getItem(STORAGE_KEY);
-
-    if (
-      savedTheme === "dark" ||
-      savedTheme === "light"
-    ) {
-      return savedTheme;
-    }
-  } catch {
-    // Ignore browser/storage errors
-  }
-
-  // Always default to dark for first-time visitors
-  return "dark";
-};
+/* Every dashboard opens dark, including browsers with an older light preference.
+   The existing theme controls still allow an intentional change during a visit. */
+const getInitialTheme = (): Theme => "dark";
 
 /* =========================================================
    APPLY THEME
@@ -74,10 +45,7 @@ const applyTheme = (theme: Theme) => {
     /*
       Tailwind dark: support.
     */
-    html.classList.toggle(
-      "dark",
-      theme === "dark"
-    );
+    html.classList.toggle("dark", theme === "dark");
 
     /*
       Browser native UI.
@@ -88,10 +56,7 @@ const applyTheme = (theme: Theme) => {
       Save user's choice.
     */
     if (typeof window !== "undefined") {
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        theme
-      );
+      window.localStorage.setItem(STORAGE_KEY, theme);
     }
   } catch {
     // Never crash app because of theme handling
@@ -102,13 +67,8 @@ const applyTheme = (theme: Theme) => {
    THEME PROVIDER
 ========================================================= */
 
-export const ThemeProvider = ({
-  children,
-}: {
-  children: ReactNode;
-}) => {
-  const [theme, setThemeState] =
-    useState<Theme>(getInitialTheme);
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
 
   /* =======================================================
      APPLY THEME WHENEVER IT CHANGES
@@ -130,9 +90,7 @@ export const ThemeProvider = ({
 
       toggleTheme: () => {
         setThemeState((currentTheme) =>
-          currentTheme === "dark"
-            ? "light"
-            : "dark"
+          currentTheme === "dark" ? "light" : "dark",
         );
       },
 
@@ -140,13 +98,11 @@ export const ThemeProvider = ({
         setThemeState(newTheme);
       },
     }),
-    [theme]
+    [theme],
   );
 
   return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 };
 
@@ -158,9 +114,7 @@ export const useTheme = () => {
   const context = useContext(ThemeContext);
 
   if (!context) {
-    throw new Error(
-      "useTheme must be used inside ThemeProvider"
-    );
+    throw new Error("useTheme must be used inside ThemeProvider");
   }
 
   return context;

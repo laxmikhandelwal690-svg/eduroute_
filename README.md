@@ -367,3 +367,9 @@ With optional browser dependencies installed, run `node tests/school-design.brow
 - Reduced-motion and forced-colour modes use static numbers and native-control fallbacks. Print styles remove decorative flows, meshes and motion while retaining original values.
 
 No domain models, saved-progress schemas, activity banks, grade permissions, backend/DB wiring or existing tests were changed. The new `tests/school-tactile.browser.mjs` checks keyboard toggles, no premature rewards, real radar gains, live slider bubbles, existing handlers, honest comparison metrics, accessible counters and reduced-motion values. The existing responsive test still checks all seven grades at mobile/laptop/projector sizes, including above-fold entry controls and no document overflow.
+
+### Dark dashboards (current theme policy)
+
+All School grades now use midnight-slate surfaces, including previously light Junior and Decider views. Indigo/teal accents, semantic status colours, cards, meshes, controls and accessibility contrasts are tuned for dark backgrounds. This supersedes earlier light-palette descriptions above. Print exports retain light paper backgrounds.
+
+College's shared ThemeProvider now starts each visit in dark mode even if an older light preference was stored. Its existing theme toggle remains available for an intentional in-session change. No authentication, API wiring, scoring or saved learning progress changed. `tests/dashboard-dark.browser.mjs` checks all seven School dashboards, the five College role entries, an older saved light preference, native dark controls and printable white paper surfaces.

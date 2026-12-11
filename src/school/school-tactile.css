@@ -6,13 +6,13 @@
 }
 .school-app {
   --s-shadow:
-    inset 0 1px 0 #ffffffb3, 0 2px 4px #26345b03, 0 12px 28px -14px #26345b24;
-  --s-shadow-hover: inset 0 1px 0 #ffffffcc, 0 18px 44px -16px #26345b33;
-  background-color: #f8fafc;
+    inset 0 1px 0 #ffffff08, 0 2px 4px #10182720, 0 12px 28px -14px #10182755;
+  --s-shadow-hover: inset 0 1px 0 #ffffff12, 0 18px 44px -16px #10182770;
+  background-color: var(--s-bg);
   background-image:
-    radial-gradient(ellipse at 3% 4%, #e0e7ff9c, transparent 32%),
-    radial-gradient(ellipse at 95% 27%, #d1fae566, transparent 32%),
-    radial-gradient(ellipse at 25% 90%, #fef3c759, transparent 25%);
+    radial-gradient(ellipse at 3% 4%, #2635575e, transparent 32%),
+    radial-gradient(ellipse at 95% 27%, #20454526, transparent 32%),
+    radial-gradient(ellipse at 25% 90%, #55412818, transparent 25%);
   background-attachment: fixed;
   font-family: Inter, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -31,8 +31,8 @@
 }
 .school-app.school-decider {
   background-image:
-    radial-gradient(ellipse at 4% 6%, #e0e7ff80, transparent 35%),
-    radial-gradient(ellipse at 95% 30%, #ccfbf159, transparent 40%);
+    radial-gradient(ellipse at 4% 6%, #2635575e, transparent 35%),
+    radial-gradient(ellipse at 95% 30%, #164c4830, transparent 40%);
 }
 .school-app :is(h1, h2, h3) {
   text-wrap: balance;
@@ -79,11 +79,11 @@
 }
 .school-app .s-dashboard-primary > .s-mini-lab {
   background:
-    radial-gradient(ellipse at 0 0, #e0e7ff70, transparent 55%), var(--s-panel);
+    radial-gradient(ellipse at 0 0, #5553a11c, transparent 55%), var(--s-panel);
 }
 .school-app .s-dashboard-primary > .quiz-card {
   background:
-    radial-gradient(ellipse at 100% 0, #ecfdf580, transparent 45%),
+    radial-gradient(ellipse at 100% 0, #3a7d6520, transparent 45%),
     var(--s-panel);
 }
 .school-app .s-card.radar-card {
@@ -201,7 +201,7 @@
   opacity: 0.55;
 }
 .school-app .s-flow-strip.is-complete li:last-child {
-  color: #047857;
+  color: #86dfbc;
 }
 .school-app.school-senior .s-flow-strip.is-complete li:last-child {
   color: #6ee7b7;
@@ -277,13 +277,13 @@
 .school-app .s-curiosity-grid > article:first-child {
   grid-column: span 2;
   background:
-    radial-gradient(ellipse at 100% 0, #fef3c766, transparent 60%),
+    radial-gradient(ellipse at 100% 0, #7a622d18, transparent 60%),
     var(--s-panel);
 }
 .school-app .s-curiosity-grid > article:nth-child(4) {
   grid-column: span 2;
   background:
-    radial-gradient(ellipse at 100% 0, #e0e7ff66, transparent 60%),
+    radial-gradient(ellipse at 100% 0, #5553a11c, transparent 60%),
     var(--s-panel);
 }
 .school-app .s-curiosity-grid > article > .s-button {
@@ -471,10 +471,10 @@
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border: 1px solid #a7d7c4;
+  border: 1px solid #326454;
   border-radius: 12px;
-  background: #effaf5;
-  color: #19634c;
+  background: #173b35;
+  color: #bce8d5;
   margin: 12px 0;
   font-size: 11px;
 }
@@ -489,13 +489,13 @@
   color: #bce8d5;
 }
 .school-app .s-bridge-banner {
-  border-color: #a7d7c4;
-  background: #effaf5;
-  color: #19634c;
+  border-color: #326454;
+  background: #173b35;
+  color: #bce8d5;
   border-radius: 18px;
 }
 .school-app .s-bridge-banner > svg {
-  color: #278566;
+  color: #86dfbc;
 }
 .school-app .s-curiosity-grid article:has(.green),
 .school-app .s-passport-section:has(.green) {
