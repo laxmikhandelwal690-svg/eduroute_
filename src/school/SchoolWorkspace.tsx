@@ -64,14 +64,12 @@ function GradeDashboard() {
         <HandsOnMiniLab />
         <ScenarioQuiz />
       </div>
-      <div className="s-lab-grid">
+      <div className="s-dashboard-secondary">
         <TalentRadar
           scores={scores}
           count={session.answers.length}
           starsCount={session.curiosityStars.length}
         />
-      </div>
-      <div className="s-workspace-section">
         <SkillPassport />
       </div>
       <div className="s-workspace-section">

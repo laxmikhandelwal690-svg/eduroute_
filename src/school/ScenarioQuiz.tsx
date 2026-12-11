@@ -1,3 +1,4 @@
+import { FlowStrip } from "./SchoolVisuals";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
 import { gradeDecks, discoveryGrade } from "./gradeContent";
@@ -27,6 +28,14 @@ export default function ScenarioQuiz() {
   }
   return (
     <section className="s-card quiz-card">
+      <FlowStrip
+        steps={
+          hinglish
+            ? ["Choice chuno", "Signals dekho", "Naya clue paao"]
+            : ["Choose a response", "See your signals", "Discover a spark"]
+        }
+        complete={complete}
+      />
       <span className="s-chip">
         Class {session.grade} · Level {deck.level} — {deck.focus}
       </span>

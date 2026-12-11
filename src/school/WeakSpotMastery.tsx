@@ -1,3 +1,4 @@
+import { FlowStrip, AnimatedNumber } from "./SchoolVisuals";
 import { useEffect, useRef, useState } from "react";
 import { useSchool } from "./SchoolState";
 import StreamSelector from "./StreamSelector";
@@ -335,6 +336,7 @@ export default function WeakSpotMastery() {
       className="s-card s-mastery-engine"
       aria-label="Weak-Spot Mastery Engine"
     >
+      <FlowStrip steps={["Spot the pattern", "Fix a twin", "Build mastery"]} />
       <div className="s-between">
         <span className="s-eyebrow">CLASS 11 · AUTO-ERROR NOTEBOOK</span>
         <span className="s-chip">WEAK-SPOT MASTERY ENGINE</span>
@@ -423,7 +425,9 @@ export default function WeakSpotMastery() {
         <div>
           <div className="s-rule-card">
             <span className="s-eyebrow">POTENTIAL SCORE BOOST</span>
-            <h2>+{analytics.boost} practice marks</h2>
+            <h2 aria-label={`+${analytics.boost} practice marks`}>
+              +<AnimatedNumber value={analytics.boost} /> practice marks
+            </h2>
             <p>
               Recoverable illustration across{" "}
               {analytics.active.filter((e) => e.wrong).length} missed Needs Fix

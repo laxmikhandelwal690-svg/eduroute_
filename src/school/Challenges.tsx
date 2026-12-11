@@ -1,3 +1,4 @@
+import { RangeBubble } from "./SchoolVisuals";
 import { useEffect, useState } from "react";
 import { MessageCircle, Timer, Wallet, Network } from "lucide-react";
 import { useSchool } from "./SchoolState";
@@ -114,18 +115,24 @@ export default function Challenges({
                   {label}
                   <b>₹{session.budget[i].toLocaleString("en-IN")}</b>
                 </span>
-                <input
-                  type="range"
-                  min="0"
-                  max="10000"
-                  step="500"
-                  value={session.budget[i]}
-                  onChange={(e) => {
-                    const budget = [...session.budget];
-                    budget[i] = Number(e.target.value);
-                    update({ budget });
-                  }}
-                />
+                <RangeBubble
+                  value={String(session.budget[i])}
+                  min={0}
+                  max={10000}
+                >
+                  <input
+                    type="range"
+                    min="0"
+                    max="10000"
+                    step="500"
+                    value={session.budget[i]}
+                    onChange={(e) => {
+                      const budget = [...session.budget];
+                      budget[i] = Number(e.target.value);
+                      update({ budget });
+                    }}
+                  />
+                </RangeBubble>
               </label>
             ))}
             <p

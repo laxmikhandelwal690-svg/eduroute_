@@ -1,3 +1,4 @@
+import { VisualBadge, VisualMeter, AnimatedNumber } from "./SchoolVisuals";
 import { useState } from "react";
 import { Pin, X } from "lucide-react";
 import { zones } from "./data";
@@ -176,6 +177,39 @@ export default function CareerExplorer() {
                         ))}
                     </select>
                   </label>
+                  <VisualBadge
+                    level={session.grade - 5}
+                    caption="Explore the everyday work"
+                    icon={
+                      <span>
+                        {pinned[index]?.slice(0, 2).toUpperCase() || "+"}
+                      </span>
+                    }
+                  />
+                  {pinned[index] && (
+                    <div
+                      className="s-career-signal-mini"
+                      aria-label="Your current interest signals"
+                    >
+                      {careerBlueprints[pinned[index]].skills
+                        .slice(0, 2)
+                        .map((skill) => (
+                          <div key={skill}>
+                            <span>
+                              {skill}
+                              <b>
+                                <AnimatedNumber value={scores[skill]} />
+                                /100
+                              </b>
+                            </span>
+                            <VisualMeter
+                              value={scores[skill]}
+                              label={`${careerBlueprints[pinned[index]].label}: your ${skill} interest signal`}
+                            />
+                          </div>
+                        ))}
+                    </div>
+                  )}
                   {pinned[index] && (
                     <button
                       className="s-text-button"

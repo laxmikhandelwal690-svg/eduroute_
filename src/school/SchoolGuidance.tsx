@@ -1,10 +1,5 @@
-import {
-  ArrowRight,
-  Compass,
-  FlaskConical,
-  GraduationCap,
-  Sparkles,
-} from "lucide-react";
+import { ProgressRing } from "./SchoolVisuals";
+import { ArrowRight, Compass, FlaskConical } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSchool } from "./SchoolState";
 /** Presentation-only navigation. Does not award progress or unlock gated content. */
@@ -58,10 +53,10 @@ export function YourNextStep() {
   return (
     <section className="s-next-step" aria-label="Your Next Step">
       <span className="s-next-icon">
-        {senior ? <GraduationCap size={21} /> : <Sparkles size={21} />}
+        <ProgressRing value={step} total={3} label="Suggested journey stage" />
       </span>
       <div>
-        <span className="s-eyebrow">YOUR NEXT STEP · {step}/3</span>
+        <span className="s-eyebrow">YOUR NEXT BEST STEP · {step}/3</span>
         <p>
           {senior
             ? step === 1

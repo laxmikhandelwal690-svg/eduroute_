@@ -1,5 +1,7 @@
+import { FlowStrip, RangeBubble } from "./SchoolVisuals";
 import "./school.css";
 import "./school-design.css";
+import "./school-tactile.css";
 import { examQuestions } from "./examData";
 import { collegePrepFit, prepReadiness, sprintSummary } from "./sprintModel";
 import { Link, useParams } from "react-router-dom";
@@ -36,6 +38,13 @@ export default function CollegeConnector() {
         text="Compare sample pathways. No phone number or admission promises."
         help="Compare transparent criteria before sharing anything. No phone number. No lead sales. No admission promises."
       />
+      <FlowStrip
+        steps={[
+          "Set your preferences",
+          "Compare sample fits",
+          "Verify official details",
+        ]}
+      />
       <div className="s-prep-stats">
         <div>
           <span>Latest sprint accuracy</span>
@@ -66,6 +75,11 @@ export default function CollegeConnector() {
           a college admission forecast.
         </p>
       </details>{" "}
+      <div className="s-anti-spam-seal">
+        <ShieldCheck size={17} />
+        <b>Anti-Spam College Match</b>
+        <span>Fictional samples · no calls</span>
+      </div>
       <div className="s-bridge-grid">
         <aside className="s-card">
           <span className="s-eyebrow">
@@ -86,13 +100,15 @@ export default function CollegeConnector() {
             <span>
               Target academic score <b>{session.target}%</b>
             </span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={session.target}
-              onChange={(e) => update({ target: Number(e.target.value) })}
-            />
+            <RangeBubble value={`${session.target}%`} min={0} max={100}>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={session.target}
+                onChange={(e) => update({ target: Number(e.target.value) })}
+              />
+            </RangeBubble>
           </label>
           <p className="s-small">
             Normalised demo score, not an actual JEE/NEET/CUET cutoff. Real

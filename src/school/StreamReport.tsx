@@ -1,3 +1,4 @@
+import { AnimatedNumber, VisualMeter } from "./SchoolVisuals";
 import SignalBreakdown from "./SignalBreakdown";
 import { useState } from "react";
 import { GitCompareArrows } from "lucide-react";
@@ -26,10 +27,14 @@ export default function StreamReport() {
         {fits.map((item) => (
           <div key={item.stream}>
             <strong>
-              {item.fit}
+              <AnimatedNumber value={item.fit} />
               <small>%</small>
             </strong>
             <span>{item.stream}</span>
+            <VisualMeter
+              value={item.fit}
+              label={`${item.stream} illustrative fit`}
+            />
           </div>
         ))}
       </div>
@@ -63,6 +68,10 @@ export default function StreamReport() {
               <h3>
                 {top.stream} · {top.fit}%
               </h3>
+              <VisualMeter
+                value={top.fit}
+                label="Student current interest signal"
+              />
             </div>
             <div>
               <span className="s-small">PARENT PREFERENCE</span>
@@ -70,6 +79,10 @@ export default function StreamReport() {
                 {session.parent} ·{" "}
                 {fits.find((f) => f.stream === session.parent)?.fit}%
               </h3>
+              <VisualMeter
+                value={fits.find((f) => f.stream === session.parent)?.fit || 0}
+                label="Interest signal for parent-preferred stream"
+              />
             </div>
           </div>
           <p>

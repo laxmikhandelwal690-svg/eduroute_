@@ -1,3 +1,4 @@
+import { AnimatedNumber, VisualMeter } from "./SchoolVisuals";
 import { ActivityPurpose } from "./SchoolGuidance";
 import { axes, type Scores } from "./data";
 export default function TalentRadar({
@@ -82,7 +83,14 @@ export default function TalentRadar({
       <div className="s-score-list" tabIndex={-1}>
         {axes.map((axis) => (
           <span key={axis}>
-            {axis} <b>{scores[axis]}</b>
+            {axis}{" "}
+            <b>
+              <AnimatedNumber value={scores[axis]} />
+            </b>
+            <VisualMeter
+              value={scores[axis]}
+              label={`${axis} interest signal`}
+            />
           </span>
         ))}
       </div>

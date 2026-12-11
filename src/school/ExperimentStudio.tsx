@@ -1,3 +1,4 @@
+import { RangeBubble } from "./SchoolVisuals";
 import { useState } from "react";
 import { useSchool } from "./SchoolState";
 import { useJourney } from "./useJourney";
@@ -61,14 +62,16 @@ export default function ExperimentStudio() {
         <>
           <label className="s-field">
             Rain per step: +{rain}%
-            <input
-              aria-label="Rain per step"
-              type="range"
-              min="0"
-              max="40"
-              value={rain}
-              onChange={(e) => setRain(+e.target.value)}
-            />
+            <RangeBubble value={String(rain)} min={0} max={40}>
+              <input
+                aria-label="Rain per step"
+                type="range"
+                min="0"
+                max="40"
+                value={rain}
+                onChange={(e) => setRain(+e.target.value)}
+              />
+            </RangeBubble>
           </label>
           <div
             className="s-water-tank"
@@ -127,25 +130,29 @@ export default function ExperimentStudio() {
           </p>
           <label className="s-field">
             Price ₹{price}
-            <input
-              aria-label="Experiment price"
-              type="range"
-              min="8"
-              max="40"
-              value={price}
-              onChange={(e) => setPrice(+e.target.value)}
-            />
+            <RangeBubble value={String(price)} min={8} max={40}>
+              <input
+                aria-label="Experiment price"
+                type="range"
+                min="8"
+                max="40"
+                value={price}
+                onChange={(e) => setPrice(+e.target.value)}
+              />
+            </RangeBubble>
           </label>
           <label className="s-field">
             Inventory {stock}
-            <input
-              aria-label="Experiment inventory"
-              type="range"
-              min="10"
-              max="120"
-              value={stock}
-              onChange={(e) => setStock(+e.target.value)}
-            />
+            <RangeBubble value={String(stock)} min={10} max={120}>
+              <input
+                aria-label="Experiment inventory"
+                type="range"
+                min="10"
+                max="120"
+                value={stock}
+                onChange={(e) => setStock(+e.target.value)}
+              />
+            </RangeBubble>
           </label>
           {session.grade === 10 && (
             <label>

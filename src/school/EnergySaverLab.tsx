@@ -1,3 +1,4 @@
+import { FlowStrip } from "./SchoolVisuals";
 import { ActivityPurpose } from "./SchoolGuidance";
 import { useEffect, useRef, useState } from "react";
 import { Lightbulb, Play, CheckCircle2, ShieldAlert } from "lucide-react";
@@ -37,6 +38,10 @@ export default function EnergySaverLab() {
       className="s-card s-mini-lab"
       aria-label="30-second hands-on mini-lab"
     >
+      <FlowStrip
+        steps={["Build four rules", "Resolve priority", "Unlock passport"]}
+        complete={session.labCompleted.logic}
+      />
       <ActivityPurpose
         title="Resolve the rule conflict."
         action="Build my rules"

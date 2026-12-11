@@ -1,3 +1,4 @@
+import { FlowStrip, RangeBubble } from "./SchoolVisuals";
 import { ActivityPurpose } from "./SchoolGuidance";
 import EnergySaverLab from "./EnergySaverLab";
 import { gradeDecks, discoveryGrade } from "./gradeContent";
@@ -59,6 +60,16 @@ export default function HandsOnMiniLab() {
       className="s-card s-mini-lab"
       aria-label="30-second hands-on mini-lab"
     >
+      <FlowStrip
+        steps={
+          junior
+            ? ["Toggle rules", "Run flood test", "Unlock passport"]
+            : ["Set price & budget", "Test your stall", "Explore your signals"]
+        }
+        complete={
+          junior ? session.labCompleted.logic : session.labCompleted.business
+        }
+      />
       <ActivityPurpose
         title="Build rules. Test your idea."
         action="Try the controls"
@@ -247,35 +258,47 @@ export default function HandsOnMiniLab() {
                 <span>
                   Ticket Price <b>{rupees(session.labPrice)}</b>
                 </span>
-                <input
-                  aria-label="Ticket Price"
-                  type="range"
-                  min="10"
-                  max="100"
-                  step="5"
-                  value={session.labPrice}
-                  onChange={(e) => {
-                    update({ labPrice: Number(e.target.value) });
-                    setTestedBusiness(false);
-                  }}
-                />
+                <RangeBubble
+                  value={rupees(session.labPrice)}
+                  min={10}
+                  max={100}
+                >
+                  <input
+                    aria-label="Ticket Price"
+                    type="range"
+                    min="10"
+                    max="100"
+                    step="5"
+                    value={session.labPrice}
+                    onChange={(e) => {
+                      update({ labPrice: Number(e.target.value) });
+                      setTestedBusiness(false);
+                    }}
+                  />
+                </RangeBubble>
               </label>
               <label className="s-range">
                 <span>
                   Stall Budget <b>{rupees(session.labBudget)}</b>
                 </span>
-                <input
-                  aria-label="Stall Budget"
-                  type="range"
-                  min="1000"
-                  max="10000"
-                  step="250"
-                  value={session.labBudget}
-                  onChange={(e) => {
-                    update({ labBudget: Number(e.target.value) });
-                    setTestedBusiness(false);
-                  }}
-                />
+                <RangeBubble
+                  value={rupees(session.labBudget)}
+                  min={1000}
+                  max={10000}
+                >
+                  <input
+                    aria-label="Stall Budget"
+                    type="range"
+                    min="1000"
+                    max="10000"
+                    step="250"
+                    value={session.labBudget}
+                    onChange={(e) => {
+                      update({ labBudget: Number(e.target.value) });
+                      setTestedBusiness(false);
+                    }}
+                  />
+                </RangeBubble>
               </label>
             </div>
             <div className="s-business-readout" aria-live="polite">

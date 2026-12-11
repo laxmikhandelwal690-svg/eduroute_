@@ -353,3 +353,17 @@ Verification: `node --test tests/college-demo.test.mjs` tests both switch states
 No scoring models, activity banks, API wiring, saved-progress schema, or test expectations were changed for the visual pass. Existing explanatory material was retained in help disclosures where collapsed.
 
 With optional browser dependencies installed, run `node tests/school-design.browser.mjs`. This checks all seven grades at 390×844, 1366×768 and 1920×1080, theme selection, four visible tabs, primary-control/chart placement above the fold, no document overflow, readable persona labels, guided focus, direct fixer entry, preserved Parallel Careers routing, zone details, and reduced motion. `SCHOOL_BASE_URL` can target a production preview instead of the default port 5174. These are usability/layout regressions, not a claim of a complete accessibility audit.
+
+### Tactile bento and visual-recognition layer
+
+`school-tactile.css` supplements the School design tokens without replacing feature logic. `SchoolVisuals.tsx` contains presentation-only components:
+
+- Icon-led **Input → Action → Reward** strips for scenarios, flood/energy/stall labs, the Class 11 mastery engine and College Bridge. Reward labels reflect the existing unlocks; strips never award progress.
+- Asymmetric dashboard/radar/passport columns and featured curiosity-zone spans, with ambient slate/indigo/mint meshes, inner highlights and layered elevation. No new external fonts, images or network services are required; the geometric font stack uses Inter/system fallbacks.
+- Suggested-stage progress rings, tabular numerals, CSS-interpolated number displays, radar-point transitions and mini-bars. Accessible values remain the actual current data; the score-boost heading retains its exact accessible name. These are not new scores or calculations.
+- Range-slider bubbles derive their position and formatted display from the original native input value. Original input labels, min/max/step, keyboard controls and onChange handlers remain unchanged. Styled IF/THEN checkboxes remain native checkbox controls.
+- Zone/career level meters show the current class activity level. Career header mini-bars show two existing student interest signals associated with that blueprint—not suitability or guaranteed outcomes. Parent-versus-student bars reuse the existing illustrative stream-fit values.
+- Green-shield College Bridge treatment remains explicitly labelled **fictional samples**; it does not introduce verification, call blocking or contact sharing. Junior reward sparkles are decorative, short-lived CSS effects, not additional achievements.
+- Reduced-motion and forced-colour modes use static numbers and native-control fallbacks. Print styles remove decorative flows, meshes and motion while retaining original values.
+
+No domain models, saved-progress schemas, activity banks, grade permissions, backend/DB wiring or existing tests were changed. The new `tests/school-tactile.browser.mjs` checks keyboard toggles, no premature rewards, real radar gains, live slider bubbles, existing handlers, honest comparison metrics, accessible counters and reduced-motion values. The existing responsive test still checks all seven grades at mobile/laptop/projector sizes, including above-fold entry controls and no document overflow.

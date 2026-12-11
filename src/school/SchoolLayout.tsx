@@ -7,6 +7,7 @@ import SchoolNavbar from "./SchoolNavbar";
 import BuddyAIChat from "./BuddyAIChat";
 import "./school.css";
 import "./school-design.css";
+import "./school-tactile.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();

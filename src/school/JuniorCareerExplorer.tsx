@@ -1,3 +1,4 @@
+import { VisualBadge } from "./SchoolVisuals";
 import { wonderSources } from "./wonderSources";
 import { useState } from "react";
 import { Star, Sparkles } from "lucide-react";
@@ -53,9 +54,16 @@ export default function JuniorCareerExplorer() {
           return (
             <article className="s-card" key={zone.name}>
               <div className="s-between">
-                <span className="s-zone-icon" style={{ color: zone.color }}>
-                  {zone.icon}
-                </span>
+                <VisualBadge
+                  level={grade - 5}
+                  caption={hi ? "Explore karo" : "Hands-on discovery"}
+                  icon={
+                    <span className="s-zone-icon" style={{ color: zone.color }}>
+                      {zone.icon}
+                    </span>
+                  }
+                />
+
                 {solved && (
                   <span className="s-chip green">
                     <Star size={13} />
