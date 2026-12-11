@@ -34,14 +34,18 @@ function GradeDashboard() {
           title="Choose a direction. Not a label."
           text="Explore your strengths. Compare paths without pressure."
         />
-        <HandsOnMiniLab />
-        <div className="s-two s-align-start">
-          <TalentRadar
-            scores={scores}
-            count={session.answers.length}
-            starsCount={session.curiosityStars.length}
-          />
-          <StreamReport />
+        <div className="s-discovery-workbench">
+          <div className="s-live-stage">
+            <HandsOnMiniLab />
+          </div>
+          <div className="s-two s-align-start s-telemetry-rail">
+            <TalentRadar
+              scores={scores}
+              count={session.answers.length}
+              starsCount={session.curiosityStars.length}
+            />
+            <StreamReport />
+          </div>
         </div>
         <details className="s-card s-radar-refresh">
           <summary>
@@ -60,17 +64,19 @@ function GradeDashboard() {
         title="Explore your spark. One small challenge at a time."
         text="Try a challenge. Discover what sparks your curiosity."
       />
-      <div className="s-dashboard-primary">
-        <HandsOnMiniLab />
-        <ScenarioQuiz />
-      </div>
-      <div className="s-dashboard-secondary">
-        <TalentRadar
-          scores={scores}
-          count={session.answers.length}
-          starsCount={session.curiosityStars.length}
-        />
-        <SkillPassport />
+      <div className="s-discovery-workbench">
+        <div className="s-dashboard-primary s-live-stage">
+          <HandsOnMiniLab />
+          <ScenarioQuiz />
+        </div>
+        <div className="s-dashboard-secondary s-telemetry-rail">
+          <TalentRadar
+            scores={scores}
+            count={session.answers.length}
+            starsCount={session.curiosityStars.length}
+          />
+          <SkillPassport />
+        </div>
       </div>
       <div className="s-workspace-section">
         <Challenges visualOnly />

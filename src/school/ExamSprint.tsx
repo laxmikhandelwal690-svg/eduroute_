@@ -111,7 +111,31 @@ export default function ExamSprint() {
       </details>
       {!sprint ? (
         <>
-          <h3>One focused sprint. Five useful signals.</h3>
+          <span className="s-eyebrow">LIVE DIAGNOSTIC / QUESTION 01</span>
+          <h3>{questions[0].prompt}</h3>
+          <p className="s-small">
+            Choose an answer to start your timed sprint. No time is charged
+            before your first interaction.
+          </p>
+          <div className="s-choices s-live-options">
+            {questions[0].options.map((option, index) => (
+              <button
+                key={option}
+                onClick={() => {
+                  const time = Date.now();
+                  setNow(time);
+                  setSession((p) => {
+                    const next = createSprint(stream, time);
+                    next.answers[0] = index;
+                    return { ...p, sprints: { ...p.sprints, [stream]: next } };
+                  });
+                }}
+              >
+                <span>{String.fromCharCode(65 + index)}</span>
+                {option}
+              </button>
+            ))}
+          </div>
           <details className="s-context-help">
             <summary>Your timer keeps running across tabs</summary>{" "}
             <p>

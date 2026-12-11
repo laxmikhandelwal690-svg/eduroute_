@@ -1,3 +1,4 @@
+import { FlowStrip, ProgressRing, VisualMeter } from "./SchoolVisuals";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useSchool } from "./SchoolState";
@@ -37,23 +38,77 @@ export default function LaunchpadDashboard() {
         text="Practise, understand, revisit. Build confidence one concept at a time."
       />
       <StreamSelector />
-      <div className="s-prep-stats">
-        <div>
-          <span>Latest sprint accuracy</span>
-          <strong>
-            {result.submitted ? `${result.accuracy}%` : "Not measured"}
-          </strong>
+      <FlowStrip
+        steps={[
+          "Solve live question",
+          "Auto-catch weak spot",
+          "Explore College Match",
+        ]}
+      />
+      <div className="s-live-workbench">
+        <div className="s-live-stage">
+          <ExamSprint />
         </div>
-        <div>
-          <span>Weak spots due</span>
-          <strong>{open}</strong>
-        </div>
-        <div>
-          <span>Practice target</span>
-          <strong>10 minutes</strong>
-        </div>
+        <aside
+          className="s-telemetry-rail"
+          aria-label="Live preparation telemetry"
+        >
+          <section className="s-card s-signal-orbit">
+            <span className="s-eyebrow">YOUR PREPARATION / LIVE SIGNALS</span>
+            <ProgressRing
+              value={result.submitted ? result.accuracy : 0}
+              total={100}
+              label="Latest submitted accuracy"
+            />
+            <h3>
+              {result.submitted
+                ? "A signal to build on."
+                : "Your first signal starts here."}
+            </h3>
+            <p>
+              {result.submitted
+                ? "Practice snapshot, not an exam prediction."
+                : "Solve a question. Submit your sprint to reveal measured accuracy."}
+            </p>
+            <span className="s-chip">
+              {result.submitted
+                ? `${result.correct}/5 correct`
+                : "Ready for your first sprint"}
+            </span>
+          </section>
+          <div className="s-prep-stats">
+            <div>
+              <span>Latest sprint accuracy</span>
+              <strong>
+                {result.submitted ? `${result.accuracy}%` : "Not measured"}
+              </strong>
+            </div>
+            <div>
+              <span>Weak spots due</span>
+              <strong>{open}</strong>
+            </div>
+            <div>
+              <span>Practice target</span>
+              <strong>10 minutes</strong>
+            </div>
+          </div>
+          <section className="s-card">
+            <span className="s-eyebrow">RECOVERY OPPORTUNITY</span>
+            <h3>{open} weak spots to revisit</h3>
+            <VisualMeter
+              value={(open / Math.max(5, open)) * 100}
+              label="Open review workload"
+            />
+            <p>
+              Potential marks boost is estimated in your notebook after
+              diagnosis. Practice estimates are not guaranteed exam gains.
+            </p>
+            <Link to="/school/notebook" className="s-button secondary">
+              Open diagnosis <ArrowRight size={14} />
+            </Link>
+          </section>
+        </aside>
       </div>
-      <ExamSprint />
       <div className="s-three s-workspace-section">
         {[
           [

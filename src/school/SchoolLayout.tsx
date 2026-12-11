@@ -8,6 +8,7 @@ import BuddyAIChat from "./BuddyAIChat";
 import "./school.css";
 import "./school-design.css";
 import "./school-tactile.css";
+import "./school-workbench.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();
@@ -36,6 +37,7 @@ function SchoolShell() {
   }, [location.pathname]);
   return (
     <div
+      data-stream={session.stream}
       className={`school-app school-${getGradeTier(session.grade)} ${session.grade >= 11 ? "school-focus" : "school-play"}`}
     >
       <a className="s-skip" href="#school-main">
