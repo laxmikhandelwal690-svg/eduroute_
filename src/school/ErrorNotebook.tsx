@@ -1,3 +1,4 @@
+import WeakSpotMastery from "./WeakSpotMastery";
 import { diagnostic } from "./data";
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Wrench } from "lucide-react";
@@ -6,6 +7,10 @@ import { isOpenError, reviewSprintError } from "./sprintModel";
 import { useSchool } from "./SchoolState";
 import StreamSelector from "./StreamSelector";
 export default function ErrorNotebook() {
+  const { session } = useSchool();
+  return session.grade === 11 ? <WeakSpotMastery /> : <LegacyErrorNotebook />;
+}
+function LegacyErrorNotebook() {
   const { session, setSession } = useSchool();
   const [active, setActive] = useState<string | null>(null);
   const [feedback, setFeedback] = useState("");

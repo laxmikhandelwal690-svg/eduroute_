@@ -72,6 +72,16 @@ await page
     exact: true,
   })
   .waitFor();
+await page
+  .getByRole("link", { name: "Auto-Error Notebook", exact: true })
+  .click();
+await page
+  .getByRole("heading", {
+    name: "Turn mistakes into a recovery plan.",
+    exact: true,
+  })
+  .waitFor();
+assert.equal(await page.locator(".s-mastery-records > article").count(), 3);
 assert.deepEqual(errors, []);
 console.log(
   "PASS production offline installation, offline deep navigation/reload, persisted offline reflection, curiosity content, senior revision without network",

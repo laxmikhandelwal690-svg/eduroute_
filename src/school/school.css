@@ -2450,3 +2450,39 @@
  body.school-print-portfolio .s-main { padding:0!important; margin:0!important; max-width:none!important; }
  body.school-print-portfolio .s-rule-card { border:1px solid #aaa!important; }
 }
+
+/* Class 11 diagnostic mastery; text values accompany every visual meter. */
+.school-app .s-mastery-analytics { display:grid; grid-template-columns:1.15fr 1fr; gap:1.5rem; margin:1.4rem 0; }
+.school-app .s-cause-bar { margin:.9rem 0; }
+.school-app .s-cause-bar [role=meter] { height:9px; border-radius:20px; background:#26364e; overflow:hidden; margin-top:.45rem; }
+.school-app .s-cause-bar [role=meter] > span { display:block; height:100%; background:#79d6d1; border-radius:20px; }
+.school-app .s-cause-1 [role=meter] > span { background:#bdacf7; }
+.school-app .s-cause-2 [role=meter] > span { background:#f6c56f; }
+.school-app .s-cause-3 [role=meter] > span { background:#ee9eb5; }
+.school-app .s-wrap { white-space:normal; line-height:1.6; }
+.school-app .s-mastery-demo, .school-app .s-mastery-trap { border-left:3px solid #f6c56f; padding:.8rem 1rem; background:#f6c56f0c; }
+.school-app .s-refine-causes { border:1px solid #55708e; border-radius:12px; display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; padding:.8rem; }
+.school-app .s-refine-causes button { font-size:.8rem; padding:.6rem .8rem; }
+.school-app .s-refine-causes button[aria-pressed=true] { border-color:#b6ed78; background:#b6ed7820; color:#e7ffce; }
+.school-app .s-mastery-records > article { margin-top:1.5rem; }
+.school-app .s-mastery-dialog { position:fixed; inset:0; margin:auto; width:min(720px,calc(100vw - 28px)); max-height:88dvh; overflow:auto; border:1px solid #728da2; border-radius:20px; padding:clamp(18px,4vw,32px); background:#101f32; color:#f3f6f8; box-shadow:0 30px 120px #0009; }
+.school-app .s-mastery-dialog::backdrop { background:#020914c9; backdrop-filter:blur(5px); }
+.school-app .s-mastery-dialog h2 { margin:1.1rem 0; font-size:1.6rem; }
+.school-app .s-mastery-dialog :is(p,h4) { margin:1rem 0; line-height:1.65; }
+.school-app .s-golden-rule { padding:1rem; border:1px solid #b6ed78; border-radius:12px; background:#b6ed780b; margin:1rem 0; }
+.school-app .s-error-print-sheet { display:none; }
+@media(max-width:700px){.school-app .s-mastery-analytics{grid-template-columns:1fr}.school-app .s-cause-bar .s-between{align-items:flex-start;gap:.7rem;font-size:.8rem}.school-app .s-refine-causes button{width:100%}}
+@media print {
+ body.school-print-errors, body.school-print-errors #root, body.school-print-errors .school-app { background:white!important; color:black!important; }
+ body.school-print-errors .school-app :is(.s-header,.s-footer,.s-context-line,.s-skip,.s-buddy-launch,.school-overlay,.s-no-print) { display:none!important; }
+ body.school-print-errors .s-grade-workspace > :not(.s-mastery-engine), body.school-print-errors .s-mastery-engine > :not(.s-error-print-sheet) { display:none!important; }
+ body.school-print-errors .s-mastery-engine { padding:0!important; margin:0!important; border:0!important; background:white!important; box-shadow:none!important; }
+ body.school-print-errors .school-app .s-error-print-sheet { display:block!important; font-size:8.5pt; line-height:1.25; }
+ body.school-print-errors .s-error-print-sheet * { color:black!important; background:white!important; }
+ body.school-print-errors .s-error-print-sheet h1 { font-size:16pt; margin:0 0 8px; }
+ body.school-print-errors .s-error-print-sheet h2 { font-size:10pt; margin:4px 0; }
+ body.school-print-errors .s-error-print-sheet p { margin:3px 0; font-size:8.5pt; line-height:1.25; }
+ body.school-print-errors .s-error-print-sheet article { border-bottom:1px solid #aaa; padding:7px 0; break-inside:avoid; }
+ body.school-print-errors .s-error-print-sheet footer { margin-top:10px; font-size:8pt; }
+ body.school-print-errors .s-main { padding:0!important; margin:0!important; max-width:none!important; }
+}

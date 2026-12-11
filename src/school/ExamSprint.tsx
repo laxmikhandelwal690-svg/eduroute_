@@ -159,6 +159,8 @@ export default function ExamSprint() {
                     add({
                       kind: "practice",
                       questionId: q.id,
+                      selectedAnswer: sprint.answers[i],
+                      elapsedMs: sprint.spentMs[i],
                       correct: sprint.answers[i] === q.correct,
                       guessed: true,
                       title: `Sprint confidence: ${q.concept}`,

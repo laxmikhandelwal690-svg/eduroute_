@@ -305,3 +305,24 @@ node tests/school-offline.browser.mjs
 ```
 
 Override either browser base with `SCHOOL_BASE_URL`. Serverless test environments can additionally install `@sparticuz/chromium` and set `USE_SERVERLESS_CHROMIUM=1` (system libraries may still be required).
+
+### Class 11 Weak-Spot Mastery Engine
+
+The Class 11 Auto-Error Notebook is now a diagnostic mastery workflow. Class 12 retains its existing Notebook and all other class routes remain unchanged.
+
+- Four **suggested**, student-editable causes: Conceptual Gap, Formula / Recall Slip, Calculation / Silly Error, and Time-Trap / Guess. Each original option has a curated distractor mapping. Skips suggest a conceptual gap; an explicit confidence flag or a response **strictly above 1.5×** the practice benchmark suggests a time trap. Benchmarks are illustrative, **not verified topper times**, and neither an answer nor timing can prove the actual cause.
+- Sprint logging now preserves the original selected option and attempt timestamp. Confidence flags also preserve answer/time evidence. Earlier records without that evidence are labelled “not recorded”, not reconstructed from a different attempt.
+- Four accessible percentage meters, top active missed chapter, and live recoverable **practice-mark** estimates. Illustrative credit is +4 JEE/NEET, +2 CA, +1 CLAT per missed active item; negative marking is omitted and CA schemes vary. Correct-but-slow/guessed-correct answers are timing/confidence risks, not counted as marks already lost. Reviewing items leave the active counter but are not yet mastered. JEE-only calculus and NEET-only genetics stay in their respective views; switching does not delete other-path records.
+- A keyboard-focus-managed native dialog guides the student through the original choice, golden-rule/micro-check, and one of **45 original twin questions** (three per concept). The ~15-second concept check is suggested reading time, not a forced wait. A correct timely redemption advances one spaced stage: Needs Fix → Reviewing → Reviewing → Mastered. Reviews are due after 1/3/7 days. Early rehearsal cannot manufacture spaced mastery; failed or over-time time-trap retries return to Needs Fix.
+- The Sunday Custom Error Drill snapshots all current-view Needs Fix items into a timed mini-test. Each response completes at most one review stage. Timeout, navigation or stopping cannot silently clear unanswered items. Real redemption updates the existing error-review/readiness data; samples never enter sprint accuracy, Notebook errors or College Bridge readiness.
+- Print/PDF produces a one-page, distraction-free stream-specific cheat sheet with recorded choices, causes, formulas and trap alerts; fictional samples are labelled individually. No profile identifier is printed.
+- In booth-demo storage only, an unseeded stream with no actual mistakes automatically gets three fictional samples (conceptual, calculation, time-trap). Sample removal persists; reseeding never overwrites personal attempts. A **sample-only, explicitly labelled demo review-clock control** lets judges demonstrate the full progression immediately without pretending that real spaced reviews happened. Personal nickname profiles never auto-seed samples. All engine state is included in the existing local profile backup and demo-reset boundaries.
+
+Checks: `node --test tests/school.test.mjs` includes diagnosis boundaries, content coverage, sample isolation/idempotence, migration, analytics and spaced progression. With optional browser tooling described above:
+
+```sh
+node tests/school-mastery.browser.mjs
+node tests/school-mastery-real.browser.mjs
+```
+
+These cover the three-step flow, live counters, one-page PDF, timed drill, persistent tags, three streams, real sprint evidence, guessed-correct capture, JEE/NEET filtering, personal-profile non-seeding, mobile/Escape behaviour and Class 12 isolation. The production offline smoke test also opens the engine without a network.

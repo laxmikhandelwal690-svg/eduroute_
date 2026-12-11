@@ -1,4 +1,9 @@
 import {
+  freshMastery,
+  restoreMastery,
+  type MasteryState,
+} from "./masteryModel";
+import {
   schoolStorageKey,
   activeProfile,
   ACTIVE_PROFILE,
@@ -25,6 +30,7 @@ import { restoreSprint, type Sprint, type SprintError } from "./sprintModel";
 import { examQuestions } from "./examData";
 type Session = DiscoveryProgress & {
   grade: number;
+  mastery: MasteryState;
   sprints: Partial<Record<Stream, Sprint>>;
   sprintErrors: SprintError[];
   discoveryVersion: 2;
@@ -42,6 +48,7 @@ type Session = DiscoveryProgress & {
 };
 const initial: Session = {
   grade: 10,
+  mastery: freshMastery(),
   discoveryVersion: 2,
   discoveryGrade: 10,
   gradeProgress: {},
@@ -84,6 +91,7 @@ function load(): Session {
     return {
       ...initial,
       grade: raw.grade,
+      mastery: restoreMastery(raw.mastery),
       sprints: Object.fromEntries(
         streams.flatMap((stream) => {
           const sprint = restoreSprint(

@@ -658,3 +658,225 @@ test("adaptive queues prioritize due and wrong/guessed items then an unseen conc
       .some((q) => q.id === "b"),
   );
 });
+
+test("mastery content covers every original concept with three distinct fresh twins and a micro-check", async () => {
+  const { masteryContent, rootCauses, sampleIds } = await importTS(
+    "../src/school/masteryContent.ts",
+  );
+  const { examQuestions } = await importTS("../src/school/examData.ts");
+  const prompts = new Set();
+  assert.equal(rootCauses.length, 4);
+  for (const questions of Object.values(examQuestions))
+    for (const q of questions) {
+      const c = masteryContent[q.id];
+      assert.ok(c);
+      assert.ok(c.choices[c.correct]);
+      assert.equal(c.distractors.length, q.options.length);
+      assert.equal(c.twins.length, 3);
+      for (const t of c.twins) {
+        assert.notEqual(t.prompt, q.prompt);
+        assert.notEqual(t.prompt, q.retry.prompt);
+        assert.ok(!prompts.has(t.prompt));
+        prompts.add(t.prompt);
+        assert.ok(t.options[t.correct]);
+        assert.ok(t.explanation);
+      }
+    }
+  assert.equal(prompts.size, 45);
+  for (const ids of Object.values(sampleIds)) assert.equal(ids.length, 3);
+});
+test("four-factor diagnosis uses distractors, a strict 1.5x threshold, skips and explicit guesses", async () => {
+  const { diagnose } = await importTS("../src/school/masteryModel.ts");
+  const { examQuestions } = await importTS("../src/school/examData.ts");
+  const motion = examQuestions.Science[0],
+    moles = examQuestions.Science[2];
+  assert.equal(diagnose(motion, 0, 1000), "Conceptual Gap");
+  assert.equal(diagnose(motion, 2, 1000), "Formula / Recall Slip");
+  assert.equal(diagnose(moles, 3, 1000), "Calculation / Silly Error");
+  assert.notEqual(
+    diagnose(motion, 0, motion.target * 1500),
+    "Time-Trap / Guess",
+  );
+  assert.equal(
+    diagnose(motion, 0, motion.target * 1500 + 1),
+    "Time-Trap / Guess",
+  );
+  assert.equal(
+    diagnose(motion, motion.correct, 1000, true),
+    "Time-Trap / Guess",
+  );
+  assert.equal(diagnose(motion, null, 1000), "Conceptual Gap");
+});
+test("exhibition seeding is idempotent, stream-specific, honestly separated and disabled for personal profiles", async () => {
+  const m = await importTS("../src/school/masteryModel.ts");
+  let state = m.freshMastery();
+  assert.equal(m.syncMastery(state, "Science", [], [], false, 100), state);
+  for (const stream of ["Science", "Commerce", "Humanities"]) {
+    state = m.syncMastery(state, stream, [], [], true, 100);
+    const records = state.records.filter((e) => e.stream === stream);
+    assert.equal(records.length, 3);
+    assert.deepEqual(
+      records.map((e) => e.autoCause),
+      ["Conceptual Gap", "Calculation / Silly Error", "Time-Trap / Guess"],
+    );
+    assert.ok(records.every((e) => e.origin === "sample"));
+    assert.equal(m.syncMastery(state, stream, [], [], true, 100), state);
+  }
+  assert.equal(state.records.length, 9);
+  assert.deepEqual(m.restoreMastery(state), state);
+  assert.deepEqual(
+    m.restoreMastery({
+      records: [{ id: "invalid" }],
+      seeded: ["Science", "other"],
+    }),
+    { records: [], seeded: ["Science"] },
+  );
+  const removed = {
+    ...state,
+    records: state.records.filter((e) => e.stream !== "Science"),
+  };
+  assert.equal(
+    m.syncMastery(removed, "Science", [], [], true, 200),
+    removed,
+    "removing samples must persist across navigation",
+  );
+});
+test("redemption requires three spaced successes, handles failure, slow retries and demo acceleration", async () => {
+  const m = await importTS("../src/school/masteryModel.ts");
+  let e = m.syncMastery(m.freshMastery(), "Science", [], [], true, 100)
+    .records[0];
+  assert.equal(m.statusOf(e, 100), "Needs Fix");
+  e = m.redeem(e, true, 1000, 55, 100);
+  assert.equal(e.stage, 1);
+  assert.equal(m.statusOf(e, 101), "Reviewing");
+  assert.equal(e.dueAt, 100 + 86400000);
+  assert.equal(
+    m.redeem(e, true, 1000, 55, 200).stage,
+    1,
+    "early rehearsal cannot skip spaced review",
+  );
+  e = m.redeem(e, true, 1000, 55, e.dueAt);
+  assert.equal(e.stage, 2);
+  e = m.redeem(e, true, 1000, 55, e.dueAt);
+  assert.equal(e.stage, 3);
+  assert.equal(m.statusOf(e, e.lastAttemptAt), "Mastered ✅");
+  assert.equal(m.statusOf(e, e.dueAt), "Needs Fix");
+  const fail = m.redeem(e, false, 1000, 55, e.dueAt);
+  assert.equal(fail.stage, 0);
+  assert.equal(m.statusOf(fail, fail.dueAt), "Needs Fix");
+  const timed = { ...e, stage: 0, dueAt: 0, refinement: "Time-Trap / Guess" };
+  assert.equal(m.redeem(timed, true, 82501, 55, 100).stage, 0);
+  assert.equal(m.redeem(timed, true, 82500, 55, 100).stage, 1);
+});
+test("live analytics excludes already-correct timing risks and updates recoverable marks with mastery/refinement", async () => {
+  const m = await importTS("../src/school/masteryModel.ts");
+  const state = m.syncMastery(m.freshMastery(), "Science", [], [], true, 100);
+  const a = m.masteryAnalytics(state.records, 100, 4);
+  assert.equal(a.boost, 12);
+  assert.equal(a.active.length, 3);
+  assert.equal(a.counts.filter((c) => c.count === 1).length, 3);
+  const records = state.records.map((e, i) =>
+    i === 0 ? m.redeem(e, true, 1000, 55, 100) : e,
+  );
+  assert.equal(m.masteryAnalytics(records, 101, 4).boost, 8);
+  assert.equal(
+    m.masteryAnalytics(
+      records.map((e) => ({ ...e, wrong: false })),
+      101,
+      4,
+    ).boost,
+    0,
+  );
+  assert.equal(
+    m.masteryAnalytics(
+      [{ ...state.records[0], refinement: "Formula / Recall Slip" }],
+      100,
+      1,
+    ).counts[1].percent,
+    100,
+  );
+});
+test("real attempts replace samples, preserve original answer evidence and confidence sync does not reset reviews", async () => {
+  const m = await importTS("../src/school/masteryModel.ts");
+  const { examQuestions } = await importTS("../src/school/examData.ts");
+  const { createSprint, logSprintErrors } = await importTS(
+    "../src/school/sprintModel.ts",
+  );
+  let sprint = createSprint("Science", 100);
+  sprint.answers = [0, 2, 1, 2, 0];
+  sprint.submittedAt = 200;
+  const errors = logSprintErrors(sprint, examQuestions.Science, [], 200);
+  let state = m.syncMastery(m.freshMastery(), "Science", [], [], true, 100);
+  state = m.syncMastery(state, "Science", errors, [], true, 200);
+  const original = state.records.find((e) => e.questionId === "s-motion");
+  assert.equal(original.origin, "sprint");
+  assert.equal(original.selected, 0);
+  assert.equal(original.answerKnown, true);
+  const journal = [
+    {
+      id: "guess",
+      at: 201,
+      kind: "practice",
+      title: "confidence",
+      detail: "guessed",
+      questionId: "s-motion",
+      correct: false,
+      guessed: true,
+    },
+  ];
+  state = m.syncMastery(state, "Science", errors, journal, true, 201);
+  state = {
+    ...state,
+    records: state.records.map((e) =>
+      e.questionId === "s-motion" ? m.redeem(e, true, 1000, 55, 202) : e,
+    ),
+  };
+  assert.equal(
+    m.syncMastery(state, "Science", errors, journal, true, 203),
+    state,
+  );
+  assert.equal(state.records.find((e) => e.questionId === "s-motion").stage, 1);
+  const noSamples = m.syncMastery(
+    m.freshMastery(),
+    "Science",
+    errors,
+    [],
+    true,
+    200,
+  );
+  assert.equal(noSamples.records.length, 1);
+  assert.equal(noSamples.records[0].origin, "sprint");
+});
+
+test("path-specific views and existing spaced-review migration retain honest progress", async () => {
+  const m = await importTS("../src/school/masteryModel.ts");
+  assert.equal(m.relevantToExam("s-calculus", "NEET"), false);
+  assert.equal(m.relevantToExam("s-genetics", "JEE"), false);
+  assert.equal(m.relevantToExam("s-motion", "NEET"), true);
+  assert.equal(m.relevantToExam("c-ratio", "CA"), true);
+  assert.equal(m.relevantToExam("h-data", "CLAT"), true);
+  const legacy = {
+    id: "Science:s-motion",
+    stream: "Science",
+    questionId: "s-motion",
+    wrong: true,
+    slow: false,
+    elapsedMs: 1000,
+    tag: "Conceptual Gap",
+    stage: 2,
+    dueAt: 999999,
+    resolvedAt: 100,
+  };
+  const state = m.syncMastery(
+    m.freshMastery(),
+    "Science",
+    [legacy],
+    [],
+    false,
+    200,
+  );
+  assert.equal(state.records[0].stage, 2);
+  assert.equal(state.records[0].dueAt, 999999);
+  assert.equal(state.records[0].answerKnown, false);
+  assert.equal(m.statusOf(state.records[0], 200), "Reviewing");
+});

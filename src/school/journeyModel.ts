@@ -12,6 +12,8 @@ export type JournalEntry = {
   detail: string;
   selfReported?: boolean;
   questionId?: string;
+  selectedAnswer?: number | null;
+  elapsedMs?: number;
   correct?: boolean;
   guessed?: boolean;
 };

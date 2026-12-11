@@ -14,6 +14,8 @@ export type SprintError = {
   id: string;
   stream: Stream;
   questionId: string;
+  selectedAnswer?: number | null;
+  loggedAt?: number;
   wrong: boolean;
   slow: boolean;
   elapsedMs: number;
@@ -82,6 +84,8 @@ export function logSprintErrors(
       id: `${sprint.stream}:${q.id}`,
       stream: sprint.stream,
       questionId: q.id,
+      selectedAnswer: sprint.answers[i],
+      loggedAt: now,
       wrong,
       slow,
       elapsedMs: sprint.spentMs[i],
