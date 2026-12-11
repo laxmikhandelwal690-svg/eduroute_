@@ -1,3 +1,5 @@
+import { COLLEGE_DEMO_MODE } from '../../utils/collegeMode';
+import { enterCollegeDemo } from '../../utils/collegeDemoAuth';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -76,6 +78,11 @@ export const Login = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (COLLEGE_DEMO_MODE) {
+      enterCollegeDemo(role, formData.email);
+      goHome(role);
+      return;
+    }
     setError('');
     setIsLoading(true);
     setUsedDemoMode(false);
@@ -258,7 +265,8 @@ export const Login = () => {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            {COLLEGE_DEMO_MODE && <p role="status" className="mb-4 text-sm text-amber-500">College demo mode: any input works. No credentials are checked, no account is created, and backend/database calls are paused. Do not use a real password.</p>}
+            <form noValidate={COLLEGE_DEMO_MODE} onSubmit={handleSubmit} className="space-y-4">
               <fieldset>
                 <legend className={`mb-2 block text-xs font-semibold ${muted}`}>I am a</legend>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

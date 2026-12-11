@@ -326,3 +326,15 @@ node tests/school-mastery-real.browser.mjs
 ```
 
 These cover the three-step flow, live counters, one-page PDF, timed drill, persistent tags, three streams, real sprint evidence, guessed-correct capture, JEE/NEET filtering, personal-profile non-seeding, mobile/Escape behaviour and Class 12 isolation. The production offline smoke test also opens the engine without a network.
+
+### Temporary College PR-preview demo mode
+
+College sign-in/sign-up credential checks and outgoing College API wiring are temporarily paused in **Netlify deploy previews** (`[context.deploy-preview.environment]` in `netlify.toml`) and local Vite development. Live production defaults to the original authentication flow. This does **not** change School state, School Buddy, backend authentication rules, database schemas or server source code.
+
+- Any College login input (including empty fields or non-email identifiers) creates a clearly identified **local demo session** and opens the selected role's existing dashboard. Signup goes straight to the student dashboard without verification. No real account is registered. Passwords are ignored, never persisted or transmitted.
+- College auth, document/verification, OAuth, and Buddy/roadmap service calls are intercepted **before network dispatch** by `collegeFetch`. Existing local fallbacks continue where available; otherwise the UI reports that the backend is paused. Google Identity script loading and social OAuth redirects are stopped. Backend-dependent operations are not presented as genuine server saves.
+- Existing service, validation, backend and DB code remains in place. This is a client demo switch—not secure authentication, and not a shutdown of server endpoints or databases. Do not use real credentials or sensitive documents.
+- To restore PR-preview wiring, change `VITE_COLLEGE_DEMO_MODE` to `"false"` under `[context.deploy-preview.environment]` and rebuild/redeploy. Set the same environment value to `false` for local development if needed. To build an explicit offline College demo locally: `VITE_COLLEGE_DEMO_MODE=true npx vite build`.
+- Turning demo mode off makes persisted `college-preview-demo:` sessions unauthenticated; users must sign in normally. Demo sessions are not sent as credentials to a live backend. Production should never be explicitly opted into the demo flag for real users.
+
+Verification: `node --test tests/college-demo.test.mjs` tests both switch states, request blocking, and demo-session invalidation. `node tests/college-demo.browser.mjs` (optional browser tooling above, against demo-enabled Vite) covers arbitrary/empty login, all five role dashboards, signup, social pause, zero outgoing College API requests and School isolation.

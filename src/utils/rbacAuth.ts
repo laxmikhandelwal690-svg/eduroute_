@@ -1,3 +1,4 @@
+import { COLLEGE_DEMO_MODE, COLLEGE_DEMO_TOKEN_PREFIX } from './collegeMode';
 export type UserRole = 'student' | 'admin' | 'industry' | 'college' | 'faculty';
 
 export type AuthUser = {
@@ -56,9 +57,13 @@ export const clearAuthSession = () => {
   removeStorage('eduroute:is-authenticated');
 };
 
-export const getAuthToken = () => readStorage(TOKEN_KEY) || '';
+export const getAuthToken = () => {
+  const token = readStorage(TOKEN_KEY) || '';
+  return !COLLEGE_DEMO_MODE && token.startsWith(COLLEGE_DEMO_TOKEN_PREFIX) ? '' : token;
+};
 
 export const getAuthUser = (): AuthUser | null => {
+  if (!COLLEGE_DEMO_MODE && (readStorage(TOKEN_KEY) || '').startsWith(COLLEGE_DEMO_TOKEN_PREFIX)) return null;
   const raw = readStorage(USER_KEY);
   if (!raw) return null;
 

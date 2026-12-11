@@ -1,3 +1,4 @@
+import { collegeFetch as fetch } from './collegeFetch';
 import { getAuthToken } from './rbacAuth';
 
 const isBrowser = typeof window !== 'undefined';

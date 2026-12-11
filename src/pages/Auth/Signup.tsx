@@ -1,3 +1,5 @@
+import { COLLEGE_DEMO_MODE } from '../../utils/collegeMode';
+import { enterCollegeDemo } from '../../utils/collegeDemoAuth';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -65,6 +67,7 @@ export const Signup = () => {
   const goToCollegeIdUpload = () => navigate('/verify-college', { replace: true });
 
   useEffect(() => {
+    if (COLLEGE_DEMO_MODE) return;
     if (!googleClientId) {
       setGoogleError('Google sign up is not configured yet.');
       return;
@@ -124,6 +127,11 @@ export const Signup = () => {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (COLLEGE_DEMO_MODE) {
+      enterCollegeDemo('student', formData.email, formData.name);
+      navigate('/dashboard', {replace: true});
+      return;
+    }
     setApiError(null);
     setDemoHint(false);
     const errors = validateForm(formData);
@@ -214,6 +222,7 @@ export const Signup = () => {
             <h2 className={`text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>Create account</h2>
             <p className={`mt-1 text-sm ${muted}`}>Start your learning journey today</p>
 
+            {COLLEGE_DEMO_MODE && <p role="status" className="mt-4 text-sm text-amber-500">College demo mode: any input works. No credentials are checked, no account is created, and backend/database calls are paused. Do not use a real password.</p>}
             <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
               <div>
                 <label className={`mb-1.5 block text-xs font-medium ${muted}`}>Full name</label>

@@ -1,3 +1,4 @@
+import { CollegeDemoNotice } from './components/CollegeDemoNotice';
 import { Suspense, lazy, type ReactElement } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { isAdminSessionActive } from './utils/adminSession';
@@ -198,6 +199,7 @@ const GlobalThemeButton = () => {
 export function App() {
   return (
     <Router>
+      <CollegeDemoNotice />
       <GlobalThemeButton />
       <Suspense fallback={<PageLoader />}>
         <Routes>
