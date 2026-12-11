@@ -1,4 +1,9 @@
 import {
+  schoolStorageKey,
+  activeProfile,
+  ACTIVE_PROFILE,
+} from "./journeyModel";
+import {
   freshDiscovery,
   restoreDiscovery,
   transitionDiscovery,
@@ -55,9 +60,7 @@ const initial: Session = {
 };
 function load(): Session {
   try {
-    const raw = JSON.parse(
-      localStorage.getItem("eduroute-school-demo-v1") || "null",
-    );
+    const raw = JSON.parse(localStorage.getItem(schoolStorageKey()) || "null");
     if (!raw || !Number.isInteger(raw.grade) || raw.grade < 6 || raw.grade > 12)
       return initial;
     const discoveryGrade =
@@ -219,7 +222,7 @@ function useSession() {
   const [storageWarning, setStorageWarning] = useState(false);
   useEffect(() => {
     try {
-      localStorage.setItem("eduroute-school-demo-v1", JSON.stringify(session));
+      localStorage.setItem(schoolStorageKey(), JSON.stringify(session));
     } catch {
       setStorageWarning(true);
     }
@@ -257,6 +260,19 @@ function useSession() {
     askBuddy,
     storageWarning,
     reset: () => {
+      try {
+        Object.keys(localStorage)
+          .filter((key) => key.startsWith("eduroute-school-"))
+          .forEach((key) => localStorage.removeItem(key));
+        if (activeProfile()) {
+          localStorage.removeItem(ACTIVE_PROFILE);
+          window.location.assign("/school");
+          return;
+        }
+      } catch {
+        /* In-memory demo reset still works without storage. */
+      }
+      window.dispatchEvent(new Event("school-journey"));
       // Keep the selected grade while clearing progress. Changing tiers during
       // reset can race a restricted route's redirect back to the landing page.
       setRawSession((previous) => ({

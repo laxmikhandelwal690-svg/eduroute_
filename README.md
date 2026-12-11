@@ -273,3 +273,35 @@ Optional env (cloud auth / Buddy): `MYSQL_URL` · `JWT_SECRET` · `GROQ_API_KEY`
 - Classes 6–7 use the three-switch flood sensor; Class 8 resolves conflicting rules in a four-rule energy saver; Class 9 explores stall profit; Class 10 adds marketing cost and competitor demand events.
 - Discovery answers, puzzles, stars, lab configurations and results persist separately for each class. Legacy generic discovery results are cleared on migration, while senior academic preparation remains intact. Reset clears school-owned progress without touching college authentication and keeps the selected grade.
 - Verification: `node --test tests/school.test.mjs` covers content uniqueness, bilingual tasks, idempotent stars, class transitions, defensive restoration, priority conflicts, market events, plus existing career/prep tests. Browser regression checks also exercise live switches, interrupted timers, persistence, mobile layout, PNG export, career comparisons, exam sprints and spaced revision.
+
+### Discovery Journey, practice upgrades and device tools
+
+All new panels stay within the existing School navigation:
+
+- **Dashboard → My Discovery Journey:** class-specific activity milestones, reflections, preferences and project takeaways. Milestones are recorded when returning to the dashboard; historical timestamps are not invented. Portfolio printing isolates the portfolio and labels student self-reports separately from recorded activity. Existing Skill Passport PNG exports remain unchanged.
+- **Dashboard → Experiment Studio (6–10):** prediction-first water-level experiments (6–7), custom conflicting-rule cases (8), and inventory/waste/cost market rounds (9–10), with marketing and changing events in Class 10. Attempts are saved for comparison; they do not award more radar points. Models are simplified and are not real equipment controls or business advice.
+- **Dashboard → Career Reality (9–10):** original architect, data analyst, entrepreneur and journalist micro-tasks, explanations and enjoyment reflections—not career suitability tests.
+- **Dashboard / Revision Vault → Adaptive Revision (11–12):** a ten-minute local session with up to three due/wrong/guessed concepts plus one unseen question. The limited original question bank is explicitly labelled. Per-topic history surfaces repeated misconceptions. Practice does not bypass the existing Notebook's timed spaced reviews. Submitted sprint solutions can also be marked guessed for this queue.
+- **Device tools on workspace pages:** export/import a versioned JSON backup (2 MB limit, School-only keys, confirmation and rollback on failed writes), local nickname profiles, profile deletion, accessibility preferences, opt-in offline saving, reading sources and downloadable content feedback.
+
+**Privacy and reset boundaries:** Nickname profiles are NOT authenticated accounts, encrypted storage or cloud sync. Anyone with browser access can open them; no personal information is required. Demo sessions/journals use `eduroute-school-*`; personal sessions/journals use `eduroute-personal-school-*`. Reset Booth Demo clears demo-owned keys only and exits a personal profile without erasing it. College auth is untouched. Backups are private files and imports affect only the current profile. Feedback is saved locally/downloaded, **not submitted to a team**. Journal history is capped at 200 entries per class. Blocked storage has an explicit in-memory fallback warning.
+
+**Offline:** Opt in from Device tools after a production build. `/school-sw.js` registers with School-only scope; the worker caches only the public inlined School HTML shell, not APIs, college pages, private progress or external links. Both `/school` and `/school/*` navigation work offline after successful installation. Online navigation refreshes the cached shell. Live Buddy responses, external sources and college services require internet; local quizzes/labs/revision remain usable. Development Vite shells deliberately cannot be saved offline.
+
+**Accessibility:** New controls are native keyboard-operable inputs/buttons, focus indicators are visible, the water visual has a text alternative, and larger-text, higher-contrast and reduced-motion options are available. OS reduced-motion is also respected. These improvements are not a claim of a completed WCAG audit.
+
+**Checks:**
+
+```sh
+node --test tests/school.test.mjs
+npx vite build
+# Optional browser tooling (not required for deployment):
+npm install --no-save @playwright/test
+npx playwright install chromium
+# With Vite dev running on port 5174:
+node tests/school-journey.browser.mjs
+# With a production preview on port 4173:
+node tests/school-offline.browser.mjs
+```
+
+Override either browser base with `SCHOOL_BASE_URL`. Serverless test environments can additionally install `@sparticuz/chromium` and set `USE_SERVERLESS_CHROMIUM=1` (system libraries may still be required).

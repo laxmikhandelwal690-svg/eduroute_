@@ -1,3 +1,4 @@
+import { wonderSources } from "./wonderSources";
 import { useState } from "react";
 import { Star, Sparkles } from "lucide-react";
 import { curiosityZones, curiosityTasks } from "./curiosityData";
@@ -121,6 +122,16 @@ export default function JuniorCareerExplorer() {
                   {hi ? "Kya tum jaante ho?" : "Did you know?"}
                 </b>
                 <p>{copy.fact}</p>
+                <a
+                  href={wonderSources[index].url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {hi ? "Aur padho" : "Read more"}: {wonderSources[index].label}
+                </a>
+                <small className="s-block">
+                  Content revision: 10 Dec 2026 · simplified explanation
+                </small>
               </div>
               <button
                 className="s-button secondary"

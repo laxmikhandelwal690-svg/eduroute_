@@ -567,3 +567,94 @@ test("discovery progress switches atomically by class and safely restores malfor
   assert.equal(bad.trafficPriority, "energy");
   assert.deepEqual(bad.answers, [1]);
 });
+
+test("journey validation bounds local records and rejects malformed backups", async () => {
+  const m = await importTS("../src/school/journeyModel.ts");
+  assert.deepEqual(m.restoreJournal(null), []);
+  assert.deepEqual(
+    m.restoreJournal([
+      { id: "x", at: NaN, kind: "practice", title: "bad", detail: "" },
+    ]),
+    [],
+  );
+  const entry = {
+    id: "x",
+    at: 1,
+    kind: "reflection",
+    title: "t".repeat(300),
+    detail: "a".repeat(3000),
+  };
+  const restored = m.restoreJournal(Array(250).fill(entry));
+  assert.equal(restored.length, 200);
+  assert.equal(restored[0].title.length, 160);
+  assert.equal(restored[0].detail.length, 2000);
+  assert.equal(
+    m.validateBackup({
+      version: 1,
+      session: { grade: 6 },
+      journals: { 6: [] },
+    }),
+    true,
+  );
+  for (const b of [
+    null,
+    {},
+    { version: 1, session: { grade: 13 }, journals: {} },
+    { version: 1, session: { grade: 6 }, journals: { auth: [] } },
+  ])
+    assert.equal(!!m.validateBackup(b), false);
+});
+test("market rounds account for inventory cost and waste under changing demand", async () => {
+  const { marketRound } = await importTS("../src/school/journeyModel.ts");
+  for (let round = 0; round < 6; round++)
+    for (const price of [8, 15, 40])
+      for (const stock of [10, 60, 120]) {
+        const r = marketRound(price, stock, round, false);
+        assert.equal(r.sold + r.waste, stock);
+        assert.equal(r.profit, r.sold * price - stock * 8);
+        assert.ok(r.sold <= r.demand);
+      }
+  const base = marketRound(15, 120, 0, false),
+    rain = marketRound(15, 120, 1, false),
+    boost = marketRound(15, 120, 0, true);
+  assert.ok(rain.demand < base.demand);
+  assert.ok(boost.demand > base.demand);
+  assert.equal(boost.cost - base.cost, 120);
+});
+test("adaptive queues prioritize due and wrong/guessed items then an unseen concept", async () => {
+  const { revisionQueue } = await importTS("../src/school/journeyModel.ts");
+  const questions = ["a", "b", "c", "d", "e"].map((id) => ({ id }));
+  const entries = [
+    { kind: "practice", questionId: "b", correct: true, guessed: true },
+    { kind: "practice", questionId: "c", correct: false },
+    { kind: "practice", questionId: "e", correct: true },
+  ];
+  const queue = revisionQueue(
+    questions,
+    [{ questionId: "a", resolvedAt: 100, dueAt: 200 }],
+    entries,
+    200,
+  );
+  assert.deepEqual(
+    queue.map((q) => q.id),
+    ["a", "b", "c", "d"],
+  );
+  assert.deepEqual(
+    revisionQueue(
+      questions,
+      [],
+      [{ kind: "practice", questionId: "a", correct: true }],
+      0,
+    ).map((q) => q.id),
+    ["b"],
+  );
+  const improved = [
+    ...entries,
+    { kind: "practice", questionId: "b", correct: true, guessed: false },
+  ];
+  assert.ok(
+    !revisionQueue(questions, [], improved, 0)
+      .slice(0, -1)
+      .some((q) => q.id === "b"),
+  );
+});

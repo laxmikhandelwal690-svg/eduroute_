@@ -1,3 +1,8 @@
+import DiscoveryJourney from "./DiscoveryJourney";
+import ExperimentStudio from "./ExperimentStudio";
+import CareerReality from "./CareerReality";
+import AdaptiveRevision from "./AdaptiveRevision";
+import SchoolTools from "./SchoolTools";
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useSchool } from "./SchoolState";
@@ -139,6 +144,15 @@ export default function SchoolWorkspace() {
       data-grade-tier={getGradeTier(session.grade)}
     >
       {pages[requested]}
+      {requested === "dashboard" && (
+        <>
+          <DiscoveryJourney />
+          {session.grade <= 10 ? <ExperimentStudio /> : <AdaptiveRevision />}
+          {session.grade >= 9 && session.grade <= 10 && <CareerReality />}
+        </>
+      )}
+      {requested === "revision" && <AdaptiveRevision />}
+      <SchoolTools />
     </div>
   );
 }

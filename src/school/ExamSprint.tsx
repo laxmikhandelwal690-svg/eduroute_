@@ -1,3 +1,4 @@
+import { useJourney } from "./useJourney";
 import { useEffect, useState } from "react";
 import { Clock3, Play, RotateCcw } from "lucide-react";
 import { useSchool } from "./SchoolState";
@@ -10,6 +11,7 @@ import {
 } from "./sprintModel";
 export default function ExamSprint() {
   const { session, setSession } = useSchool();
+  const { entries, add } = useJourney(session.grade);
   const stream = session.stream;
   const sprint = session.sprints[stream];
   const questions = examQuestions[stream];
@@ -145,6 +147,29 @@ export default function ExamSprint() {
                     : q.options[sprint.answers[i]!]}
                   . Correct: {q.options[q.correct]}.
                 </p>
+                <button
+                  className="s-button secondary"
+                  disabled={entries.some(
+                    (e) =>
+                      e.questionId === q.id &&
+                      e.guessed &&
+                      e.at >= sprint.startedAt,
+                  )}
+                  onClick={() =>
+                    add({
+                      kind: "practice",
+                      questionId: q.id,
+                      correct: sprint.answers[i] === q.correct,
+                      guessed: true,
+                      title: `Sprint confidence: ${q.concept}`,
+                      detail:
+                        "Student marked this answer as guessed / not confident. Revisit in the adaptive revision queue.",
+                      selfReported: true,
+                    })
+                  }
+                >
+                  Guessed / review this again
+                </button>
                 <b>{q.rule}</b>
                 <ol>
                   {q.steps.map((step) => (

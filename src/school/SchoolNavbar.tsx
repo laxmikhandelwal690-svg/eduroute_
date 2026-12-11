@@ -1,3 +1,4 @@
+import { activeProfile, ACTIVE_PROFILE } from "./journeyModel";
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, Orbit, RotateCcw, X } from "lucide-react";
@@ -20,7 +21,13 @@ export default function SchoolNavbar() {
     } catch {
       // Booth reset still works in memory when browser storage is unavailable.
     }
+    if (activeProfile()) {
+      localStorage.removeItem(ACTIVE_PROFILE);
+      window.location.assign("/school");
+      return;
+    }
     reset();
+    window.dispatchEvent(new Event("school-journey"));
     setOpen(false);
     navigate("/school", { replace: true });
   };
