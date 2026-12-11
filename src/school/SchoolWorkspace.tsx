@@ -1,3 +1,4 @@
+import { KidsWelcome } from "./KidsVisuals";
 import { YourNextStep, PagePurpose } from "./SchoolGuidance";
 import DiscoveryJourney from "./DiscoveryJourney";
 import ExperimentStudio from "./ExperimentStudio";
@@ -59,11 +60,7 @@ function GradeDashboard() {
     );
   return (
     <>
-      <SectionHeading
-        eyebrow={`CLASS ${session.grade} / ${tierConfig[tier].title}`}
-        title="Explore your spark. One small challenge at a time."
-        text="Try a challenge. Discover what sparks your curiosity."
-      />
+      <KidsWelcome />
       <div className="s-discovery-workbench">
         <div className="s-dashboard-primary s-live-stage">
           <HandsOnMiniLab />

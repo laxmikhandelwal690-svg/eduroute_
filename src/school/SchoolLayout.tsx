@@ -9,6 +9,7 @@ import "./school.css";
 import "./school-design.css";
 import "./school-tactile.css";
 import "./school-workbench.css";
+import "./school-kids.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();

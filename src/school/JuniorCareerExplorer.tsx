@@ -1,3 +1,4 @@
+import { KidsZoneCover } from "./KidsVisuals";
 import { VisualBadge } from "./SchoolVisuals";
 import { wonderSources } from "./wonderSources";
 import { useState } from "react";
@@ -53,6 +54,7 @@ export default function JuniorCareerExplorer() {
           const solved = session.curiosityStars.includes(index);
           return (
             <article className="s-card" key={zone.name}>
+              <KidsZoneCover index={index} />
               <div className="s-between">
                 <VisualBadge
                   level={grade - 5}
