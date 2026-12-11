@@ -1,3 +1,4 @@
+import StudioWelcome from "./StudioVisuals";
 import { KidsWelcome } from "./KidsVisuals";
 import { YourNextStep, PagePurpose } from "./SchoolGuidance";
 import DiscoveryJourney from "./DiscoveryJourney";
@@ -8,7 +9,7 @@ import SchoolTools from "./SchoolTools";
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useSchool } from "./SchoolState";
-import { canAccessSchoolPage, getGradeTier, tierConfig } from "./gradeTiers";
+import { canAccessSchoolPage, getGradeTier } from "./gradeTiers";
 import { SectionHeading } from "./SchoolUI";
 import ScenarioQuiz from "./ScenarioQuiz";
 import TalentRadar from "./TalentRadar";
@@ -30,11 +31,7 @@ function GradeDashboard() {
   if (tier === "decider")
     return (
       <>
-        <SectionHeading
-          eyebrow={`CLASS ${session.grade} / ${tierConfig[tier].title}`}
-          title="Choose a direction. Not a label."
-          text="Explore your strengths. Compare paths without pressure."
-        />
+        <StudioWelcome />
         <div className="s-discovery-workbench">
           <div className="s-live-stage">
             <HandsOnMiniLab />

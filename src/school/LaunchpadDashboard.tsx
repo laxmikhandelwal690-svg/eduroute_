@@ -2,7 +2,7 @@ import { FlowStrip, ProgressRing, VisualMeter } from "./SchoolVisuals";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useSchool } from "./SchoolState";
-import { SectionHeading } from "./SchoolUI";
+import StudioWelcome from "./StudioVisuals";
 import ExamSprint from "./ExamSprint";
 import StreamSelector from "./StreamSelector";
 import { examQuestions } from "./examData";
@@ -32,11 +32,7 @@ export default function LaunchpadDashboard() {
   ).length;
   return (
     <>
-      <SectionHeading
-        eyebrow="CLASS 11–12 / ACADEMIC COMMAND CENTRE"
-        title="Your daily prep. One focused plan."
-        text="Practise, understand, revisit. Build confidence one concept at a time."
-      />
+      <StudioWelcome senior />
       <StreamSelector />
       <FlowStrip
         steps={[
