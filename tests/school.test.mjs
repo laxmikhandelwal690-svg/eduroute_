@@ -192,3 +192,79 @@ test("all seven grades have exactly four tier-specific tabs and strict route per
         assert.equal(canAccessSchoolPage(grade, page), false);
   }
 });
+
+test("logic mini-lab tests all eight rule configurations without accidental passes", async () => {
+  const { testFloodRules } = await importTS("../src/school/miniLabModel.ts");
+  for (let mask = 0; mask < 8; mask++) {
+    const rules = [0, 1, 2].map((bit) => !!(mask & (1 << bit)));
+    const result = testFloodRules(rules);
+    assert.equal(result.length, 3);
+    assert.deepEqual(
+      result.map((test) => test.pass),
+      rules,
+    );
+    assert.equal(
+      result.every((test) => test.pass),
+      mask === 7,
+    );
+  }
+});
+test("business model updates turnout and profit with bounded finite outputs", async () => {
+  const { simulateStall } = await importTS("../src/school/miniLabModel.ts");
+  assert.deepEqual(simulateStall(30, 3000), {
+    price: 30,
+    budget: 3000,
+    crowd: 221,
+    revenue: 6630,
+    profit: 3630,
+    margin: 55,
+  });
+  assert.ok(simulateStall(100, 3000).crowd < simulateStall(10, 3000).crowd);
+  assert.ok(simulateStall(10, 10000).profit < 0);
+  for (const result of [
+    simulateStall(NaN, Infinity),
+    simulateStall(-1, -100),
+    simulateStall(1000, 100000),
+  ]) {
+    for (const number of Object.values(result))
+      assert.ok(Number.isFinite(number));
+    assert.ok(result.price >= 10 && result.price <= 100);
+    assert.ok(result.budget >= 1000 && result.budget <= 10000);
+  }
+});
+test("passport unlocks only after a complete quiz or matching lab; honest source attribution", async () => {
+  const { passportSummary } = await importTS("../src/school/passportModel.ts");
+  assert.equal(passportSummary(data.baseline, 4, false, true).unlocked, false);
+  const logic = passportSummary(data.baseline, 0, true, true);
+  assert.equal(logic.title, "Logic Detective");
+  assert.equal(logic.unlocked, true);
+  assert.match(logic.source, /building and testing/);
+  const business = passportSummary(data.baseline, 0, true, false);
+  assert.equal(business.title, "Future FinTech Builder");
+  assert.equal(business.stream, "Commerce");
+  const quiz = passportSummary(
+    { ...data.baseline, Creativity: 90 },
+    5,
+    false,
+    true,
+  );
+  assert.equal(quiz.title, "Creative Story Builder");
+  assert.match(quiz.source, /Quiz signals/);
+  assert.match(
+    passportSummary(data.baseline, 5, false, true).source,
+    /joint top/,
+  );
+});
+test("junior Hinglish copy preserves all five scenario and answer positions", async () => {
+  const { hinglishScenarios } = await importTS(
+    "../src/school/juniorQuizCopy.ts",
+  );
+  assert.equal(hinglishScenarios.length, data.scenarios.length);
+  hinglishScenarios.forEach((copy, i) => {
+    assert.ok(copy.title && copy.story);
+    assert.equal(copy.options.length, data.scenarios[i].options.length);
+    assert.ok(
+      copy.options.every((text) => typeof text === "string" && text.length > 0),
+    );
+  });
+});

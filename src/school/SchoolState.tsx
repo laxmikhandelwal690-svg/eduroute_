@@ -25,6 +25,11 @@ type Session = {
   debate: string;
   started: boolean;
   gamesSolved: number[];
+  language: "en" | "hinglish";
+  labRules: boolean[];
+  labPrice: number;
+  labBudget: number;
+  labCompleted: { logic: boolean; business: boolean };
 };
 const initial: Session = {
   grade: 10,
@@ -38,6 +43,11 @@ const initial: Session = {
   debate: "",
   started: false,
   gamesSolved: [],
+  language: "en",
+  labRules: [false, false, false],
+  labPrice: 30,
+  labBudget: 3000,
+  labCompleted: { logic: false, business: false },
 };
 function load(): Session {
   try {
@@ -49,6 +59,23 @@ function load(): Session {
     return {
       ...initial,
       grade: raw.grade,
+      language: raw.language === "hinglish" ? "hinglish" : "en",
+      labRules:
+        Array.isArray(raw.labRules) &&
+        raw.labRules.length === 3 &&
+        raw.labRules.every((v: unknown) => typeof v === "boolean")
+          ? raw.labRules
+          : initial.labRules,
+      labPrice: Number.isFinite(raw.labPrice)
+        ? Math.min(100, Math.max(10, Math.round(raw.labPrice / 5) * 5))
+        : initial.labPrice,
+      labBudget: Number.isFinite(raw.labBudget)
+        ? Math.min(10000, Math.max(1000, Math.round(raw.labBudget / 250) * 250))
+        : initial.labBudget,
+      labCompleted: {
+        logic: raw.labCompleted?.logic === true,
+        business: raw.labCompleted?.business === true,
+      },
       answers: Array.isArray(raw.answers)
         ? raw.answers
             .slice(0, 5)

@@ -11,6 +11,8 @@ import StreamReport from "./StreamReport";
 import LaunchpadDashboard, { ParallelCareers } from "./LaunchpadDashboard";
 import ErrorNotebook from "./ErrorNotebook";
 import CollegeConnector from "./CollegeConnector";
+import HandsOnMiniLab from "./HandsOnMiniLab";
+import SkillPassport from "./SkillPassport";
 import BrainBreakers, { SkillBadges } from "./BrainBreakers";
 
 function GradeDashboard() {
@@ -31,6 +33,7 @@ function GradeDashboard() {
           title="Choose a direction. Not a label."
           text="Your interests, subjects, and real careers—in one focused workspace for your next stream decision."
         />
+        <HandsOnMiniLab />
         <div className="s-two s-align-start">
           <TalentRadar scores={scores} count={session.answers.length} />
           <StreamReport />
@@ -41,6 +44,7 @@ function GradeDashboard() {
           </summary>
           <ScenarioQuiz />
         </details>
+        <SkillPassport />
         <CareerExplorer />
       </>
     );
@@ -51,9 +55,15 @@ function GradeDashboard() {
         title="Explore your spark. One small challenge at a time."
         text="Make five real-world choices, watch your talents grow, and give your brain a playful challenge."
       />
+      <div className="s-workspace-section">
+        <HandsOnMiniLab />
+      </div>
       <div className="s-lab-grid">
         <ScenarioQuiz />
         <TalentRadar scores={scores} count={session.answers.length} />
+      </div>
+      <div className="s-workspace-section">
+        <SkillPassport />
       </div>
       <div className="s-workspace-section">
         <Challenges visualOnly />
@@ -92,7 +102,12 @@ export default function SchoolWorkspace() {
         <Challenges />
       </>
     ),
-    badges: <SkillBadges />,
+    badges: (
+      <>
+        <SkillBadges />
+        <SkillPassport />
+      </>
+    ),
     notebook: (
       <>
         <SectionHeading

@@ -54,3 +54,9 @@ All college names, fee estimates, school leaderboard points, blocked-call exampl
 - `npx tsc --noEmit` (the repository has pre-existing type errors outside the School module).
 
 Browser smoke coverage includes all seven grades, exact four-tab tier navigation, forbidden deep-link redirects, landing/workspace separation, persisted game badges, School-card entry, and persona switching, plus: school navigation isolation, all five quiz answers and refresh persistence, parent comparison, career drawer, grade/stream switching, diagnostic errors and micro-drill resolution, College Portal handoff, offline Buddy, and 390px mobile navigation without horizontal overflow.
+
+## Hands-on exhibition upgrades
+
+Junior dashboards now include a three-rule flood-sensor logic builder; decider dashboards include a two-slider stall-profit simulator. Successful junior tests or a completed business experiment unlock a locally generated Skill Passport PNG; completing all five quiz cards also unlocks it. Quiz-derived signals and lab participation are labelled separately, and exploratory stream wording does not imply validated aptitude. Optional passport nicknames stay in memory and the downloaded image, not saved session data or AI requests.
+
+Junior scenario cards have a persisted English/Hinglish toggle with unchanged option ordering/scoring. New session fields use the existing `eduroute-school-demo-v1` key and migrate older sessions with safe defaults. See `EXHIBITION_REVIEW.md` for current-stage assessment, limits, and suggested next upgrades.
