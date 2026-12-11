@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { COLLEGE_DEMO_MODE } from '../../utils/collegeMode';
+import { enterCollegeDemo } from '../../utils/collegeDemoAuth';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -12,7 +14,6 @@ import {
   Briefcase,
   Eye,
   EyeOff,
-  ChevronDown,
 } from 'lucide-react';
 
 import { apiRoleLogin } from '../../utils/authApi';
@@ -41,9 +42,9 @@ const LOCAL_STAFF = {
 const ROLE_OPTIONS: { id: UserRole; label: string; icon: typeof GraduationCap }[] = [
   { id: 'student', label: 'Student', icon: GraduationCap },
   { id: 'faculty', label: 'Faculty', icon: BookOpen },
-  { id: 'industry', label: 'Industry', icon: Briefcase },
+  { id: 'industry', label: 'Company', icon: Briefcase },
   { id: 'college', label: 'College', icon: Building2 },
-  { id: 'admin', label: 'Staff', icon: UserCog },
+  { id: 'admin', label: 'Staff / Admin', icon: UserCog },
 ];
 
 export const Login = () => {
@@ -56,17 +57,6 @@ export const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [usedDemoMode, setUsedDemoMode] = useState(false);
   const [showPass, setShowPass] = useState(false);
-  const [roleOpen, setRoleOpen] = useState(false);
-  const roleRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (roleRef.current && !roleRef.current.contains(e.target as Node)) setRoleOpen(false);
-    };
-    document.addEventListener('mousedown', onDoc);
-    return () => document.removeEventListener('mousedown', onDoc);
-  }, []);
-
   const enterLocalAdmin = async (email: string, password: string) => {
     const emailOk = email.trim().toLowerCase() === LOCAL_STAFF.email;
     const passOk =
@@ -88,6 +78,11 @@ export const Login = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (COLLEGE_DEMO_MODE) {
+      enterCollegeDemo(role, formData.email);
+      goHome(role);
+      return;
+    }
     setError('');
     setIsLoading(true);
     setUsedDemoMode(false);
@@ -219,7 +214,6 @@ export const Login = () => {
     ? 'border-white/15 bg-slate-900/70 shadow-black/40'
     : 'border-slate-200 bg-white/95 shadow-slate-300/40';
   const muted = isDark ? 'text-slate-400' : 'text-slate-500';
-  const selected = ROLE_OPTIONS.find((r) => r.id === role) || ROLE_OPTIONS[0];
 
   return (
     <div className={`relative min-h-screen overflow-hidden ${isDark ? 'bg-slate-950 text-white' : 'bg-slate-100 text-slate-900'}`}>
@@ -271,42 +265,28 @@ export const Login = () => {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div ref={roleRef} className="relative">
-                <label className={`mb-1.5 block text-xs font-semibold ${muted}`}>I am a</label>
-                <button
-                  type="button"
-                  onClick={() => setRoleOpen((v) => !v)}
-                  className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm ${fieldCls}`}
-                >
-                  <span className="flex items-center gap-2">
-                    <selected.icon className="h-4 w-4 text-violet-500" />
-                    <span className="font-semibold">{selected.label}</span>
-                  </span>
-                  <ChevronDown className={`h-4 w-4 transition ${roleOpen ? 'rotate-180' : ''} ${muted}`} />
-                </button>
-                {roleOpen && (
-                  <div className={`absolute z-30 mt-1 w-full overflow-hidden rounded-xl border shadow-xl ${isDark ? 'border-white/10 bg-slate-900' : 'border-slate-200 bg-white'}`}>
-                    {ROLE_OPTIONS.map((opt) => {
-                      const active = role === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => {
-                            setRole(opt.id);
-                            setRoleOpen(false);
-                          }}
-                          className={`flex w-full items-center gap-2 px-4 py-2.5 text-sm transition ${active ? (isDark ? 'bg-violet-600/30 text-violet-200' : 'bg-violet-100 text-violet-800') : (isDark ? 'text-slate-300 hover:bg-white/5' : 'text-slate-700 hover:bg-slate-50')}`}
-                        >
-                          <opt.icon className="h-4 w-4" />
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+            {COLLEGE_DEMO_MODE && <p role="status" className="mb-4 text-sm text-amber-500">College demo mode: any input works. No credentials are checked, no account is created, and backend/database calls are paused. Do not use a real password.</p>}
+            <form noValidate={COLLEGE_DEMO_MODE} onSubmit={handleSubmit} className="space-y-4">
+              <fieldset>
+                <legend className={`mb-2 block text-xs font-semibold ${muted}`}>I am a</legend>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {ROLE_OPTIONS.map((option) => {
+                    const active = role === option.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => { setRole(option.id); setError(''); }}
+                        className={`flex items-center justify-center gap-2 rounded-2xl border px-2 py-3 text-xs font-bold transition focus-visible:ring-2 focus-visible:ring-violet-400 ${option.id === 'admin' ? 'col-span-2 sm:col-span-4' : 'flex-col'} ${active ? 'border-violet-400 bg-violet-600/25 text-violet-500 ring-2 ring-violet-500/30' : `${fieldCls} hover:border-violet-400`}`}
+                      >
+                        <option.icon className="h-5 w-5" />
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
               <div>
                 <label className={`mb-1.5 block text-xs font-semibold ${muted}`}>Email</label>

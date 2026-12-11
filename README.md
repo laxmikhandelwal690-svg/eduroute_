@@ -265,3 +265,131 @@ Optional env (cloud auth / Buddy): `MYSQL_URL` · `JWT_SECRET` · `GROQ_API_KEY`
 **EDUROUTE — Learn · Map skills · Match · Get hired**
 
 **Live demo:** https://eduroutee.netlify.app/
+
+### Class-specific discovery (6–10)
+
+- Classes 6–8 use bilingual curiosity cards: two-line introductions, three builds, a wonder fact, and a short inline task per zone. Correct answers award one Curiosity Star per zone per class and transparently update Talent Radar; junior cards contain no stream/exam tables.
+- Each class has its own five scenarios and three Brain-Breakers, progressing from Level 1 observation to Level 5 pre-stream roleplay. Navbar changes immediately remount class content and cancel pending lab timers.
+- Classes 6–7 use the three-switch flood sensor; Class 8 resolves conflicting rules in a four-rule energy saver; Class 9 explores stall profit; Class 10 adds marketing cost and competitor demand events.
+- Discovery answers, puzzles, stars, lab configurations and results persist separately for each class. Legacy generic discovery results are cleared on migration, while senior academic preparation remains intact. Reset clears school-owned progress without touching college authentication and keeps the selected grade.
+- Verification: `node --test tests/school.test.mjs` covers content uniqueness, bilingual tasks, idempotent stars, class transitions, defensive restoration, priority conflicts, market events, plus existing career/prep tests. Browser regression checks also exercise live switches, interrupted timers, persistence, mobile layout, PNG export, career comparisons, exam sprints and spaced revision.
+
+### Discovery Journey, practice upgrades and device tools
+
+All new panels stay within the existing School navigation:
+
+- **Dashboard → My Discovery Journey:** class-specific activity milestones, reflections, preferences and project takeaways. Milestones are recorded when returning to the dashboard; historical timestamps are not invented. Portfolio printing isolates the portfolio and labels student self-reports separately from recorded activity. Existing Skill Passport PNG exports remain unchanged.
+- **Dashboard → Experiment Studio (6–10):** prediction-first water-level experiments (6–7), custom conflicting-rule cases (8), and inventory/waste/cost market rounds (9–10), with marketing and changing events in Class 10. Attempts are saved for comparison; they do not award more radar points. Models are simplified and are not real equipment controls or business advice.
+- **Dashboard → Career Reality (9–10):** original architect, data analyst, entrepreneur and journalist micro-tasks, explanations and enjoyment reflections—not career suitability tests.
+- **Dashboard / Revision Vault → Adaptive Revision (11–12):** a ten-minute local session with up to three due/wrong/guessed concepts plus one unseen question. The limited original question bank is explicitly labelled. Per-topic history surfaces repeated misconceptions. Practice does not bypass the existing Notebook's timed spaced reviews. Submitted sprint solutions can also be marked guessed for this queue.
+- **Device tools on workspace pages:** export/import a versioned JSON backup (2 MB limit, School-only keys, confirmation and rollback on failed writes), local nickname profiles, profile deletion, accessibility preferences, opt-in offline saving, reading sources and downloadable content feedback.
+
+**Privacy and reset boundaries:** Nickname profiles are NOT authenticated accounts, encrypted storage or cloud sync. Anyone with browser access can open them; no personal information is required. Demo sessions/journals use `eduroute-school-*`; personal sessions/journals use `eduroute-personal-school-*`. Reset Booth Demo clears demo-owned keys only and exits a personal profile without erasing it. College auth is untouched. Backups are private files and imports affect only the current profile. Feedback is saved locally/downloaded, **not submitted to a team**. Journal history is capped at 200 entries per class. Blocked storage has an explicit in-memory fallback warning.
+
+**Offline:** Opt in from Device tools after a production build. `/school-sw.js` registers with School-only scope; the worker caches only the public inlined School HTML shell, not APIs, college pages, private progress or external links. Both `/school` and `/school/*` navigation work offline after successful installation. Online navigation refreshes the cached shell. Live Buddy responses, external sources and college services require internet; local quizzes/labs/revision remain usable. Development Vite shells deliberately cannot be saved offline.
+
+**Accessibility:** New controls are native keyboard-operable inputs/buttons, focus indicators are visible, the water visual has a text alternative, and larger-text, higher-contrast and reduced-motion options are available. OS reduced-motion is also respected. These improvements are not a claim of a completed WCAG audit.
+
+**Checks:**
+
+```sh
+node --test tests/school.test.mjs
+npx vite build
+# Optional browser tooling (not required for deployment):
+npm install --no-save @playwright/test
+npx playwright install chromium
+# With Vite dev running on port 5174:
+node tests/school-journey.browser.mjs
+# With a production preview on port 4173:
+node tests/school-offline.browser.mjs
+```
+
+Override either browser base with `SCHOOL_BASE_URL`. Serverless test environments can additionally install `@sparticuz/chromium` and set `USE_SERVERLESS_CHROMIUM=1` (system libraries may still be required).
+
+### Class 11 Weak-Spot Mastery Engine
+
+The Class 11 Auto-Error Notebook is now a diagnostic mastery workflow. Class 12 retains its existing Notebook and all other class routes remain unchanged.
+
+- Four **suggested**, student-editable causes: Conceptual Gap, Formula / Recall Slip, Calculation / Silly Error, and Time-Trap / Guess. Each original option has a curated distractor mapping. Skips suggest a conceptual gap; an explicit confidence flag or a response **strictly above 1.5×** the practice benchmark suggests a time trap. Benchmarks are illustrative, **not verified topper times**, and neither an answer nor timing can prove the actual cause.
+- Sprint logging now preserves the original selected option and attempt timestamp. Confidence flags also preserve answer/time evidence. Earlier records without that evidence are labelled “not recorded”, not reconstructed from a different attempt.
+- Four accessible percentage meters, top active missed chapter, and live recoverable **practice-mark** estimates. Illustrative credit is +4 JEE/NEET, +2 CA, +1 CLAT per missed active item; negative marking is omitted and CA schemes vary. Correct-but-slow/guessed-correct answers are timing/confidence risks, not counted as marks already lost. Reviewing items leave the active counter but are not yet mastered. JEE-only calculus and NEET-only genetics stay in their respective views; switching does not delete other-path records.
+- A keyboard-focus-managed native dialog guides the student through the original choice, golden-rule/micro-check, and one of **45 original twin questions** (three per concept). The ~15-second concept check is suggested reading time, not a forced wait. A correct timely redemption advances one spaced stage: Needs Fix → Reviewing → Reviewing → Mastered. Reviews are due after 1/3/7 days. Early rehearsal cannot manufacture spaced mastery; failed or over-time time-trap retries return to Needs Fix.
+- The Sunday Custom Error Drill snapshots all current-view Needs Fix items into a timed mini-test. Each response completes at most one review stage. Timeout, navigation or stopping cannot silently clear unanswered items. Real redemption updates the existing error-review/readiness data; samples never enter sprint accuracy, Notebook errors or College Bridge readiness.
+- Print/PDF produces a one-page, distraction-free stream-specific cheat sheet with recorded choices, causes, formulas and trap alerts; fictional samples are labelled individually. No profile identifier is printed.
+- In booth-demo storage only, an unseeded stream with no actual mistakes automatically gets three fictional samples (conceptual, calculation, time-trap). Sample removal persists; reseeding never overwrites personal attempts. A **sample-only, explicitly labelled demo review-clock control** lets judges demonstrate the full progression immediately without pretending that real spaced reviews happened. Personal nickname profiles never auto-seed samples. All engine state is included in the existing local profile backup and demo-reset boundaries.
+
+Checks: `node --test tests/school.test.mjs` includes diagnosis boundaries, content coverage, sample isolation/idempotence, migration, analytics and spaced progression. With optional browser tooling described above:
+
+```sh
+node tests/school-mastery.browser.mjs
+node tests/school-mastery-real.browser.mjs
+```
+
+These cover the three-step flow, live counters, one-page PDF, timed drill, persistent tags, three streams, real sprint evidence, guessed-correct capture, JEE/NEET filtering, personal-profile non-seeding, mobile/Escape behaviour and Class 12 isolation. The production offline smoke test also opens the engine without a network.
+
+### Temporary College PR-preview demo mode
+
+College sign-in/sign-up credential checks and outgoing College API wiring are temporarily paused in **Netlify deploy previews** (`[context.deploy-preview.environment]` in `netlify.toml`) and local Vite development. Live production defaults to the original authentication flow. This does **not** change School state, School Buddy, backend authentication rules, database schemas or server source code.
+
+- Any College login input (including empty fields or non-email identifiers) creates a clearly identified **local demo session** and opens the selected role's existing dashboard. Signup goes straight to the student dashboard without verification. No real account is registered. Passwords are ignored, never persisted or transmitted.
+- College auth, document/verification, OAuth, and Buddy/roadmap service calls are intercepted **before network dispatch** by `collegeFetch`. Existing local fallbacks continue where available; otherwise the UI reports that the backend is paused. Google Identity script loading and social OAuth redirects are stopped. Backend-dependent operations are not presented as genuine server saves.
+- Existing service, validation, backend and DB code remains in place. This is a client demo switch—not secure authentication, and not a shutdown of server endpoints or databases. Do not use real credentials or sensitive documents.
+- To restore PR-preview wiring, change `VITE_COLLEGE_DEMO_MODE` to `"false"` under `[context.deploy-preview.environment]` and rebuild/redeploy. Set the same environment value to `false` for local development if needed. To build an explicit offline College demo locally: `VITE_COLLEGE_DEMO_MODE=true npx vite build`.
+- Turning demo mode off makes persisted `college-preview-demo:` sessions unauthenticated; users must sign in normally. Demo sessions are not sent as credentials to a live backend. Production should never be explicitly opted into the demo flag for real users.
+
+Verification: `node --test tests/college-demo.test.mjs` tests both switch states, request blocking, and demo-session invalidation. `node tests/college-demo.browser.mjs` (optional browser tooling above, against demo-enabled Vite) covers arbitrary/empty login, all five role dashboards, signup, social pause, zero outgoing College API requests and School isolation.
+
+### School presentation system and first-visit guidance
+
+`src/school/school-design.css` is a School-only presentation layer over the existing functional styles. It supplies a consistent 24 px / 16 px-radius card system, theme tokens, visible control states, keyboard focus, bounded comparison tables, and responsive layouts:
+
+- Classes 6–8: light explorer canvas, white cards, indigo actions and emerald rewards. Labs and scenarios sit side-by-side on laptops. Curiosity tasks lead each zone card; the unchanged descriptions/builds/facts expand under “Inside this zone”. Radar and star summaries remain available below the zones.
+- Classes 9–10: a structured teal/indigo comparison studio. Career dropdowns and the comparison matrix take priority; optional career browsing lives in an expandable filter panel. The matrix has a sticky header and its own keyboard-accessible scroll region rather than overflowing the page.
+- Classes 11–12: high-focus slate command cards, red conceptual-gap pills, amber time-trap pills, and emerald mastery feedback. Diagnosis guidance is expandable, and analytics and sprint controls have less introductory material ahead of them. Required caveats remain available, and fictional demo samples remain explicitly labelled.
+- Dashboard “Your Next Step” actions reflect existing activity and guide focus/navigation without adding points, changing grade locks or inventing a radar unlock. Page-purpose headers identify a section’s goal and offer a concrete entry action. Existing dialogs retain their keyboard/Escape behaviour.
+- At most **four visible navigation tabs**: senior Parallel Careers moves out of the top bar but remains available from the existing Exam Command shortcut and `/school/parallel`. `tierConfig` and route-access rules stay unchanged. Mobile tabs use short visual labels while preserving their full accessible names. Grade switching, confirmation-based reset, local profile protections and the College Portal bridge remain intact.
+- Buddy’s floating trigger keeps “Socratic Coach” / “Exam Strategist” readable on mobile. Reduced-motion preferences disable celebration and movement effects. Portfolio/error-sheet/revision printing remains isolated from navigation and guidance controls.
+
+No scoring models, activity banks, API wiring, saved-progress schema, or test expectations were changed for the visual pass. Existing explanatory material was retained in help disclosures where collapsed.
+
+With optional browser dependencies installed, run `node tests/school-design.browser.mjs`. This checks all seven grades at 390×844, 1366×768 and 1920×1080, theme selection, four visible tabs, primary-control/chart placement above the fold, no document overflow, readable persona labels, guided focus, direct fixer entry, preserved Parallel Careers routing, zone details, and reduced motion. `SCHOOL_BASE_URL` can target a production preview instead of the default port 5174. These are usability/layout regressions, not a claim of a complete accessibility audit.
+
+### Tactile bento and visual-recognition layer
+
+`school-tactile.css` supplements the School design tokens without replacing feature logic. `SchoolVisuals.tsx` contains presentation-only components:
+
+- Icon-led **Input → Action → Reward** strips for scenarios, flood/energy/stall labs, the Class 11 mastery engine and College Bridge. Reward labels reflect the existing unlocks; strips never award progress.
+- Asymmetric dashboard/radar/passport columns and featured curiosity-zone spans, with ambient slate/indigo/mint meshes, inner highlights and layered elevation. No new external fonts, images or network services are required; the geometric font stack uses Inter/system fallbacks.
+- Suggested-stage progress rings, tabular numerals, CSS-interpolated number displays, radar-point transitions and mini-bars. Accessible values remain the actual current data; the score-boost heading retains its exact accessible name. These are not new scores or calculations.
+- Range-slider bubbles derive their position and formatted display from the original native input value. Original input labels, min/max/step, keyboard controls and onChange handlers remain unchanged. Styled IF/THEN checkboxes remain native checkbox controls.
+- Zone/career level meters show the current class activity level. Career header mini-bars show two existing student interest signals associated with that blueprint—not suitability or guaranteed outcomes. Parent-versus-student bars reuse the existing illustrative stream-fit values.
+- Green-shield College Bridge treatment remains explicitly labelled **fictional samples**; it does not introduce verification, call blocking or contact sharing. Junior reward sparkles are decorative, short-lived CSS effects, not additional achievements.
+- Reduced-motion and forced-colour modes use static numbers and native-control fallbacks. Print styles remove decorative flows, meshes and motion while retaining original values.
+
+No domain models, saved-progress schemas, activity banks, grade permissions, backend/DB wiring or existing tests were changed. The new `tests/school-tactile.browser.mjs` checks keyboard toggles, no premature rewards, real radar gains, live slider bubbles, existing handlers, honest comparison metrics, accessible counters and reduced-motion values. The existing responsive test still checks all seven grades at mobile/laptop/projector sizes, including above-fold entry controls and no document overflow.
+
+### Dark dashboards (current theme policy)
+
+All School grades now use midnight-slate surfaces, including previously light Junior and Decider views. Indigo/teal accents, semantic status colours, cards, meshes, controls and accessibility contrasts are tuned for dark backgrounds. This supersedes earlier light-palette descriptions above. Print exports retain light paper backgrounds.
+
+College's shared ThemeProvider now starts each visit in dark mode even if an older light preference was stored. Its existing theme toggle remains available for an intentional in-session change. No authentication, API wiring, scoring or saved learning progress changed. `tests/dashboard-dark.browser.mjs` checks all seven School dashboards, the five College role entries, an older saved light preference, native dark controls and printable white paper surfaces.
+
+### Daylight live workbench (supersedes School dark policy)
+
+The latest School-only direction uses `school-workbench.css`, loaded after the existing design layers. College continues to default dark. School now uses a cool-alabaster canvas, white glass-like cards, and a responsive 12-column 8/4 live-stage/telemetry arrangement. Junior labs and scenarios remain directly playable; Career Studio pairs its lab with existing radar/report signals. Senior Exam Command shows the real first question before starting a sprint. Choosing an answer starts the existing sprint and saves that answer; the original Start button and all subsequent timing/scoring/submission behaviour remain available. Simply loading a page does not start a timed attempt or award progress.
+
+Science, Commerce and Humanities use blue/cyan, emerald/gold and violet/rose theme signatures. Three stream cards call the same update handler as the retained accessible native Prep stream select. No content bank, grade permissions, persistence schema or scoring rule changes. Accuracy is zero/unmeasured until submission, not fabricated telemetry; marks-recovery estimates remain in the existing diagnostic engine. College samples are still fictional, not independently verified.
+
+`tests/school-workbench.browser.mjs` covers the live question/first-answer path, stream cards, the wide-screen workbench and mobile daylight layouts. Existing design, tactile, mastery, journey, unit and offline suites remain unchanged. `tests/dashboard-dark.browser.mjs` intentionally reflects the previous, now superseded School-dark requirement; its School colour assertions do not apply to this daylight redesign. College dark behaviour is unchanged.
+
+### Kids / Discovery Club visual refresh
+
+Classes 6–8 have a separately scoped `school-kids.css` layer inspired by the supplied LexieLingua progressive-learning, Ronas Education Courses and Ronas Online Learning Dashboard references. The blend uses plum/purple navigation, a soft lavender canvas, lime action accents, warm pastel activity covers, softer cards and a compact illustrated welcome panel. `KidsVisuals.tsx` supplies original decorative local SVG artwork and topic-matched icon covers; no reference artwork is copied or remotely loaded. The star count reads actual saved curiosity stars. No fake course enrolments, streaks, friends or achievements are introduced.
+
+The shared Junior shell applies the style across Skill Lab, interest zones, games and badges. The dashboard keeps its live controls and telemetry, and the six curiosity cards keep their bilingual tasks/details and correct-only reward behaviour. Classes 9–12 and College are not restyled. Existing models, permissions, saved data and existing tests are unchanged. `tests/school-kids.browser.mjs` adds junior hero, cover, bilingual, mobile, isolation and runtime checks; the existing all-grade responsive, tactile, grade-discovery, unit and production-offline checks pass.
+
+### Career Studio + Exam Launchpad visual personalities
+
+Classes 9–10 now use a sage/mint Career Studio, with original chart/compass artwork, warm business metric tiles, pastel stream-fit tiles and a soft telemetry rail. Classes 11–12 use an illustrated rocket Launchpad, with blue/cyan, green/gold and violet/rose stream signatures, icon-backed stream cards, tactile answer tiles and layered accuracy rings. The shared `school-studio.css` selectors are scoped to Decider/Senior only; Junior Discovery Club and College remain unchanged. `StudioVisuals.tsx` contains only decorative local SVGs and presentation copy. There are no external artwork dependencies or simulated achievements.
+
+Existing questions, handlers, grade locks, saved data, timing/scoring, diagnostic rules and existing tests are unchanged. Reduced-motion, forced-colour and print fallbacks are included. `tests/school-studio.browser.mjs` checks all four senior/decider dashboard banners, stream palettes, live answers, phone/tablet overflow, junior isolation and runtime errors. All-grade responsive, tactile, workbench, mastery, 34 unit checks, production build and offline checks pass.

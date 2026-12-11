@@ -1,0 +1,772 @@
+/* Tactile School surface. No remote assets, domain state, or grade permissions. */
+@property --s-count {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: true;
+}
+.school-app {
+  --s-shadow:
+    inset 0 1px 0 #ffffff08, 0 2px 4px #10182720, 0 12px 28px -14px #10182755;
+  --s-shadow-hover: inset 0 1px 0 #ffffff12, 0 18px 44px -16px #10182770;
+  background-color: var(--s-bg);
+  background-image:
+    radial-gradient(ellipse at 3% 4%, #2635575e, transparent 32%),
+    radial-gradient(ellipse at 95% 27%, #20454526, transparent 32%),
+    radial-gradient(ellipse at 25% 90%, #55412818, transparent 25%);
+  background-attachment: fixed;
+  font-family: Inter, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.school-app.school-senior {
+  --s-bg: #0f172a;
+  --s-panel: #182338;
+  --s-panel2: #1e293b;
+  --s-line: #344158;
+  --s-shadow: inset 0 1px 0 #ffffff06, 0 5px 22px #10182733;
+  --s-shadow-hover: inset 0 1px 0 #ffffff0d, 0 18px 40px #10182750;
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(ellipse at 90% 0, #2635575e, transparent 40%),
+    radial-gradient(ellipse at 5% 75%, #20454526, transparent 40%);
+}
+.school-app.school-decider {
+  background-image:
+    radial-gradient(ellipse at 4% 6%, #2635575e, transparent 35%),
+    radial-gradient(ellipse at 95% 30%, #164c4830, transparent 40%);
+}
+.school-app :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.school-app
+  :is(
+    b,
+    strong,
+    output,
+    .s-chip,
+    .s-score-list,
+    .s-prep-stats,
+    .s-business-readout,
+    [role="timer"]
+  ) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+.school-app .s-card {
+  border-color: color-mix(in srgb, var(--s-line) 85%, transparent);
+  border-radius: 22px;
+  box-shadow: var(--s-shadow);
+  transition:
+    box-shadow 0.3s ease-out,
+    border-color 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+.school-app a.s-card:hover,
+.school-app .s-curiosity-grid > .s-card:hover {
+  box-shadow: var(--s-shadow-hover);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--s-accent) 30%, var(--s-line));
+}
+.school-app .s-dashboard-primary {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 20px;
+}
+.school-app .s-dashboard-secondary {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 20px;
+  align-items: start;
+  margin: 20px 0;
+}
+.school-app .s-dashboard-primary > .s-mini-lab {
+  background:
+    radial-gradient(ellipse at 0 0, #5553a11c, transparent 55%), var(--s-panel);
+}
+.school-app .s-dashboard-primary > .quiz-card {
+  background:
+    radial-gradient(ellipse at 100% 0, #3a7d6520, transparent 45%),
+    var(--s-panel);
+}
+.school-app .s-card.radar-card {
+  background:
+    radial-gradient(
+      ellipse at 50% 43%,
+      color-mix(in srgb, var(--s-accent) 6%, transparent),
+      transparent 60%
+    ),
+    var(--s-panel);
+}
+.school-app .s-next-step {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--s-accent) 6%, var(--s-panel)),
+    var(--s-panel)
+  );
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    0 8px 28px -16px var(--s-accent);
+}
+.school-app .s-next-step::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  right: -80px;
+  top: -110px;
+  border: 40px solid color-mix(in srgb, var(--s-accent) 4%, transparent);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+.school-app .s-next-step > .s-button {
+  box-shadow:
+    0 3px 0 color-mix(in srgb, var(--s-accent) 65%, #253153),
+    0 4px 20px color-mix(in srgb, var(--s-accent) 19%, transparent);
+}
+.school-app .s-next-icon {
+  background: transparent;
+}
+.school-app .s-progress-ring {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--s-accent);
+}
+.school-app .s-progress-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.school-app .s-progress-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.school-app .s-ring-track {
+  stroke: color-mix(in srgb, var(--s-accent) 13%, transparent);
+}
+.school-app .s-ring-value {
+  stroke: currentColor;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.65s ease-out;
+}
+.school-app .s-progress-ring b {
+  font-size: 10px;
+  font-weight: 800;
+}
+.school-app .s-flow-strip {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 6px 8px;
+  gap: 5px;
+  background: var(--s-panel2);
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+}
+.school-app .s-flow-strip li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--s-muted);
+}
+.school-app .s-flow-icon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--s-panel);
+  color: var(--s-accent);
+  box-shadow: 0 1px 2px #3341550a;
+}
+.school-app .s-flow-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+.school-app .s-flow-strip.is-complete li:last-child {
+  color: #86dfbc;
+}
+.school-app.school-senior .s-flow-strip.is-complete li:last-child {
+  color: #6ee7b7;
+}
+.school-app .s-mini-lab > .s-flow-strip + .s-activity-purpose {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+.school-app .s-flow-strip:not(.is-complete) li:first-child .s-flow-icon {
+  animation: s-first-action 2.8s ease-out 2;
+}
+@keyframes s-first-action {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  45% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--s-accent) 12%, transparent);
+  }
+}
+.school-app .s-visual-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.school-app .s-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: color-mix(in srgb, var(--s-accent) 8%, var(--s-panel));
+  border: 1px solid color-mix(in srgb, var(--s-accent) 14%, var(--s-line));
+  border-radius: 13px;
+  color: var(--s-accent);
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.school-app .s-badge-icon .s-zone-icon {
+  font-size: 25px;
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+.school-app .s-visual-badge small {
+  font-size: 9px;
+  color: var(--s-muted);
+  font-weight: 600;
+}
+.school-app .s-difficulty {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 12px;
+  margin-top: 4px;
+}
+.school-app .s-difficulty i {
+  display: block;
+  width: 14px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--s-line);
+}
+.school-app .s-difficulty i.filled {
+  background: var(--s-accent);
+}
+.school-app .s-curiosity-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.school-app .s-curiosity-grid > article:first-child {
+  grid-column: span 2;
+  background:
+    radial-gradient(ellipse at 100% 0, #7a622d18, transparent 60%),
+    var(--s-panel);
+}
+.school-app .s-curiosity-grid > article:nth-child(4) {
+  grid-column: span 2;
+  background:
+    radial-gradient(ellipse at 100% 0, #5553a11c, transparent 60%),
+    var(--s-panel);
+}
+.school-app .s-curiosity-grid > article > .s-button {
+  width: 100%;
+  justify-content: center;
+}
+.school-app .s-visual-meter {
+  display: block;
+  height: 5px;
+  min-height: 5px;
+  width: 100%;
+  border-radius: 99px;
+  background: var(--s-line);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.school-app .s-visual-meter > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--s-accent),
+    color-mix(in srgb, var(--s-accent) 50%, #70adad)
+  );
+  transition: width 0.65s ease-out;
+}
+.school-app .s-score-list > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+}
+.school-app .s-score-list > span > .s-visual-meter {
+  flex: 0 0 100%;
+  height: 3px;
+  min-height: 3px;
+  margin-top: 2px;
+}
+.school-app .radar-card svg circle {
+  filter: drop-shadow(
+    0 0 3px color-mix(in srgb, var(--s-accent) 45%, transparent)
+  );
+  transition:
+    cx 0.65s ease-out,
+    cy 0.65s ease-out;
+}
+.school-app .s-reality .s-two {
+  gap: 12px;
+}
+.school-app .s-reality .s-two > div {
+  background: var(--s-panel2);
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.school-app .s-reality .s-two > div:last-child .s-visual-meter i {
+  background: #b28b53;
+}
+.school-app .s-countup {
+  display: inline-block;
+  position: relative;
+  transition: --s-count 0.65s ease-out;
+  color: inherit;
+}
+.school-app .s-countup .s-count-value {
+  color: transparent;
+}
+.school-app .s-countup::after {
+  counter-reset: s-value var(--s-count);
+  content: counter(s-value);
+  position: absolute;
+  inset: 0;
+  text-align: inherit;
+  font: inherit;
+  color: inherit;
+}
+.school-app input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 7px;
+  min-height: 7px;
+  cursor: ew-resize;
+  background: color-mix(in srgb, var(--s-accent) 14%, var(--s-panel2));
+  border-radius: 99px;
+  padding: 0;
+  border: 1px solid var(--s-line);
+  accent-color: var(--s-accent);
+}
+.school-app input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--s-panel);
+  border: 5px solid var(--s-accent);
+  box-shadow: 0 2px 5px #33415526;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.school-app input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--s-panel);
+  border: 4px solid var(--s-accent);
+  box-shadow: 0 2px 5px #33415526;
+}
+.school-app input[type="range"]:hover::-webkit-slider-thumb,
+.school-app input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--s-accent) 12%, transparent);
+  transform: scale(1.1);
+}
+.school-app .s-range-wrap {
+  display: block !important;
+  position: relative;
+  padding-top: 5px;
+}
+.school-app .s-range-bubble {
+  position: absolute;
+  right: 0;
+  top: -24px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1;
+  padding: 5px 8px;
+  background: var(--s-accent);
+  color: var(--s-accent-ink);
+  border-radius: 6px;
+  box-shadow: 0 2px 7px #3341551a;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.school-app .s-range-wrap:hover .s-range-bubble,
+.school-app .s-range-wrap:focus-within .s-range-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+.school-app .s-logic-rule input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  width: 30px;
+  height: 18px;
+  border-radius: 99px;
+  border: 1px solid #94a3b8;
+  background: #cbd5e1;
+  position: relative;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.school-app .s-logic-rule input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #33415526;
+  transition: transform 0.3s;
+}
+.school-app .s-logic-rule input[type="checkbox"]:checked {
+  background: var(--s-accent);
+  border-color: var(--s-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-accent) 9%, transparent);
+}
+.school-app .s-logic-rule input[type="checkbox"]:checked::after {
+  transform: translateX(12px);
+}
+.school-app .s-anti-spam-seal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #326454;
+  border-radius: 12px;
+  background: #173b35;
+  color: #bce8d5;
+  margin: 12px 0;
+  font-size: 11px;
+}
+.school-app .s-anti-spam-seal span {
+  margin-left: auto;
+  font-size: 10px;
+}
+.school-app.school-senior .s-anti-spam-seal,
+.school-app.school-senior .s-bridge-banner {
+  border-color: #326454;
+  background: #173b35;
+  color: #bce8d5;
+}
+.school-app .s-bridge-banner {
+  border-color: #326454;
+  background: #173b35;
+  color: #bce8d5;
+  border-radius: 18px;
+}
+.school-app .s-bridge-banner > svg {
+  color: #86dfbc;
+}
+.school-app .s-curiosity-grid article:has(.green),
+.school-app .s-passport-section:has(.green) {
+  position: relative;
+}
+.school-app .s-curiosity-grid article:has(.green)::after,
+.school-app .s-passport-section:has(.green)::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #b78e4c;
+  box-shadow:
+    -18px 9px #6da992,
+    -32px -4px #9b8dca,
+    14px 7px #7b9dc3,
+    28px -6px #b78e4c;
+  position: absolute;
+  top: 14px;
+  right: 25px;
+  color: #b78e4c;
+  letter-spacing: 5px;
+  pointer-events: none;
+  animation: s-unlock-sparkles 0.8s ease-out both;
+}
+@keyframes s-unlock-sparkles {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.8);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.1);
+  }
+}
+@media (min-width: 1600px) {
+  .school-app .s-dashboard-primary {
+    grid-template-columns: 7fr 6fr;
+  }
+  .school-app .s-curiosity-grid {
+    gap: 24px;
+  }
+}
+@media (max-width: 1000px) {
+  .school-app .s-dashboard-primary {
+    grid-template-columns: 1fr;
+  }
+  .school-app .s-dashboard-secondary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .school-app .s-curiosity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .school-app .s-curiosity-grid > article:nth-child(4) {
+    grid-column: auto;
+  }
+}
+@media (max-width: 700px) {
+  .school-app {
+    background-attachment: scroll;
+  }
+  .school-app .s-card {
+    border-radius: 18px;
+  }
+  .school-app .s-dashboard-primary,
+  .school-app .s-dashboard-secondary {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .school-app .s-flow-strip {
+    padding: 5px 6px;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .school-app .s-flow-strip li {
+    font-size: 8px;
+    gap: 4px;
+  }
+  .school-app .s-flow-icon {
+    width: 16px;
+    height: 18px;
+    border-radius: 4px;
+  }
+  .school-app .s-flow-arrow {
+    width: 9px;
+  }
+  .school-app .s-curiosity-grid {
+    grid-template-columns: 1fr;
+  }
+  .school-app .s-curiosity-grid > article:first-child,
+  .school-app .s-curiosity-grid > article:nth-child(4) {
+    grid-column: auto;
+  }
+  .school-app .s-badge-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .school-app .s-visual-badge small {
+    font-size: 8px;
+  }
+  .school-app .s-difficulty i {
+    width: 11px;
+  }
+  .school-app .s-progress-ring {
+    width: 35px;
+    height: 35px;
+  }
+  .school-app .s-progress-ring b {
+    font-size: 8px;
+  }
+  .school-app .s-anti-spam-seal {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px 10px;
+  }
+  .school-app .s-anti-spam-seal span {
+    margin-left: 24px;
+    flex: 1 0 80%;
+    font-size: 9px;
+  }
+  .school-app .s-score-list > span {
+    padding: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-app *,
+  .school-app *::before,
+  .school-app *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .school-app .s-countup .s-count-value {
+    color: inherit;
+  }
+  .school-app .s-countup::after {
+    display: none;
+  }
+}
+.school-reduced-motion .school-app *,
+.school-reduced-motion .school-app *::before,
+.school-reduced-motion .school-app *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.school-reduced-motion .school-app .s-countup .s-count-value {
+  color: inherit;
+}
+.school-reduced-motion .school-app .s-countup::after {
+  display: none;
+}
+@media print {
+  .school-app {
+    background: white !important;
+    background-image: none !important;
+  }
+  .school-app .s-flow-strip,
+  .school-app .s-range-bubble,
+  .school-app .s-progress-ring {
+    display: none !important;
+  }
+  .school-app .s-countup .s-count-value {
+    color: inherit;
+  }
+  .school-app .s-countup::after {
+    display: none;
+  }
+  .school-app * {
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.school-app .s-range-bubble {
+  left: clamp(34px, var(--s-range-position, 50%), calc(100% - 34px));
+  right: auto;
+  transform: translate(-50%, 3px);
+  white-space: nowrap;
+}
+.school-app .s-range-wrap:hover .s-range-bubble,
+.school-app .s-range-wrap:focus-within .s-range-bubble {
+  transform: translate(-50%, 0);
+}
+@media (max-width: 700px) {
+  .school-app .s-anti-spam-seal {
+    flex-wrap: nowrap;
+  }
+  .school-app .s-anti-spam-seal span {
+    flex: initial;
+    margin-left: auto;
+    font-size: 8px;
+  }
+  .school-app .s-anti-spam-seal b {
+    font-size: 10px;
+  }
+  .school-app .s-prep-stats {
+    margin: 10px 0;
+  }
+}
+.school-app .s-career-signal-mini {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 8px;
+  font-weight: 500;
+}
+.school-app .s-career-signal-mini > div > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  color: var(--s-muted);
+  gap: 8px;
+}
+.school-app .s-career-signal-mini .s-visual-meter {
+  height: 3px;
+  min-height: 3px;
+  margin-top: 4px;
+}
+.school-app :is(button, a, input[type="range"]) {
+  transition:
+    background 0.3s ease-out,
+    color 0.3s ease-out,
+    box-shadow 0.3s ease-out,
+    transform 0.3s ease-out,
+    border-color 0.3s ease-out;
+}
+.school-app .s-button:not(:disabled):hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--s-accent) 60%, #263253),
+    0 12px 22px -10px color-mix(in srgb, var(--s-accent) 35%, transparent);
+}
+.school-app .s-card:focus-within {
+  border-color: color-mix(in srgb, var(--s-accent) 34%, var(--s-line));
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-app :is(button, a, input[type="range"]) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+.school-reduced-motion .school-app :is(button, a, input[type="range"]) {
+  transition: none !important;
+  transform: none !important;
+}
+@media (forced-colors: active) {
+  .school-app .s-logic-rule input[type="checkbox"] {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    forced-color-adjust: auto;
+  }
+  .school-app .s-logic-rule input[type="checkbox"]::after {
+    display: none;
+  }
+  .school-app input[type="range"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+  .school-app .s-countup .s-count-value {
+    color: CanvasText;
+  }
+  .school-app .s-countup::after {
+    display: none;
+  }
+  .school-app .s-visual-meter {
+    border: 1px solid CanvasText;
+  }
+  .school-app .s-visual-meter i {
+    background: Highlight;
+  }
+}

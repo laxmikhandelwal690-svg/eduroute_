@@ -1,3 +1,5 @@
+import { COLLEGE_DEMO_MODE } from './collegeMode';
+import { collegeFetch as fetch } from './collegeFetch';
 /**
  * Real GitHub / LinkedIn OAuth (frontend starts authorize; Netlify functions exchange code).
  * Requires:
@@ -95,6 +97,7 @@ export function handleSocialAuth(
   mode: SocialMode,
   onError: (message: string) => void,
 ): void {
+  if (COLLEGE_DEMO_MODE) { onError('Social authentication is paused. Use the demo form with any input.'); return; }
   if (provider === 'github') {
     if (startGitHubOAuth(mode)) return;
     onError(

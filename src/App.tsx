@@ -1,8 +1,14 @@
+import { CollegeDemoNotice } from './components/CollegeDemoNotice';
 import { Suspense, lazy, type ReactElement } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { isAdminSessionActive } from './utils/adminSession';
 import { getAuthUser, isAuthenticated } from './utils/rbacAuth';
 import { ThemeToggle } from './components/ThemeToggle';
+
+const SchoolLayout = lazy(() => import('./school/SchoolLayout'));
+const SchoolLanding = lazy(() => import('./school/SchoolLanding'));
+const SchoolWorkspace = lazy(() => import('./school/SchoolWorkspace'));
+const CollegeProfilePreview = lazy(() => import('./school/CollegeConnector').then(module => ({ default: module.CollegeProfilePreview })));
 
 const ProtectedRoute = ({ children }: { children: ReactElement }) => {
   if (!isAuthenticated()) {
@@ -186,17 +192,23 @@ const GlobalThemeButton = () => {
   const isAuthPage = AUTH_HIDE_GLOBAL_TOGGLE.some(
     (route) => path === route || path.startsWith(route + '/'),
   );
-  if (isDashboardArea || isAuthPage) return null;
+  if (isDashboardArea || isAuthPage || path === '/school' || path.startsWith('/school/') || path.startsWith('/college-discovery/')) return null;
   return <ThemeToggle movable />;
 };
 
 export function App() {
   return (
     <Router>
+      <CollegeDemoNotice />
       <GlobalThemeButton />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/school" element={<SchoolLayout />}>
+            <Route index element={<SchoolLanding />} />
+            <Route path="*" element={<SchoolWorkspace />} />
+          </Route>
+          <Route path="/college-discovery/:id" element={<CollegeProfilePreview />} />
           <Route path="/signup" element={<PublicOnlyRoute><Signup /></PublicOnlyRoute>} />
           <Route path="/sign-up" element={<Navigate to="/signup" replace />} />
           <Route path="/register" element={<Navigate to="/signup" replace />} />

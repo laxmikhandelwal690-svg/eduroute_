@@ -1,3 +1,4 @@
+import { collegeFetch as fetch } from '../utils/collegeFetch';
 import type { BuddyLanguage, BuddyProgress } from '../types/buddy';
 
 const BASE = '/api';

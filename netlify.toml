@@ -6,6 +6,10 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Temporary College-only credential bypass for PR previews. Set false to restore.
+[context.deploy-preview.environment]
+  VITE_COLLEGE_DEMO_MODE = "true"
+
 [functions]
   node_bundler = "esbuild"
   external_node_modules = ["mongoose", "mysql2", "bcryptjs", "nodemailer"]

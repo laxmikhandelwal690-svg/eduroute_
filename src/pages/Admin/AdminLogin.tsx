@@ -1,3 +1,5 @@
+import { COLLEGE_DEMO_MODE } from '../../utils/collegeMode';
+import { enterCollegeDemo } from '../../utils/collegeDemoAuth';
 import { FormEvent, useEffect, useState } from 'react';
 import { LockKeyhole } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -17,6 +19,11 @@ export const AdminLogin = () => {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (COLLEGE_DEMO_MODE) {
+      enterCollegeDemo('admin');
+      navigate('/admin/pending-approvals', {replace:true});
+      return;
+    }
     setError('');
     setIsSubmitting(true);
 
@@ -45,7 +52,7 @@ export const AdminLogin = () => {
           Enter password to open the Admin Panel (Pending Approvals).
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form noValidate={COLLEGE_DEMO_MODE} onSubmit={handleSubmit} className="space-y-4">
           <input
             type="password"
             value={password}

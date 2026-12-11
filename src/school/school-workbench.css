@@ -1,0 +1,394 @@
+/* Flagship School workbench: scoped presentation, no College overrides. */
+.school-app.school-app {
+  --s-bg: #f4f6fb;
+  --s-panel: #fff;
+  --s-panel2: #edf2fa;
+  --s-line: #dce4f0;
+  --s-text: #18253c;
+  --s-muted: #54647b;
+  --s-accent: #5146db;
+  --s-accent-ink: #fff;
+  --s-shadow:
+    inset 0 1px 0 #fff, 0 4px 8px #293b6304, 0 18px 44px -22px #293b6333;
+  --s-shadow-hover: inset 0 1px 0 #fff, 0 24px 54px -22px #293b6340;
+  color-scheme: light;
+  background-color: var(--s-bg);
+  background-image:
+    radial-gradient(ellipse at 10% 0, #dadfff88, transparent 42%),
+    radial-gradient(ellipse at 100% 30%, #cff5e770, transparent 40%);
+}
+.school-app.school-decider {
+  --s-accent: #087f8c;
+  --s-accent-ink: #fff;
+}
+.school-app.school-senior[data-stream="Science"] {
+  --s-accent: #1766cb;
+  --s-secondary: #06b6d4;
+}
+.school-app.school-senior[data-stream="Commerce"] {
+  --s-accent: #087b59;
+  --s-secondary: #d6a62e;
+}
+.school-app.school-senior[data-stream="Humanities"] {
+  --s-accent: #793bc3;
+  --s-secondary: #ed749e;
+}
+.school-app .s-live-workbench,
+.school-app .s-discovery-workbench {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin: 20px 0 30px;
+}
+.school-app .s-live-stage {
+  grid-column: span 8;
+  min-width: 0;
+}
+.school-app .s-telemetry-rail {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.school-app .s-telemetry-rail > * {
+  width: 100%;
+  margin: 0;
+}
+.school-app .s-dashboard-primary,
+.school-app .s-dashboard-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.school-app .s-live-stage > .s-card:first-child {
+  border-top: 3px solid var(--s-accent);
+  background:
+    radial-gradient(
+      ellipse at 95% 0,
+      color-mix(in srgb, var(--s-accent) 7%, transparent),
+      transparent 55%
+    ),
+    #fff;
+  box-shadow: var(--s-shadow);
+}
+.school-app .s-signal-orbit .s-progress-ring {
+  display: flex;
+  width: 130px;
+  height: 130px;
+  margin: 24px auto;
+  color: var(--s-accent);
+}
+.school-app .s-signal-orbit .s-progress-ring svg {
+  width: 100%;
+  height: 100%;
+}
+.school-app .s-signal-orbit {
+  text-align: center;
+}
+.school-app .s-signal-orbit h3 {
+  font-size: 22px;
+}
+.school-app .s-telemetry-rail .s-prep-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.school-app .s-telemetry-rail .s-prep-stats > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--s-panel);
+  border: 1px solid var(--s-line);
+  border-radius: 16px;
+  gap: 12px;
+}
+.school-app .s-telemetry-rail .s-prep-stats strong {
+  font-size: 18px;
+}
+.school-app .s-stream-picker {
+  position: relative;
+  margin: 16px 0;
+}
+/* Retain the labelled native select for assistive tech and existing keyboard/API flows. */
+.school-app .s-stream-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+}
+.school-app .s-stream-native:focus-visible {
+  position: relative;
+  clip-path: none;
+  width: 100%;
+  height: auto;
+  padding: 12px;
+}
+.school-app .s-stream-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.school-app .s-stream-cards button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid var(--s-line);
+  border-radius: 18px;
+  padding: 16px 20px;
+  background: #ffffffb8;
+  color: var(--s-muted);
+  transition: all 0.3s;
+}
+.school-app .s-stream-cards button small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  margin-top: 4px;
+}
+.school-app .s-stream-cards button[aria-pressed="true"] {
+  color: var(--s-accent);
+  border-color: var(--s-accent);
+  background: #fff;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--s-accent) 10%, transparent),
+    0 10px 24px #3344660c;
+}
+.school-app .s-live-stage .s-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.school-app .s-choices button {
+  background: var(--s-panel);
+  border-color: var(--s-line);
+  padding: 20px;
+  border-radius: 16px;
+  transition: all 0.3s;
+  min-height: 70px;
+}
+.school-app .s-choices button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px #25335512;
+}
+.school-app .s-choices button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--s-accent) 8%, #fff);
+  box-shadow: 0 0 0 2px var(--s-accent);
+}
+.school-app .s-header {
+  background: #ffffffce;
+  backdrop-filter: blur(18px);
+}
+.school-app .s-nav a {
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s;
+  border-radius: 99px;
+}
+.school-app .s-nav a.active {
+  background: var(--s-accent);
+  color: #fff;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--s-accent) 22%, transparent);
+}
+.school-app .s-grade {
+  background: #fff;
+  box-shadow: 0 3px 14px #26345b12;
+  border-color: color-mix(in srgb, var(--s-accent) 30%, var(--s-line));
+}
+.school-app .s-buddy-launch {
+  background: #17233d;
+  color: #fff;
+  border: 1px solid #ffffff30;
+  box-shadow: 0 10px 30px #17233d35;
+  border-radius: 99px;
+}
+.school-app .s-buddy-dot {
+  background: #6ee7b7;
+  box-shadow: 0 0 0 5px #6ee7b722;
+  animation: s-copilot-pulse 2.5s ease-in-out infinite;
+}
+@keyframes s-copilot-pulse {
+  50% {
+    box-shadow: 0 0 0 8px #6ee7b708;
+  }
+}
+.school-app .s-test-pass,
+.school-app .s-curiosity-earned {
+  color: #08734f;
+  background: #e5f7ee;
+}
+.school-app .s-test-fail {
+  color: #b4233c;
+  background: #fff0f1;
+}
+.school-app .s-curiosity-stars {
+  color: #8d5d08;
+}
+.school-app .s-tags span {
+  color: #4e46a7;
+  background: #eeedff;
+}
+.school-app .s-wonder-fact b {
+  color: #5146db;
+}
+.school-app .s-anti-spam-seal,
+.school-app .s-bridge-banner {
+  background: #eaf8f1;
+  color: #176347;
+  border-color: #b6dfcc;
+}
+@media (min-width: 1100px) {
+  .school-app .s-grade-workspace > .s-next-step {
+    padding: 18px 24px;
+  }
+  .school-app .s-live-stage .s-card {
+    padding: 28px 32px;
+  }
+}
+@media (max-width: 800px) {
+  .school-app .s-live-workbench,
+  .school-app .s-discovery-workbench {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .school-app .s-live-stage,
+  .school-app .s-telemetry-rail {
+    grid-column: 1;
+  }
+  .school-app .s-stream-cards {
+    gap: 7px;
+  }
+  .school-app .s-stream-cards button {
+    padding: 12px 8px;
+    gap: 7px;
+    font-size: 11px;
+  }
+  .school-app .s-stream-cards button svg {
+    width: 16px;
+  }
+  .school-app .s-stream-cards button small {
+    font-size: 8px;
+  }
+  .school-app .s-live-stage .s-choices {
+    grid-template-columns: 1fr;
+  }
+  .school-app .s-choices button {
+    padding: 14px;
+    min-height: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-app .s-buddy-dot {
+    animation: none;
+  }
+  .school-app .s-choices button:hover {
+    transform: none;
+  }
+  .school-app .s-stream-cards button {
+    transition: none;
+  }
+}
+@media print {
+  .school-app.school-app {
+    background: white;
+    color: black;
+    --s-bg: white;
+    --s-panel: white;
+    --s-panel2: white;
+    --s-text: black;
+    --s-muted: #333;
+    --s-line: #ccc;
+  }
+  .school-app .s-live-workbench,
+  .school-app .s-discovery-workbench {
+    display: block;
+  }
+  .school-app .s-stream-cards {
+    display: none;
+  }
+}
+.school-app .s-mastery-selectors > .s-stream-picker {
+  flex: 1 1 570px;
+  min-width: 0;
+  margin: 0;
+}
+.school-app .s-mastery-selectors .s-stream-cards button {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  gap: 8px;
+  margin: 0;
+}
+.school-app .s-mastery-selectors .s-stream-cards button strong {
+  font-size: 12px;
+}
+.school-app .s-mastery-selectors .s-stream-cards button span {
+  min-width: 0;
+}
+.school-app .s-mastery-selectors .s-stream-cards button svg {
+  flex-shrink: 0;
+}
+.school-app .s-mastery-selectors .s-stream-native {
+  width: 1px;
+  min-height: 1px;
+  height: 1px;
+  padding: 0;
+}
+@media (max-width: 700px) {
+  .school-app .s-mastery-selectors {
+    gap: 10px;
+  }
+  .school-app .s-mastery-selectors .s-stream-cards button {
+    padding: 10px 5px;
+    gap: 4px;
+  }
+  .school-app .s-mastery-selectors .s-stream-cards button strong {
+    font-size: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .school-app .s-mastery-engine {
+    padding: 16px;
+  }
+  .school-app .s-mastery-engine > .s-between .s-chip {
+    display: none;
+  }
+  .school-app .s-mastery-engine > h2 {
+    font-size: 20px;
+    margin: 8px 0;
+  }
+  .school-app .s-mastery-selectors {
+    margin: 8px 0;
+  }
+  .school-app .s-mastery-selectors > .s-field {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .school-app .s-mastery-selectors > .s-field select {
+    width: 110px;
+    min-height: 34px;
+    padding: 5px 8px;
+  }
+  .school-app .s-mastery-selectors .s-stream-cards button svg {
+    display: none;
+  }
+  .school-app .s-mastery-engine > .s-flow-strip {
+    margin: 0 0 8px;
+    padding: 6px;
+    font-size: 8px;
+  }
+  .school-app .s-mastery-engine .s-mastery-analytics {
+    margin-top: 10px;
+    gap: 10px;
+  }
+}

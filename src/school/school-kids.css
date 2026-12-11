@@ -1,0 +1,521 @@
+/* Discovery Club / Classes 6–8 only.
+   Original UI inspired by the supplied LexieLingua and Ronas learning concepts.
+   No borrowed artwork, course data, fabricated streaks or new rewards. */
+.school-app.school-junior {
+  --s-bg: #f5f3fa;
+  --s-panel: #fff;
+  --s-panel2: #f0edf8;
+  --s-text: #282238;
+  --s-muted: #686078;
+  --s-line: #e7e2ef;
+  --s-accent: #7445c8;
+  --s-accent-ink: #fff;
+  --s-shadow: 0 2px 4px #34224c03, 0 10px 30px -16px #34224c21;
+  --s-shadow-hover: 0 18px 36px -18px #7445c838;
+  background: #f5f3fa;
+}
+.school-junior .s-main {
+  max-width: 1500px;
+}
+.school-junior .s-header {
+  background: #fcfbffed;
+  box-shadow: none;
+  border-color: #e7e2ef;
+}
+.school-junior .s-brand-icon {
+  background: #7445c8;
+  border-radius: 14px;
+  transform: rotate(-5deg);
+}
+.school-junior .s-brand {
+  letter-spacing: -0.025em;
+}
+.school-junior .s-topbar {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.school-junior .s-nav a {
+  font-weight: 650;
+  padding: 10px 20px;
+  color: #625775;
+}
+.school-junior .s-nav a.active {
+  background: #30233f;
+  color: #fff;
+  box-shadow: none;
+}
+.school-junior .s-context-line {
+  color: #80748d;
+  letter-spacing: 0.08em;
+}
+.school-junior .s-next-step {
+  background: #fff;
+  border-color: #e7e2ef;
+  box-shadow: none;
+  border-radius: 18px;
+}
+.school-junior .s-next-step .s-button {
+  background: #d0f5a4;
+  color: #283d1e;
+  box-shadow: none;
+  border: 1px solid #bfe890;
+}
+.school-junior .s-next-icon {
+  background: #f0e9fb;
+  color: #7445c8;
+}
+.school-junior .s-kid-welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 30px;
+  border-radius: 25px;
+  background: #eee5fc;
+  border: 1px solid #e2d6f5;
+  margin: 16px 0 20px;
+}
+.school-junior .s-kid-welcome::after {
+  content: "";
+  position: absolute;
+  inset: auto 20% -90px auto;
+  width: 280px;
+  height: 200px;
+  border: 1px solid #d8c9f0;
+  border-radius: 50%;
+  z-index: -1;
+  transform: rotate(-25deg);
+}
+.school-junior .s-kid-welcome-copy {
+  max-width: 66%;
+  position: relative;
+  z-index: 1;
+}
+.school-junior .s-kid-welcome .s-section-heading {
+  margin: 0;
+  padding: 0;
+}
+.school-junior .s-kid-welcome h1 {
+  font-size: clamp(24px, 2.8vw, 37px);
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  max-width: 620px;
+  color: #35234d;
+}
+.school-junior .s-kid-welcome .s-eyebrow {
+  color: #765298;
+  font-size: 9px;
+}
+.school-junior .s-kid-welcome p {
+  color: #6c577e;
+  margin-bottom: 0;
+  font-size: 12px;
+}
+.school-junior .s-kid-illustration {
+  width: 29%;
+  max-width: 310px;
+  flex-shrink: 0;
+  align-self: center;
+}
+.school-junior .s-kid-welcome-tags {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.school-junior .s-kid-welcome-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 650;
+  color: #62477f;
+}
+.school-junior .s-card {
+  border-radius: 23px;
+  border-color: #e7e2ef;
+  box-shadow: var(--s-shadow);
+}
+.school-junior .s-live-stage > .s-card:first-child {
+  border: 1px solid #e7e2ef;
+  background: #fff;
+  box-shadow: var(--s-shadow);
+}
+.school-junior .s-discovery-workbench {
+  gap: 22px;
+  margin-top: 18px;
+}
+.school-junior .s-live-stage .s-card > .s-between:first-child .s-eyebrow {
+  background: #f0e9fb;
+  color: #7047aa;
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+.school-junior .s-live-stage .s-card h2,
+.school-junior .s-live-stage .s-card h3 {
+  letter-spacing: -0.025em;
+}
+.school-junior .s-flow-strip {
+  background: #f8f6fc;
+  border: 1px solid #eee8f5;
+  border-radius: 12px;
+  color: #786989;
+}
+.school-junior .s-flow-icon {
+  background: #eee6fb;
+  color: #7445c8;
+  border-color: #e1d5f5;
+}
+.school-junior .s-chip {
+  background: #f4f0fa;
+  color: #73588e;
+  border-color: #e5daef;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.school-junior .s-chip.green {
+  background: #eaf8dc;
+  color: #436423;
+  border-color: #d5ecc0;
+}
+.school-junior .s-button {
+  background: #7445c8;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #7445c81a;
+  font-weight: 650;
+}
+.school-junior .s-button.secondary {
+  background: #fff;
+  color: #604c78;
+  border-color: #ded4ea;
+  box-shadow: none;
+}
+.school-junior .s-choices button {
+  border-radius: 15px;
+  background: #fcfbfe;
+  border-color: #e8e1f0;
+}
+.school-junior .s-choices button > span {
+  background: #eee8f8;
+  color: #74588f;
+  border: 0;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+}
+.school-junior .s-choices button[aria-pressed="true"] {
+  background: #eee5fc;
+  border-color: #9871d5;
+  box-shadow: 0 0 0 1px #9871d5;
+}
+.school-junior .s-radar-svg {
+  background: radial-gradient(circle, #f1eafa, transparent 68%);
+  border-radius: 50%;
+}
+.school-junior .s-telemetry-rail > .s-card:first-child {
+  background: linear-gradient(155deg, #fff 50%, #f0eafb);
+  border-color: #ded3ed;
+}
+.school-junior .s-telemetry-rail .s-card h3 {
+  font-size: 19px;
+}
+.school-junior .s-passport {
+  background: #fffdf4;
+  border-color: #ece5c8;
+}
+.school-junior .s-curiosity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.school-junior .s-curiosity-grid > article {
+  grid-column: auto !important;
+  overflow: hidden;
+  position: relative;
+  padding: 20px;
+}
+.school-junior .s-curiosity-grid > article::after {
+  display: none;
+}
+.school-junior .s-curiosity-grid > article > .s-between {
+  margin-top: 16px;
+}
+.school-junior .s-curiosity-grid > article h3 {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  margin: 16px 0;
+}
+.school-junior .s-kid-zone-cover {
+  height: 145px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #ede4fb;
+  color: #7445c8;
+  isolation: isolate;
+}
+.school-junior .s-kid-cover-1 {
+  background: #ffead6;
+  color: #b76824;
+}
+.school-junior .s-kid-cover-2 {
+  background: #e8f5d6;
+  color: #638c38;
+}
+.school-junior .s-kid-cover-3 {
+  background: #dfeffa;
+  color: #3577a4;
+}
+.school-junior .s-kid-cover-4 {
+  background: #fbe2ec;
+  color: #ae5180;
+}
+.school-junior .s-kid-cover-5 {
+  background: #fff0c9;
+  color: #ab831e;
+}
+.school-junior .s-kid-cover-orbit {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border: 1px solid currentColor;
+  opacity: 0.14;
+  border-radius: 50%;
+  transform: translate(66px, 45px);
+}
+.school-junior .s-kid-cover-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.school-junior .s-kid-cover-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  background: #ffffffb8;
+  border: 2px solid #fff;
+  border-radius: 23px;
+  transform: rotate(-9deg);
+  box-shadow: 8px 10px 0 #00000008;
+  transition: transform 0.3s;
+}
+.school-junior .s-kid-cover-icon svg {
+  transform: rotate(9deg);
+}
+.school-junior .s-curiosity-grid article:hover .s-kid-cover-icon {
+  transform: rotate(0) translateY(-4px);
+}
+.school-junior .s-kid-cover-spark {
+  position: absolute;
+  right: 22%;
+  top: 20%;
+  font-size: 26px;
+}
+.school-junior .s-kid-cover-index {
+  position: absolute;
+  bottom: 12px;
+  left: 15px;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+}
+.school-junior .s-language-toggle {
+  background: #eae4f2;
+  padding: 4px;
+  border-radius: 12px;
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.school-junior .s-language-toggle button {
+  border-radius: 9px;
+  border: 0;
+}
+.school-junior .s-language-toggle button[aria-pressed="true"] {
+  background: #fff;
+  color: #7445c8;
+  box-shadow: 0 2px 6px #30233f10;
+}
+.school-junior .s-buddy-launch {
+  background: #30233f;
+  border-radius: 17px;
+  border-color: #655078;
+}
+.school-junior .s-buddy-launch > svg {
+  color: #d0f5a4;
+}
+.school-junior .s-buddy-dot {
+  background: #d0f5a4;
+}
+.school-junior .s-footer {
+  border-color: #e4ddec;
+}
+@media (min-width: 1200px) {
+  .school-junior .s-main {
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+  .school-junior .s-nav {
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+  .school-junior .s-discovery-workbench {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .school-junior .s-live-stage {
+    grid-column: span 8;
+  }
+  .school-junior .s-telemetry-rail {
+    grid-column: span 4;
+  }
+}
+@media (max-width: 1000px) {
+  .school-junior .s-curiosity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .school-junior .s-kid-welcome {
+    padding: 20px;
+  }
+  .school-junior .s-kid-welcome h1 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 600px) {
+  .school-junior .s-kid-welcome {
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 18px;
+    min-height: 140px;
+    align-items: flex-start;
+  }
+  .school-junior .s-kid-welcome-copy {
+    max-width: 80%;
+  }
+  .school-junior .s-kid-welcome h1 {
+    font-size: 22px;
+    max-width: 260px;
+  }
+  .school-junior .s-kid-welcome p {
+    font-size: 10px;
+    max-width: 230px;
+  }
+  .school-junior .s-kid-illustration {
+    position: absolute;
+    right: -43px;
+    bottom: 2px;
+    width: 150px;
+    opacity: 0.8;
+    z-index: 0;
+  }
+  .school-junior .s-kid-welcome-tags {
+    margin-top: 10px;
+    gap: 9px;
+    max-width: 220px;
+  }
+  .school-junior .s-kid-welcome-tags span {
+    font-size: 8px;
+  }
+  .school-junior .s-kid-welcome .s-eyebrow {
+    font-size: 7px;
+  }
+  .school-junior .s-curiosity-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .school-junior .s-kid-zone-cover {
+    height: 150px;
+  }
+  .school-junior .s-nav a {
+    padding: 10px 12px;
+  }
+  .school-junior .s-card {
+    border-radius: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-junior .s-curiosity-grid article:hover .s-kid-cover-icon {
+    transform: rotate(-9deg);
+  }
+  .school-junior .s-kid-cover-icon {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .school-junior .s-kid-zone-cover,
+  .school-junior .s-kid-welcome {
+    border: 1px solid CanvasText;
+  }
+  .school-junior .s-kid-cover-icon {
+    border: 2px solid CanvasText;
+  }
+}
+@media print {
+  .school-junior .s-kid-illustration,
+  .school-junior .s-kid-zone-cover {
+    display: none;
+  }
+  .school-junior .s-kid-welcome {
+    background: white;
+    border-color: #ccc;
+  }
+  .school-junior .s-kid-welcome-copy {
+    max-width: 100%;
+  }
+}
+@media (min-width: 801px) {
+  .school-junior .s-kid-welcome {
+    padding: 18px 26px;
+    margin: 12px 0 16px;
+    max-height: 175px;
+  }
+  .school-junior .s-kid-illustration {
+    max-height: 138px;
+  }
+  .school-junior .s-kid-welcome h1 {
+    font-size: 31px;
+  }
+  .school-junior .s-kid-welcome-tags {
+    margin-top: 9px;
+  }
+}
+@media (max-width: 600px) {
+  .school-junior .s-kid-welcome {
+    min-height: 112px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .school-junior .s-kid-welcome-copy {
+    max-width: 91%;
+  }
+  .school-junior .s-kid-welcome h1 {
+    font-size: 20px;
+    max-width: 270px;
+  }
+  .school-junior .s-kid-welcome p {
+    display: none;
+  }
+  .school-junior .s-kid-welcome-tags {
+    margin-top: 7px;
+  }
+  .school-junior .s-kid-illustration {
+    width: 118px;
+    right: -38px;
+    bottom: -7px;
+    opacity: 0.5;
+  }
+  .school-junior .s-discovery-workbench {
+    margin-top: 12px;
+  }
+  .school-junior .s-live-stage > .s-card:first-child {
+    padding-top: 18px;
+  }
+}
