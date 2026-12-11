@@ -1,3 +1,4 @@
+import SignalBreakdown from "./SignalBreakdown";
 import { useState } from "react";
 import { GitCompareArrows } from "lucide-react";
 import { streamFits, streams } from "./data";
@@ -17,8 +18,9 @@ export default function StreamReport() {
       <p className="s-small">
         {session.answers.length < 5
           ? "Provisional: finish all 5 scenarios for a fuller signal."
-          : "Based on your five school-fest choices."}{" "}
-        Fit = average of paired affinity scores; not a prediction of success.
+          : "Based on your quiz choices and any completed business experiment."}{" "}
+        Fit = average of paired quiz and practice-affinity signals; not a
+        prediction of success.
       </p>
       <div className="s-fit-row">
         {fits.map((item) => (
@@ -31,6 +33,7 @@ export default function StreamReport() {
           </div>
         ))}
       </div>
+      <SignalBreakdown />
       <label className="s-toggle">
         <input
           type="checkbox"

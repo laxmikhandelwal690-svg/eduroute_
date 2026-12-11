@@ -1,4 +1,6 @@
 import "./school.css";
+import { examQuestions } from "./examData";
+import { collegePrepFit, prepReadiness, sprintSummary } from "./sprintModel";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -12,6 +14,15 @@ import { useSchool } from "./SchoolState";
 import { SectionHeading } from "./SchoolUI";
 export default function CollegeConnector() {
   const { session, update, scores } = useSchool();
+  const sprint = sprintSummary(
+    session.sprints[session.stream],
+    examQuestions[session.stream],
+  );
+  const readiness = prepReadiness(
+    sprint.submitted ? sprint.accuracy : null,
+    session.sprintErrors.filter((e) => e.stream === session.stream),
+    Date.now(),
+  );
   const eligible = collegeSamples.filter(
     (college) =>
       college.stream === session.stream && session.target >= college.threshold,
@@ -23,6 +34,33 @@ export default function CollegeConnector() {
         title="Your next chapter. Not another spam call."
         text="Compare transparent criteria before sharing anything. No phone number. No lead sales. No admission promises."
       />
+      <div className="s-prep-stats">
+        <div>
+          <span>Latest sprint accuracy</span>
+          <strong>
+            {readiness.accuracy === null
+              ? "Not measured"
+              : `${readiness.accuracy}%`}
+          </strong>
+        </div>
+        <div>
+          <span>Auto-Error Mastery</span>
+          <strong>
+            {readiness.mastery === null
+              ? "No error reviews yet"
+              : `${readiness.mastery}%`}
+          </strong>
+        </div>
+        <div>
+          <span>Talent Radar</span>
+          <strong>{session.answers.length}/5 quiz signals</strong>
+        </div>
+      </div>
+      <p className="s-small">
+        Practise → retry weak spots → compare pathways. Missing prep signals are
+        excluded, not assumed to be perfect. A five-question sample is not a
+        college admission forecast.
+      </p>
       <div className="s-bridge-banner">
         <ShieldCheck size={32} />
         <div>
@@ -76,9 +114,10 @@ export default function CollegeConnector() {
             </div>
           ))}
           <p className="s-small">
-            Demo fit = 70% target academic score + 30% relevant affinity.
-            Eligibility uses an illustrative threshold, not a real admission
-            prediction.
+            Available weights: target 40%, relevant talent 20%, latest sprint
+            accuracy 25%, error mastery 15%. Missing prep weights are omitted
+            and the remaining weights normalised. Eligibility uses only sample
+            stream/target thresholds, not real admissions criteria.
           </p>
         </aside>
         <div className="s-stack">
@@ -102,8 +141,11 @@ export default function CollegeConnector() {
             </section>
           )}
           {eligible.map((college) => {
-            const fit = Math.round(
-              session.target * 0.7 + scores[college.axis] * 0.3,
+            const { fit, signals } = collegePrepFit(
+              session.target,
+              scores[college.axis],
+              readiness.accuracy,
+              readiness.mastery,
             );
             return (
               <article className="s-card s-college" key={college.id}>
@@ -118,8 +160,17 @@ export default function CollegeConnector() {
                   {college.city} · {college.course}
                 </p>
                 <strong className="s-college-fit">
-                  {fit}% <small>Academic + {college.focus} Interest Fit</small>
+                  {fit}% <small>Prep + {college.focus} Interest Fit</small>
                 </strong>
+                <p className="s-small">
+                  {signals
+                    .map(
+                      (signal) =>
+                        `${signal.label}: ${signal.value}/100 × ${signal.percent}%`,
+                    )
+                    .join(" · ")}{" "}
+                  (rounded display weights)
+                </p>
                 <ul className="s-checks">
                   <li>
                     <Check size={15} /> {session.stream} stream aligns with this

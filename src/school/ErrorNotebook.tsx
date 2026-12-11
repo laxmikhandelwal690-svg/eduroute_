@@ -1,84 +1,131 @@
-import { useState } from "react";
-import { CheckCircle2, Wrench } from "lucide-react";
 import { diagnostic } from "./data";
+import { useEffect, useRef, useState } from "react";
+import { CheckCircle2, Wrench } from "lucide-react";
+import { examQuestions } from "./examData";
+import { isOpenError, reviewSprintError } from "./sprintModel";
 import { useSchool } from "./SchoolState";
+import StreamSelector from "./StreamSelector";
 export default function ErrorNotebook() {
   const { session, setSession } = useSchool();
   const [active, setActive] = useState<string | null>(null);
   const [feedback, setFeedback] = useState("");
-  const errors = session.errors.filter((e) => e.stream === session.stream);
+  const [now, setNow] = useState(Date.now());
+  const started = useRef(0);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    setActive(null);
+    setFeedback("");
+  }, [session.stream]);
+  const errors = session.sprintErrors.filter(
+    (e) => e.stream === session.stream,
+  );
+  const open = errors.filter((e) => isOpenError(e, now));
   return (
     <section className="s-card">
       <div className="s-between">
         <span className="s-eyebrow">AUTO-ERROR NOTEBOOK</span>
         <span className="s-chip">
-          {errors.filter((e) => !e.fixed).length} OPEN
+          {open.length} OPEN · {errors.length - open.length} PRACTISED
         </span>
       </div>
       <h3>Your weak-spot bucket.</h3>
-      <p className="s-small">
-        Wrong answers are logged automatically. Tags describe the question's
-        practice focus—not a diagnosis of why you missed it.
+      <StreamSelector />
+      <p>
+        Wrong, skipped, and above-target answers arrive automatically. Tags
+        describe practice focus, not a diagnosis. A correct similar-question
+        retry clears the active bucket and schedules review after 1, 3, then 7
+        days. Time-trap retries must also meet the target.
       </p>
       {!errors.length && (
         <div className="s-empty">
           <CheckCircle2 />
           <p>
-            No weak spots logged yet. Try the diagnostic to find your next
-            improvement.
+            No errors recorded for this stream yet. Submit a sprint to identify
+            your next improvement; no errors is not evidence of mastery before
+            practice.
           </p>
         </div>
       )}
       {errors.map((error) => {
-        const item = diagnostic[error.stream][error.question];
+        const q = examQuestions[error.stream].find(
+          (q) => q.id === error.questionId,
+        );
+        if (!q) return null;
+        const due = isOpenError(error, now);
         return (
           <article className="s-error" key={error.id}>
             <div className="s-between">
-              <h4>{item.concept}</h4>
-              <span className={`s-chip ${error.fixed ? "green" : ""}`}>
-                {error.fixed ? "Practised ✓" : item.tag}
+              <h4>{q.concept}</h4>
+              <span className={`s-chip ${!due ? "green" : ""}`}>
+                {due ? error.tag : "Practised ✓"}
               </span>
             </div>
-            <p>{item.hint}</p>
-            {!error.fixed && (
+            <p>
+              {error.wrong ? "Incorrect or skipped. " : ""}
+              {error.slow ? "Above the speed target. " : ""}
+              {Math.round(error.elapsedMs / 1000)}s vs. {q.target}s target.
+            </p>
+            <div className="s-rule-card">
+              <b>Formula / rule</b>
+              <p>{q.rule}</p>
+            </div>
+            <p className="s-small">
+              Review stage {error.stage}/3 ·{" "}
+              {due
+                ? "Due now"
+                : `Next review: ${new Date(error.dueAt).toLocaleString()}`}
+            </p>
+            {due && active !== error.id && (
               <button
                 className="s-text-button"
                 onClick={() => {
                   setActive(error.id);
+                  started.current = Date.now();
                   setFeedback("");
                 }}
               >
-                <Wrench size={14} /> Fix This Concept
+                <Wrench size={14} />
+                Retry Similar Question
               </button>
             )}
-            {active === error.id && !error.fixed && (
+            {due && active === error.id && (
               <div className="s-drill">
-                <b>{item.drill}</b>
-                {item.drillOptions.map((answer, i) => (
+                <b>{q.retry.prompt}</b>
+                <span className="s-small">
+                  Retry time:{" "}
+                  {Math.max(0, Math.round((now - started.current) / 1000))}s ·
+                  target {q.target}s
+                </span>
+                {q.retry.options.map((option, i) => (
                   <button
-                    key={answer}
                     className="s-button secondary"
+                    key={option}
                     onClick={() => {
-                      if (i === item.drillCorrect) {
-                        setSession((previous) => ({
-                          ...previous,
-                          errors: previous.errors.map((entry) =>
-                            entry.id === error.id
-                              ? { ...entry, fixed: true }
-                              : entry,
-                          ),
-                        }));
-                        setActive(null);
-                        setFeedback(
-                          "Concept practised. Revisit it tomorrow to strengthen recall.",
-                        );
-                      } else
-                        setFeedback(
-                          "Not yet. Use the explanation above and try again.",
-                        );
+                      const at = Date.now();
+                      const result = reviewSprintError(
+                        error,
+                        i === q.retry.correct,
+                        at,
+                        at - started.current,
+                        q.target,
+                      );
+                      setSession((previous) => ({
+                        ...previous,
+                        sprintErrors: previous.sprintErrors.map((e) =>
+                          e.id === error.id ? result : e,
+                        ),
+                      }));
+                      setActive(null);
+                      setNow(at);
+                      setFeedback(
+                        `${result.resolvedAt !== null ? "Practised! Removed from the active bucket; a spaced review is scheduled." : "Not yet mastered. Try again using the rule card."} ${q.retry.steps.join(" ")}`,
+                      );
                     }}
                   >
-                    {answer}
+                    {option}
                   </button>
                 ))}
               </div>
@@ -86,7 +133,24 @@ export default function ErrorNotebook() {
           </article>
         );
       })}
-      <p aria-live="polite" className="s-small">
+      {session.errors.some((entry) => entry.stream === session.stream) && (
+        <details className="s-signal-breakdown">
+          <summary>Earlier 3-question diagnostic history</summary>
+          <p className="s-small">
+            Retained for reference. New timed sprints use the spaced-review
+            notebook above.
+          </p>
+          {session.errors
+            .filter((entry) => entry.stream === session.stream)
+            .map((entry) => (
+              <p key={entry.id}>
+                {diagnostic[entry.stream][entry.question].concept}:{" "}
+                {entry.fixed ? "Previously practised" : "Previously flagged"}
+              </p>
+            ))}
+        </details>
+      )}
+      <p role="status" className="s-small">
         {feedback}
       </p>
     </section>

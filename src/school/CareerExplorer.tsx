@@ -1,88 +1,211 @@
 import { useState } from "react";
-import { ArrowUpRight, BookOpen, Clock3, GraduationCap } from "lucide-react";
-import { careers, zones } from "./data";
-import { SchoolDialog, SectionHeading } from "./SchoolUI";
+import { Pin, X } from "lucide-react";
+import { zones } from "./data";
+import { careerBlueprints } from "./careerBlueprints";
+import { useSchool } from "./SchoolState";
+import JuniorCareerExplorer from "./JuniorCareerExplorer";
+import { SectionHeading } from "./SchoolUI";
 export default function CareerExplorer() {
-  const [zone, setZone] = useState<number | null>(null);
-  const [compare, setCompare] = useState("");
+  const { session, scores } = useSchool();
+  const [pinned, setPinned] = useState<string[]>(["AI Engineer", "CA"]);
+  const [filter, setFilter] = useState<number | null>(null);
+  const [message, setMessage] = useState("");
+  if (session.grade <= 8) return <JuniorCareerExplorer />;
+  if (session.grade >= 11) return null;
+  const names = Object.keys(careerBlueprints);
+  function pin(name: string) {
+    if (pinned.includes(name)) {
+      setPinned(pinned.filter((v) => v !== name));
+      setMessage("");
+    } else if (pinned.length < 2) {
+      setPinned([...pinned, name]);
+      setMessage("");
+    } else
+      setMessage(
+        "Two careers are pinned. Remove one or use the column dropdown to replace it.",
+      );
+  }
+  const rows = [
+    {
+      label: "Stream & mandatory subjects",
+      render: (name: string) => (
+        <>
+          <b>{careerBlueprints[name].stream}</b>
+          <p>{careerBlueprints[name].mandatory}</p>
+          <small>
+            Helpful, not universally mandatory: {careerBlueprints[name].helpful}
+          </small>
+        </>
+      ),
+    },
+    {
+      label: "Entrance exams & timeline",
+      render: (name: string) => <p>{careerBlueprints[name].timeline}</p>,
+    },
+    {
+      label: "A real day: 3 tasks",
+      render: (name: string) => (
+        <ol>
+          {careerBlueprints[name].tasks.map((task) => (
+            <li key={task}>{task}</li>
+          ))}
+        </ol>
+      ),
+    },
+    {
+      label: "Skills vs. my live radar",
+      render: (name: string) => (
+        <>
+          {careerBlueprints[name].skills.map((skill) => (
+            <div className="s-skill-match" key={skill}>
+              <span>
+                {skill} · {scores[skill]}/100
+              </span>
+              <b className={scores[skill] >= 45 ? "s-success" : ""}>
+                {scores[skill] >= 45 ? "Emerging signal" : "Room to explore"}
+              </b>
+            </div>
+          ))}
+          <small>
+            45/100 is a demo signal marker, not a career eligibility threshold.
+          </small>
+        </>
+      ),
+    },
+    {
+      label: "Future scope",
+      render: (name: string) => <p>{careerBlueprints[name].future}</p>,
+    },
+    {
+      label: "Emerging hybrid roles",
+      render: (name: string) => <p>{careerBlueprints[name].hybrid}</p>,
+    },
+  ];
   return (
     <>
       <SectionHeading
-        eyebrow="06 ZONES · ENDLESS POSSIBILITIES"
-        title="Follow your curiosity."
-        text="A stream is a starting point, not a life sentence. Explore what the work actually looks like."
+        eyebrow="CLASS 9–10 / DECISION & COMPARISON ENGINE"
+        title="Compare the work. Not just the job title."
+        text="Pin any two of twelve career blueprints. No stream closes every door; check each programme’s current official eligibility before choosing subjects."
       />
-      <div className="s-zone-grid">
-        {zones.map((item, i) => (
+      <div className="s-tabs" aria-label="Filter career interest zones">
+        <button aria-pressed={filter === null} onClick={() => setFilter(null)}>
+          All 12 careers
+        </button>
+        {zones.map((zone, index) => (
           <button
-            className="s-card s-zone"
-            key={item.name}
-            onClick={() => {
-              setZone(i);
-              setCompare("");
-            }}
+            key={zone.name}
+            aria-pressed={filter === index}
+            onClick={() => setFilter(index)}
           >
-            <span
-              className="s-zone-icon"
-              style={{ color: item.color, background: `${item.color}15` }}
-            >
-              {item.icon}
-            </span>
-            <ArrowUpRight className="s-zone-arrow" size={19} />
-            <h3>{item.name}</h3>
-            <p>{item.careers.join(" · ")}</p>
-            <span className="s-small">Explore subjects & real careers →</span>
+            {zone.name}
           </button>
         ))}
       </div>
-      {zone !== null && (
-        <SchoolDialog
-          drawer
-          title="Stream & Career Comparison"
-          close={() => setZone(null)}
-        >
-          <p className="s-eyebrow">{zones[zone].name}</p>
-          <label className="s-label">
-            Compare another career
-            <select
-              value={compare}
-              onChange={(e) => setCompare(e.target.value)}
+      <div className="s-career-pins">
+        {names
+          .filter(
+            (name) => filter === null || zones[filter].careers.includes(name),
+          )
+          .map((name) => (
+            <button
+              className="s-button secondary"
+              key={name}
+              aria-pressed={pinned.includes(name)}
+              onClick={() => pin(name)}
             >
-              <option value="">Add a career to compare</option>
-              {Object.keys(careers)
-                .filter((name) => !zones[zone].careers.includes(name))
-                .map((name) => (
-                  <option key={name}>{name}</option>
+              <Pin size={14} />
+              {careerBlueprints[name].label}
+              {pinned.includes(name) && " ✓"}
+            </button>
+          ))}
+      </div>
+      <p role="status" className="s-small">
+        {message ||
+          `${pinned.length}/2 careers pinned. Use the dropdowns below to replace either career.`}
+      </p>
+      <div
+        className="s-comparison-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="Side-by-side career comparison matrix"
+      >
+        <table className="s-comparison-table">
+          <caption>
+            Career blueprint comparison · original guidance, not guaranteed
+            admission or employment
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Your decision checklist</th>
+              {[0, 1].map((index) => (
+                <th scope="col" key={index}>
+                  <label>
+                    Career {index + 1}
+                    <select
+                      aria-label={`Career ${index + 1}`}
+                      value={pinned[index] || ""}
+                      onChange={(e) => {
+                        const next = [...pinned];
+                        if (e.target.value) next[index] = e.target.value;
+                        else next.splice(index, 1);
+                        setPinned(next.filter(Boolean));
+                        setMessage("");
+                      }}
+                    >
+                      <option value="">Choose a career</option>
+                      {names
+                        .filter(
+                          (name) =>
+                            !pinned.includes(name) || pinned[index] === name,
+                        )
+                        .map((name) => (
+                          <option value={name} key={name}>
+                            {careerBlueprints[name].label}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                  {pinned[index] && (
+                    <button
+                      className="s-text-button"
+                      onClick={() => {
+                        setPinned(pinned.filter((_, i) => i !== index));
+                        setMessage("");
+                      }}
+                    >
+                      <X size={12} />
+                      Unpin
+                    </button>
+                  )}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label}>
+                <th scope="row">{row.label}</th>
+                {[0, 1].map((index) => (
+                  <td key={index}>
+                    {pinned[index] ? (
+                      row.render(pinned[index])
+                    ) : (
+                      <p>Pin a career to see its blueprint.</p>
+                    )}
+                  </td>
                 ))}
-            </select>
-          </label>
-          <div className="s-career-comparison">
-            {[...zones[zone].careers, ...(compare ? [compare] : [])].map(
-              (name) => (
-                <article className="s-card" key={name}>
-                  <h3>{name}</h3>
-                  <h4>
-                    <BookOpen size={15} /> Class 11–12 subjects
-                  </h4>
-                  <p>{careers[name].subjects}</p>
-                  <h4>
-                    <GraduationCap size={15} /> Entrance routes
-                  </h4>
-                  <p>{careers[name].exams}</p>
-                  <h4>
-                    <Clock3 size={15} /> A day in the life
-                  </h4>
-                  <p>{careers[name].day}</p>
-                </article>
-              ),
-            )}
-          </div>
-          <p className="s-small">
-            Illustrative guidance, not admissions advice. Eligibility and exam
-            rules change; check official prospectuses before applying.
-          </p>
-        </SchoolDialog>
-      )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="s-small">
+        Exact exam dates, eligibility, regulator rules and subject combinations
+        vary. Timelines are route sequences, not announced application dates.
+        Scientist includes biotechnology pathways; Designer includes UI/UX
+        pathways.
+      </p>
     </>
   );
 }

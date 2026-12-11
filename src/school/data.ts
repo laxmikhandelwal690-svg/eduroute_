@@ -119,14 +119,33 @@ export const scenarios = [
     ],
   },
 ];
-export function calculateScores(answers: number[]): Scores {
-  const scores = { ...baseline };
-  answers.forEach((choice, index) =>
-    scenarios[index]?.options[choice]?.gains.forEach((gain, axis) => {
-      scores[axes[axis]] = Math.min(100, scores[axes[axis]] + gain);
-    }),
-  );
-  return scores;
+export function signalEvidence(answers: number[], businessComplete = false) {
+  const running = { ...baseline };
+  const evidence: { trait: keyof Scores; source: string; points: number }[] =
+    [];
+  function add(trait: keyof Scores, points: number, source: string) {
+    const applied = Math.min(points, 100 - running[trait]);
+    running[trait] += applied;
+    if (applied > 0) evidence.push({ trait, source, points: applied });
+  }
+  answers.forEach((choice, index) => {
+    const option = scenarios[index]?.options[choice];
+    option?.gains.forEach((gain, axis) =>
+      add(axes[axis], gain, `Card ${index + 1}: ${option.text}`),
+    );
+  });
+  if (businessComplete) {
+    add("Finance", 8, "Completed a stall pricing and budget experiment");
+    add("Logic", 4, "Compared simulated revenue against total stall cost");
+    add("Leadership", 3, "Made and tested a stall business decision");
+  }
+  return { scores: running, evidence };
+}
+export function calculateScores(
+  answers: number[],
+  businessComplete = false,
+): Scores {
+  return signalEvidence(answers, businessComplete).scores;
 }
 export function streamFits(scores: Scores) {
   const fit = (keys: (keyof Scores)[]) =>

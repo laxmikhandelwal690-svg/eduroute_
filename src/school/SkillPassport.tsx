@@ -20,6 +20,7 @@ export default function SkillPassport() {
     session.answers.length,
     junior ? session.labCompleted.logic : session.labCompleted.business,
     junior,
+    !junior && session.labCompleted.business,
   );
   const displayName = name.trim() || "Curious Explorer";
   async function saveCard() {

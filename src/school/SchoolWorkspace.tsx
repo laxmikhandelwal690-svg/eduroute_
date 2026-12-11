@@ -9,6 +9,7 @@ import Challenges from "./Challenges";
 import CareerExplorer from "./CareerExplorer";
 import StreamReport from "./StreamReport";
 import LaunchpadDashboard, { ParallelCareers } from "./LaunchpadDashboard";
+import RevisionVault from "./RevisionVault";
 import ErrorNotebook from "./ErrorNotebook";
 import CollegeConnector from "./CollegeConnector";
 import HandsOnMiniLab from "./HandsOnMiniLab";
@@ -18,13 +19,7 @@ import BrainBreakers, { SkillBadges } from "./BrainBreakers";
 function GradeDashboard() {
   const { session, scores } = useSchool();
   const tier = getGradeTier(session.grade);
-  if (tier === "senior")
-    return (
-      <>
-        <LaunchpadDashboard />
-        <CollegeConnector />
-      </>
-    );
+  if (tier === "senior") return <LaunchpadDashboard />;
   if (tier === "decider")
     return (
       <>
@@ -126,6 +121,7 @@ export default function SchoolWorkspace() {
         <ParallelCareers />
       </>
     ),
+    revision: <RevisionVault />,
     bridge: <CollegeConnector />,
   };
   return (

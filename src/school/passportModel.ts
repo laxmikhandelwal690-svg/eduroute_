@@ -12,6 +12,7 @@ export function passportSummary(
   answerCount: number,
   labComplete: boolean,
   junior: boolean,
+  practiceBoost = false,
 ) {
   if (answerCount === 5) {
     const ranked = (Object.keys(scores) as (keyof Scores)[]).sort(
@@ -23,8 +24,8 @@ export function passportSummary(
       ...traits[ranked[0]],
       source:
         tied.length > 1
-          ? `Quiz signals · joint top: ${tied.join(" + ")}`
-          : `Quiz signals · ${ranked[0]}`,
+          ? `${practiceBoost ? "Quiz + lab signals" : "Quiz signals"} · joint top: ${tied.join(" + ")}`
+          : `${practiceBoost ? "Quiz + lab signals" : "Quiz signals"} · ${ranked[0]}`,
       footnote:
         "Based on five playful choices—not a validated aptitude assessment. Explore every stream.",
     };

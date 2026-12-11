@@ -228,6 +228,10 @@ export default function HandsOnMiniLab() {
               setSession((previous) => ({
                 ...previous,
                 labCompleted: { ...previous.labCompleted, business: true },
+                labBusinessSnapshot: {
+                  price: previous.labPrice,
+                  budget: previous.labBudget,
+                },
               }));
             }}
           >

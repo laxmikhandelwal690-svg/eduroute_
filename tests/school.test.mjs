@@ -132,7 +132,7 @@ test("school function validates requests, handles offline mode and keeps key ser
   }
 });
 
-test("all seven grades have exactly four tier-specific tabs and strict route permissions", async () => {
+test("all seven grades have tier-specific tabs and strict route permissions", async () => {
   const { getGradeTier, tierConfig, canAccessSchoolPage } = await importTS(
     "../src/school/gradeTiers.ts",
   );
@@ -152,6 +152,7 @@ test("all seven grades have exactly four tier-specific tabs and strict route per
     senior: [
       "Exam Command",
       "Auto-Error Notebook",
+      "Revision Vault",
       "Parallel Careers",
       "Verified College Bridge",
     ],
@@ -164,6 +165,7 @@ test("all seven grades have exactly four tier-specific tabs and strict route per
     "report",
     "careers",
     "notebook",
+    "revision",
     "parallel",
     "bridge",
     "roadmap",
@@ -185,7 +187,7 @@ test("all seven grades have exactly four tier-specific tabs and strict route per
         tierConfig[tier].tabs.some((tab) => tab.path === page),
       );
     if (grade <= 10)
-      for (const page of ["bridge", "notebook", "parallel"])
+      for (const page of ["bridge", "notebook", "revision", "parallel"])
         assert.equal(canAccessSchoolPage(grade, page), false);
     if (grade >= 11)
       for (const page of ["report", "interests", "games", "badges", "careers"])
@@ -267,4 +269,163 @@ test("junior Hinglish copy preserves all five scenario and answer positions", as
       copy.options.every((text) => typeof text === "string" && text.length > 0),
     );
   });
+});
+
+test("every career blueprint has honest eligibility, 3 tasks, radar skills and hybrid roles", async () => {
+  const { careerBlueprints } = await importTS(
+    "../src/school/careerBlueprints.ts",
+  );
+  assert.equal(Object.keys(careerBlueprints).length, 12);
+  for (const name of Object.keys(data.careers)) {
+    const career = careerBlueprints[name];
+    assert.ok(career);
+    assert.equal(career.tasks.length, 3);
+    assert.ok(
+      career.mandatory &&
+        career.helpful &&
+        career.timeline &&
+        career.future &&
+        career.hybrid,
+    );
+    assert.ok(career.skills.every((skill) => data.axes.includes(skill)));
+  }
+  assert.match(careerBlueprints.CA.mandatory, /No universal/);
+  assert.match(careerBlueprints["Civil Servant"].timeline, /graduation/);
+});
+test("explain-my-result evidence exactly reconstructs every trait including capped lab credit", () => {
+  for (let pattern = 0; pattern < 243; pattern++) {
+    const answers = Array.from(
+      { length: 5 },
+      (_, i) => Math.floor(pattern / 3 ** i) % 3,
+    );
+    const { scores, evidence } = data.signalEvidence(answers, true);
+    for (const axis of data.axes)
+      assert.equal(
+        scores[axis],
+        15 +
+          evidence
+            .filter((e) => e.trait === axis)
+            .reduce((sum, e) => sum + e.points, 0),
+      );
+    assert.deepEqual(scores, data.calculateScores(answers, true));
+  }
+  const credit = data.calculateScores([], true);
+  assert.equal(credit.Finance, 23);
+  assert.equal(credit.Logic, 19);
+  assert.equal(credit.Leadership, 18);
+});
+test("15 original prep questions and similar retries have complete solutions and targets", async () => {
+  const { examQuestions } = await importTS("../src/school/examData.ts");
+  const ids = new Set();
+  for (const stream of data.streams) {
+    assert.equal(examQuestions[stream].length, 5);
+    for (const q of examQuestions[stream]) {
+      assert.ok(!ids.has(q.id));
+      ids.add(q.id);
+      assert.ok(q.options[q.correct]);
+      assert.ok(q.steps.length >= 3);
+      assert.ok(q.target > 0 && q.target < 120);
+      assert.ok(q.trap && q.rule);
+      assert.ok(q.retry.options[q.retry.correct]);
+      assert.ok(q.retry.steps.length);
+    }
+  }
+});
+test("sprint timing, restoration, submission metrics and wrong-or-slow logging", async () => {
+  const model = await importTS("../src/school/sprintModel.ts");
+  const { examQuestions } = await importTS("../src/school/examData.ts");
+  const questions = examQuestions.Science;
+  const start = 1_000_000;
+  let sprint = model.createSprint("Science", start);
+  assert.equal(sprint.deadline, start + 600000);
+  sprint = model.captureTime(sprint, start + 56000);
+  assert.equal(sprint.spentMs[0], 56000);
+  assert.deepEqual(
+    model.restoreSprint(sprint, "Science", start + 56000),
+    sprint,
+  );
+  for (const bad of [
+    null,
+    {},
+    { ...sprint, answers: [0] },
+    { ...sprint, deadline: 0 },
+    { ...sprint, spentMs: [NaN, 0, 0, 0, 0] },
+  ])
+    assert.equal(model.restoreSprint(bad, "Science", start + 56000), undefined);
+  sprint = {
+    ...sprint,
+    answers: questions.map((q) => q.correct),
+    submittedAt: start + 60000,
+  };
+  assert.deepEqual(model.sprintSummary(sprint, questions), {
+    submitted: true,
+    accuracy: 100,
+    correct: 5,
+    slow: 1,
+  });
+  let errors = model.logSprintErrors(sprint, questions, [], start + 60000);
+  assert.equal(errors.length, 1);
+  assert.equal(errors[0].tag, "Time Trap");
+  assert.equal(errors[0].wrong, false);
+  const wrong = { ...sprint, answers: Array(5).fill(null) };
+  errors = model.logSprintErrors(wrong, questions, errors, start + 70000);
+  assert.equal(errors.length, 5);
+  assert.equal(new Set(errors.map((e) => e.id)).size, 5);
+  const expired = model.captureTime(
+    model.createSprint("Science", start),
+    start + 700000,
+  );
+  assert.equal(expired.spentMs[0], 600000);
+});
+test("spaced retries clear active errors, reopen when due, and enforce speed for time traps", async () => {
+  const m = await importTS("../src/school/sprintModel.ts");
+  const now = 1_000_000;
+  const error = {
+    id: "Science:s-motion",
+    stream: "Science",
+    questionId: "s-motion",
+    wrong: false,
+    slow: true,
+    elapsedMs: 56000,
+    tag: "Time Trap",
+    stage: 0,
+    dueAt: now,
+    resolvedAt: null,
+  };
+  const tooSlow = m.reviewSprintError(error, true, now, 56000, 55);
+  assert.equal(tooSlow.resolvedAt, null);
+  const fixed = m.reviewSprintError(error, true, now, 1000, 55);
+  assert.equal(fixed.stage, 1);
+  assert.equal(fixed.dueAt, now + 86400000);
+  assert.equal(m.isOpenError(fixed, now), false);
+  assert.equal(m.isOpenError(fixed, fixed.dueAt), true);
+  const failed = m.reviewSprintError(fixed, false, now + 86400000, 1000, 55);
+  assert.equal(failed.stage, 0);
+  assert.equal(failed.resolvedAt, null);
+  const next = m.reviewSprintError(fixed, true, fixed.dueAt, 1000, 55);
+  assert.equal(next.stage, 2);
+  assert.equal(next.dueAt, fixed.dueAt + 259200000);
+  assert.equal(m.prepReadiness(null, [], now).mastery, null);
+  assert.equal(m.prepReadiness(100, [fixed], now).mastery, 100);
+});
+test("college fit uses prep evidence without inventing missing accuracy or mastery", async () => {
+  const { collegePrepFit } = await importTS("../src/school/sprintModel.ts");
+  const missing = collegePrepFit(80, 20, null, null);
+  assert.equal(missing.signals.length, 2);
+  assert.equal(missing.fit, 60);
+  const before = collegePrepFit(80, 20, 60, 0);
+  const after = collegePrepFit(80, 20, 60, 100);
+  assert.equal(after.fit - before.fit, 15);
+  assert.equal(after.signals.length, 4);
+});
+test("revision vault covers each stream with rules and clearly separated exam traps", async () => {
+  const { revisionSheets } = await importTS("../src/school/revisionData.ts");
+  for (const stream of data.streams) {
+    assert.ok(revisionSheets[stream].length >= 2);
+    for (const sheet of revisionSheets[stream]) {
+      assert.ok(sheet.rules.length >= 3);
+      assert.ok(sheet.traps.length >= 2);
+      assert.ok(sheet.check);
+    }
+  }
 });

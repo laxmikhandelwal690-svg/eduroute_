@@ -23,6 +23,7 @@ export const tierConfig = {
     tabs: [
       { path: "dashboard", label: "Exam Command" },
       { path: "notebook", label: "Auto-Error Notebook" },
+      { path: "revision", label: "Revision Vault" },
       { path: "parallel", label: "Parallel Careers" },
       { path: "bridge", label: "Verified College Bridge" },
     ],

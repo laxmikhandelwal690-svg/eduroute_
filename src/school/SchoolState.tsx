@@ -1,3 +1,4 @@
+import { captureTime, logSprintErrors } from "./sprintModel";
 import {
   createContext,
   useContext,
@@ -6,15 +7,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  baseline,
-  calculateScores,
-  streams,
-  type ErrorEntry,
-  type Stream,
-} from "./data";
+import { calculateScores, streams, type ErrorEntry, type Stream } from "./data";
+import { restoreSprint, type Sprint, type SprintError } from "./sprintModel";
+import { examQuestions } from "./examData";
 type Session = {
   grade: number;
+  sprints: Partial<Record<Stream, Sprint>>;
+  sprintErrors: SprintError[];
+  labBusinessSnapshot: { price: number; budget: number } | null;
   answers: number[];
   stream: Stream;
   errors: ErrorEntry[];
@@ -33,6 +33,9 @@ type Session = {
 };
 const initial: Session = {
   grade: 10,
+  sprints: {},
+  sprintErrors: [],
+  labBusinessSnapshot: null,
   answers: [],
   stream: "Science",
   errors: [],
@@ -59,6 +62,60 @@ function load(): Session {
     return {
       ...initial,
       grade: raw.grade,
+      sprints: Object.fromEntries(
+        streams.flatMap((stream) => {
+          const sprint = restoreSprint(
+            raw.sprints?.[stream],
+            stream,
+            Date.now(),
+          );
+          return sprint ? [[stream, sprint]] : [];
+        }),
+      ),
+      sprintErrors: Array.isArray(raw.sprintErrors)
+        ? raw.sprintErrors
+            .filter(
+              (e: SprintError) =>
+                e &&
+                streams.includes(e.stream) &&
+                examQuestions[e.stream].some((q) => q.id === e.questionId) &&
+                e.id === `${e.stream}:${e.questionId}` &&
+                typeof e.wrong === "boolean" &&
+                typeof e.slow === "boolean" &&
+                (e.wrong || e.slow) &&
+                ["Conceptual Gap", "Calculation Slip", "Time Trap"].includes(
+                  e.tag,
+                ) &&
+                Number.isFinite(e.elapsedMs) &&
+                e.elapsedMs >= 0 &&
+                e.elapsedMs <= 600000 &&
+                Number.isInteger(e.stage) &&
+                e.stage >= 0 &&
+                e.stage <= 3 &&
+                Number.isFinite(e.dueAt) &&
+                e.dueAt >= 0 &&
+                (e.resolvedAt === null ||
+                  (Number.isFinite(e.resolvedAt) && e.resolvedAt >= 0)),
+            )
+            .filter(
+              (e: SprintError, index: number, all: SprintError[]) =>
+                all.findIndex((v) => v.id === e.id) === index,
+            )
+            .slice(0, 15)
+        : [],
+      labBusinessSnapshot:
+        raw.labBusinessSnapshot &&
+        Number.isFinite(raw.labBusinessSnapshot.price) &&
+        raw.labBusinessSnapshot.price >= 10 &&
+        raw.labBusinessSnapshot.price <= 100 &&
+        Number.isFinite(raw.labBusinessSnapshot.budget) &&
+        raw.labBusinessSnapshot.budget >= 1000 &&
+        raw.labBusinessSnapshot.budget <= 10000
+          ? {
+              price: raw.labBusinessSnapshot.price,
+              budget: raw.labBusinessSnapshot.budget,
+            }
+          : null,
       language: raw.language === "hinglish" ? "hinglish" : "en",
       labRules:
         Array.isArray(raw.labRules) &&
@@ -144,6 +201,36 @@ function load(): Session {
 }
 function useSession() {
   const [session, setSession] = useState<Session>(load);
+  useEffect(() => {
+    const expire = () =>
+      setSession((previous) => {
+        const now = Date.now();
+        let changed = false;
+        const sprints = { ...previous.sprints };
+        let sprintErrors = previous.sprintErrors;
+        for (const stream of streams) {
+          const sprint = sprints[stream];
+          if (!sprint || sprint.submittedAt !== null || now < sprint.deadline)
+            continue;
+          const submitted = {
+            ...captureTime(sprint, now),
+            submittedAt: sprint.deadline,
+          };
+          sprints[stream] = submitted;
+          sprintErrors = logSprintErrors(
+            submitted,
+            examQuestions[stream],
+            sprintErrors,
+            now,
+          );
+          changed = true;
+        }
+        return changed ? { ...previous, sprints, sprintErrors } : previous;
+      });
+    expire();
+    const timer = setInterval(expire, 1000);
+    return () => clearInterval(timer);
+  }, []);
   const [buddyOpen, setBuddyOpen] = useState(false);
   const [buddyPrompt, setBuddyPrompt] = useState("");
   const [storageWarning, setStorageWarning] = useState(false);
@@ -156,10 +243,11 @@ function useSession() {
   }, [session]);
   const scores = useMemo(
     () =>
-      session.answers.length
-        ? calculateScores(session.answers)
-        : { ...baseline },
-    [session.answers],
+      calculateScores(
+        session.answers,
+        session.grade >= 9 && session.labCompleted.business,
+      ),
+    [session.answers, session.grade, session.labCompleted.business],
   );
   function update(patch: Partial<Session>) {
     setSession((previous) => ({ ...previous, ...patch }));

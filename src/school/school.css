@@ -2101,3 +2101,261 @@
 .school-app .quiz-complete > .s-button {
   margin: 8px 10px 8px 0;
 }
+
+/* Decision engine and senior academic workspace. */
+.school-app .s-career-pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.school-app .s-career-pins button[aria-pressed="true"] {
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+  background: #b6ed780b;
+}
+.school-app .s-comparison-scroll {
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid var(--s-line);
+  border-radius: 14px;
+}
+.school-app .s-comparison-table {
+  border-collapse: collapse;
+  min-width: 720px;
+  width: 100%;
+  table-layout: fixed;
+  background: var(--s-panel);
+}
+.school-app .s-comparison-table caption {
+  text-align: left;
+  padding: 16px;
+  font-size: 11px;
+  color: var(--s-muted);
+  caption-side: bottom;
+}
+.school-app .s-comparison-table th,
+.school-app .s-comparison-table td {
+  padding: 20px;
+  border: 1px solid var(--s-line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.school-app .s-comparison-table th:first-child {
+  width: 20%;
+  color: var(--s-accent);
+  font-weight: 650;
+}
+.school-app .s-comparison-table thead th {
+  background: var(--s-panel2);
+}
+.school-app .s-comparison-table thead select {
+  margin: 8px 0 10px;
+  font-size: 12px;
+}
+.school-app .s-comparison-table p {
+  margin: 7px 0;
+  font-size: 12px;
+}
+.school-app .s-comparison-table small {
+  color: var(--s-muted);
+  font-size: 10px;
+}
+.school-app .s-comparison-table ol {
+  padding-left: 18px;
+  line-height: 1.8;
+}
+.school-app .s-skill-match {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--s-line);
+}
+.school-app .s-skill-match b {
+  font-size: 10px;
+  color: var(--s-muted);
+}
+.school-app .s-signal-breakdown {
+  margin: 20px 0;
+  padding: 15px;
+  background: #0002;
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+  font-size: 12px;
+}
+.school-app .s-signal-breakdown summary {
+  cursor: pointer;
+  color: var(--s-accent);
+  font-weight: 650;
+}
+.school-app .s-signal-breakdown li {
+  margin: 8px 0;
+  color: var(--s-muted);
+}
+.school-app .s-signal-breakdown ul {
+  padding-left: 14px;
+}
+.school-app .s-signal-breakdown li b {
+  color: var(--s-accent);
+}
+.school-app .s-prep-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.school-app .s-prep-stats > div {
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+  background: var(--s-panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.school-app .s-prep-stats span {
+  color: var(--s-muted);
+  font-size: 11px;
+}
+.school-app .s-prep-stats strong {
+  color: var(--s-accent);
+  font-size: clamp(17px, 2.4vw, 27px);
+  line-height: 1.4;
+  margin-top: 8px;
+}
+.school-app .s-rule-card {
+  background: #a5c7fc08;
+  border: 1px solid #a5c7fc22;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 12px 0;
+}
+.school-app .s-rule-card b,
+.school-app .s-rule-card small {
+  color: var(--s-accent);
+}
+.school-app .s-rule-card p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.school-app .s-solution summary {
+  cursor: pointer;
+  color: var(--s-accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+.school-app .s-solution ol {
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.school-app .s-exam-trap {
+  color: #fda4af !important;
+  background: #f43f5e0c;
+  border-left: 3px solid #fb7185;
+  padding: 12px;
+  font-size: 12px;
+}
+.school-app .s-print-sheet {
+  margin: 25px 0;
+}
+.school-app .s-print-sheet h2 {
+  margin: 20px 0;
+}
+.school-app .s-formula-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.school-app .s-formula-grid .s-rule-card {
+  margin: 0;
+}
+@media (max-width: 650px) {
+  .school-app .s-prep-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .school-app .s-prep-stats > div {
+    padding: 13px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .school-app .s-prep-stats strong {
+    margin-top: 0;
+  }
+  .school-app .s-formula-grid {
+    grid-template-columns: 1fr;
+  }
+  .school-app .s-comparison-table th,
+  .school-app .s-comparison-table td {
+    padding: 15px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+  body:has(.s-revision-vault),
+  body:has(.s-revision-vault) #root {
+    background: white !important;
+    color: black !important;
+  }
+  .school-app:has(.s-revision-vault) {
+    background: white !important;
+    color: black !important;
+  }
+  .school-app:has(.s-revision-vault)
+    :is(
+      .s-header,
+      .s-footer,
+      .s-buddy-launch,
+      .s-context-line,
+      .s-no-print,
+      .s-skip,
+      .school-overlay
+    ) {
+    display: none !important;
+  }
+  .school-app:has(.s-revision-vault) .s-main {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  .school-app .s-print-sheet {
+    background: white;
+    color: black;
+    border: 1px solid #ccc;
+    box-shadow: none;
+    padding: 15px;
+    margin: 0;
+    break-after: page;
+  }
+  .school-app .s-print-sheet:last-child {
+    break-after: auto;
+  }
+  .school-app .s-print-sheet :is(p, small, .s-eyebrow, .s-rule-card b) {
+    color: #222 !important;
+    font-size: 10pt;
+  }
+  .school-app .s-print-sheet h2 {
+    font-size: 22pt;
+  }
+  .school-app .s-print-sheet h3 {
+    font-size: 15pt;
+  }
+  .school-app .s-print-sheet .s-exam-trap {
+    border-color: #a00;
+    background: #fff4f4;
+    color: #700 !important;
+  }
+  .school-app .s-print-sheet .s-formula-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
