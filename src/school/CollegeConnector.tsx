@@ -1,4 +1,5 @@
 import "./school.css";
+import "./school-design.css";
 import { examQuestions } from "./examData";
 import { collegePrepFit, prepReadiness, sprintSummary } from "./sprintModel";
 import { Link, useParams } from "react-router-dom";
@@ -32,7 +33,8 @@ export default function CollegeConnector() {
       <SectionHeading
         eyebrow="THE SCHOOL → COLLEGE BRIDGE"
         title="Your next chapter. Not another spam call."
-        text="Compare transparent criteria before sharing anything. No phone number. No lead sales. No admission promises."
+        text="Compare sample pathways. No phone number or admission promises."
+        help="Compare transparent criteria before sharing anything. No phone number. No lead sales. No admission promises."
       />
       <div className="s-prep-stats">
         <div>
@@ -56,23 +58,14 @@ export default function CollegeConnector() {
           <strong>{session.answers.length}/5 quiz signals</strong>
         </div>
       </div>
-      <p className="s-small">
-        Practise → retry weak spots → compare pathways. Missing prep signals are
-        excluded, not assumed to be perfect. A five-question sample is not a
-        college admission forecast.
-      </p>
-      <div className="s-bridge-banner">
-        <ShieldCheck size={32} />
-        <div>
-          <h3>Verified Criteria Match — Zero Spam Guarantee</h3>
-          <p>
-            Exhibition simulation: fictional colleges, sample criteria, and
-            simulated blocked calls. No real verification or call-blocking
-            service is active.
-          </p>
-        </div>
-        <span className="s-chip">DEMO ONLY</span>
-      </div>
+      <details className="s-context-help">
+        <summary>How preparation shapes these sample matches</summary>{" "}
+        <p className="s-small">
+          Practise → retry weak spots → compare pathways. Missing prep signals
+          are excluded, not assumed to be perfect. A five-question sample is not
+          a college admission forecast.
+        </p>
+      </details>{" "}
       <div className="s-bridge-grid">
         <aside className="s-card">
           <span className="s-eyebrow">
@@ -211,6 +204,18 @@ export default function CollegeConnector() {
             </div>
           </section>
         </div>
+      </div>
+      <div className="s-bridge-banner">
+        <ShieldCheck size={32} />
+        <div>
+          <h3>Verified Criteria Match — Zero Spam Guarantee</h3>
+          <p>
+            Exhibition simulation: fictional colleges, sample criteria, and
+            simulated blocked calls. No real verification or call-blocking
+            service is active.
+          </p>
+        </div>
+        <span className="s-chip">DEMO ONLY</span>
       </div>
     </>
   );

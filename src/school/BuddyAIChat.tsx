@@ -89,8 +89,8 @@ export default function BuddyAIChat() {
         <Bot size={22} />
         <span>
           {senior
-            ? "Mode: Strict Exam Strategist"
-            : "Mode: Socratic Game Master (Direct Answers Locked)"}
+            ? "Mode: Exam Strategist"
+            : "Mode: Socratic Coach · Guided Hints"}
         </span>
       </div>
       <p className="s-small">

@@ -1,3 +1,4 @@
+import { ActivityPurpose } from "./SchoolGuidance";
 import { axes, type Scores } from "./data";
 export default function TalentRadar({
   scores,
@@ -14,6 +15,11 @@ export default function TalentRadar({
   };
   return (
     <section className="s-card radar-card">
+      <ActivityPurpose
+        title="See your interests take shape."
+        action="Read my signals"
+        selector=".radar-card .s-score-list"
+      />
       <div className="s-between">
         <span className="s-eyebrow">YOUR HIDDEN TALENTS</span>
         <span className="s-chip">LIVE SIGNAL</span>
@@ -73,7 +79,7 @@ export default function TalentRadar({
           />
         ))}
       </svg>
-      <div className="s-score-list">
+      <div className="s-score-list" tabIndex={-1}>
         {axes.map((axis) => (
           <span key={axis}>
             {axis} <b>{scores[axis]}</b>

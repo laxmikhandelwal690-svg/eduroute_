@@ -6,6 +6,7 @@ import { getGradeTier, tierConfig } from "./gradeTiers";
 import SchoolNavbar from "./SchoolNavbar";
 import BuddyAIChat from "./BuddyAIChat";
 import "./school.css";
+import "./school-design.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();
@@ -34,7 +35,7 @@ function SchoolShell() {
   }, [location.pathname]);
   return (
     <div
-      className={`school-app ${session.grade >= 11 ? "school-focus" : "school-play"}`}
+      className={`school-app school-${getGradeTier(session.grade)} ${session.grade >= 11 ? "school-focus" : "school-play"}`}
     >
       <a className="s-skip" href="#school-main">
         Skip to school content
@@ -82,7 +83,7 @@ function SchoolShell() {
         <span>
           Ask Buddy
           <small>
-            {session.grade >= 11 ? "EXAM STRATEGIST" : "CURIOSITY CO-PILOT"}
+            {session.grade >= 11 ? "EXAM STRATEGIST" : "SOCRATIC COACH"}
           </small>
         </span>
         <span className="s-buddy-dot" />

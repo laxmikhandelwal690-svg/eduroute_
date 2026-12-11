@@ -11,7 +11,8 @@ export default function RevisionVault() {
         <SectionHeading
           eyebrow="REVISION VAULT"
           title="One page. Clear rules. Fewer traps."
-          text="Original concise concept sheets and common exam-pattern traps—not reproduced or authenticated past-year questions."
+          text="Original concept sheets. Clear rules. Fewer exam traps."
+          help="Original concise concept sheets and common exam-pattern traps—not reproduced or authenticated past-year questions."
         />
         <StreamSelector />
         <button className="s-button" onClick={() => window.print()}>

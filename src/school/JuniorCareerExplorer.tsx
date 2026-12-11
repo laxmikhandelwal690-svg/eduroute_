@@ -25,8 +25,8 @@ export default function JuniorCareerExplorer() {
         }
         text={
           hi
-            ? "Dekho, banao aur test karo. Har zone ka chhota task solve karke ek Curiosity Star kamao."
-            : "Observe, build, and test. Solve a tiny task in each zone to earn a Curiosity Star."
+            ? "Dekho, banao, test karo. Naye Curiosity Stars kamao."
+            : "Try tiny tasks. Earn stars. Discover what you enjoy."
         }
       />
       <div
@@ -43,46 +43,6 @@ export default function JuniorCareerExplorer() {
         >
           Hinglish
         </button>
-      </div>
-      <div className="s-two s-align-start">
-        <section className="s-card">
-          <span className="s-eyebrow">
-            <Star size={17} />
-            CURIOSITY STARS
-          </span>
-          <h3>
-            {session.curiosityStars.length}/6{" "}
-            {hi ? "stars ikatthe hue!" : "stars collected!"}
-          </h3>
-          <p>
-            {hi
-              ? "Har zone se ek star. Dobara click karne par extra points nahi milte. Nayi class ka apna naya adventure hai!"
-              : "One star per zone. Repeating a task never stacks points. Each class has its own adventure and saved stars."}
-          </p>
-          <div
-            className="s-curiosity-stars"
-            aria-label={`${session.curiosityStars.length} of 6 stars`}
-          >
-            {curiosityZones.map((zone, i) => (
-              <Star
-                key={zone.name}
-                size={28}
-                fill={session.curiosityStars.includes(i) ? zone.color : "none"}
-                color={zone.color}
-              />
-            ))}
-          </div>
-          <p className="s-small">
-            {hi
-              ? "Ye practice signals hain, marks ya pakka label nahi."
-              : "These are practice signals, not marks or fixed labels."}
-          </p>
-        </section>
-        <TalentRadar
-          scores={scores}
-          count={session.answers.length}
-          starsCount={session.curiosityStars.length}
-        />
       </div>
       <div className="s-curiosity-grid">
         {curiosityZones.map((zone, index) => {
@@ -104,35 +64,6 @@ export default function JuniorCareerExplorer() {
                 )}
               </div>
               <h3>{hi ? zone.hiName : zone.name}</h3>
-              <h4>{hi ? "Is zone mein kya hai?" : "What is this zone?"}</h4>
-              {copy.about.map((line) => (
-                <p className="s-curiosity-line" key={line}>
-                  {line}
-                </p>
-              ))}
-              <h4>{hi ? "Kya bana sakte ho?" : "What can you do & build?"}</h4>
-              <ul className="s-curiosity-projects">
-                {copy.projects.map((project) => (
-                  <li key={project}>{project}</li>
-                ))}
-              </ul>
-              <div className="s-wonder-fact">
-                <b>
-                  <Sparkles size={15} />
-                  {hi ? "Kya tum jaante ho?" : "Did you know?"}
-                </b>
-                <p>{copy.fact}</p>
-                <a
-                  href={wonderSources[index].url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {hi ? "Aur padho" : "Read more"}: {wonderSources[index].label}
-                </a>
-                <small className="s-block">
-                  Content revision: 10 Dec 2026 · simplified explanation
-                </small>
-              </div>
               <button
                 className="s-button secondary"
                 onClick={() => {
@@ -188,9 +119,88 @@ export default function JuniorCareerExplorer() {
                   </p>
                 </div>
               )}
+              <details className="s-context-help s-zone-details">
+                <summary>
+                  {hi
+                    ? "Is zone mein kya hai? Builds aur wonder fact"
+                    : "Inside this zone · 3 builds + a wonder fact"}
+                </summary>{" "}
+                <h4>{hi ? "Is zone mein kya hai?" : "What is this zone?"}</h4>
+                {copy.about.map((line) => (
+                  <p className="s-curiosity-line" key={line}>
+                    {line}
+                  </p>
+                ))}
+                <h4>
+                  {hi ? "Kya bana sakte ho?" : "What can you do & build?"}
+                </h4>
+                <ul className="s-curiosity-projects">
+                  {copy.projects.map((project) => (
+                    <li key={project}>{project}</li>
+                  ))}
+                </ul>
+                <div className="s-wonder-fact">
+                  <b>
+                    <Sparkles size={15} />
+                    {hi ? "Kya tum jaante ho?" : "Did you know?"}
+                  </b>
+                  <p>{copy.fact}</p>
+                  <a
+                    href={wonderSources[index].url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {hi ? "Aur padho" : "Read more"}:{" "}
+                    {wonderSources[index].label}
+                  </a>
+                  <small className="s-block">
+                    Content revision: 10 Dec 2026 · simplified explanation
+                  </small>
+                </div>
+              </details>
             </article>
           );
         })}
+      </div>
+      <div className="s-two s-align-start">
+        <section className="s-card">
+          <span className="s-eyebrow">
+            <Star size={17} />
+            CURIOSITY STARS
+          </span>
+          <h3>
+            {session.curiosityStars.length}/6{" "}
+            {hi ? "stars ikatthe hue!" : "stars collected!"}
+          </h3>
+          <p>
+            {hi
+              ? "Har zone se ek star. Dobara click karne par extra points nahi milte. Nayi class ka apna naya adventure hai!"
+              : "One star per zone. Repeating a task never stacks points. Each class has its own adventure and saved stars."}
+          </p>
+          <div
+            className="s-curiosity-stars"
+            aria-label={`${session.curiosityStars.length} of 6 stars`}
+          >
+            {curiosityZones.map((zone, i) => (
+              <Star
+                key={zone.name}
+                size={28}
+                fill={session.curiosityStars.includes(i) ? zone.color : "none"}
+                color={zone.color}
+              />
+            ))}
+          </div>
+          <p className="s-small">
+            {hi
+              ? "Ye practice signals hain, marks ya pakka label nahi."
+              : "These are practice signals, not marks or fixed labels."}
+          </p>
+        </section>
+        <TalentRadar
+          scores={scores}
+          count={session.answers.length}
+          starsCount={session.curiosityStars.length}
+        />
       </div>
     </>
   );

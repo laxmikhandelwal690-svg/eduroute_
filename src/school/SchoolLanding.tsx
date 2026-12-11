@@ -34,8 +34,7 @@ export default function SchoolLanding() {
             Zero Peer Pressure. Zero Fake College Spam.
           </p>
           <p>
-            Find what lights you up. Choose a stream with confidence. Meet your
-            next chapter on your terms.
+            Discover your interests. Build confidence. Choose your next step.
           </p>
           <div className="s-presets" aria-label="Quick demo presets">
             {[

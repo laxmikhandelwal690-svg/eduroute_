@@ -84,16 +84,24 @@ export function SectionHeading({
   eyebrow,
   title,
   text,
+  help,
 }: {
   eyebrow: string;
   title: string;
   text?: string;
+  help?: string;
 }) {
   return (
     <div className="s-section-heading">
       <span className="s-eyebrow">{eyebrow}</span>
       <h2>{title}</h2>
       {text && <p>{text}</p>}
+      {help && (
+        <details className="s-context-help">
+          <summary>How this works</summary>
+          <p>{help}</p>
+        </details>
+      )}
     </div>
   );
 }

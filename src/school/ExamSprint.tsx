@@ -89,23 +89,37 @@ export default function ExamSprint() {
           {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}
         </span>
       </div>
-      <p className="s-small">
-        5 original exam-style foundation questions, not official PYQs. Science
-        mixes JEE/NEET foundations. UPSC is a post-graduation route. Speed
-        targets are illustrative practice goals—not measured topper averages.
-      </p>
-      {!sprint ? (
+      {!sprint && (
         <>
-          <h3>One focused sprint. Five useful signals.</h3>
-          <p>
-            Your clock starts on click and continues across tabs, navigation,
-            and reloads. Questions can be skipped and revisited before
-            submission.
-          </p>
+          {" "}
           <button className="s-button" onClick={start}>
             <Play size={16} />
             Start 10-Minute Sprint
           </button>
+        </>
+      )}
+      <p className="s-sprint-subtitle">
+        Five foundation questions. A practice snapshot, not a prediction.
+      </p>
+      <details className="s-context-help">
+        <summary>Timing & question guidance</summary>{" "}
+        <p className="s-small">
+          5 original exam-style foundation questions, not official PYQs. Science
+          mixes JEE/NEET foundations. UPSC is a post-graduation route. Speed
+          targets are illustrative practice goals—not measured topper averages.
+        </p>
+      </details>
+      {!sprint ? (
+        <>
+          <h3>One focused sprint. Five useful signals.</h3>
+          <details className="s-context-help">
+            <summary>Your timer keeps running across tabs</summary>{" "}
+            <p>
+              Your clock starts on click and continues across tabs, navigation,
+              and reloads. Questions can be skipped and revisited before
+              submission.
+            </p>
+          </details>
         </>
       ) : result.submitted ? (
         <>

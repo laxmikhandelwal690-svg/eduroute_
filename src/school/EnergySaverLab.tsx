@@ -1,3 +1,4 @@
+import { ActivityPurpose } from "./SchoolGuidance";
 import { useEffect, useRef, useState } from "react";
 import { Lightbulb, Play, CheckCircle2, ShieldAlert } from "lucide-react";
 import { useSchool } from "./SchoolState";
@@ -36,15 +37,23 @@ export default function EnergySaverLab() {
       className="s-card s-mini-lab"
       aria-label="30-second hands-on mini-lab"
     >
+      <ActivityPurpose
+        title="Resolve the rule conflict."
+        action="Build my rules"
+        selector=".s-mini-lab input"
+      />
       <span className="s-chip">
         Class 8 · Level 3 — Systems, Data & Design Thinking
       </span>
       <h3>Build a Smart Energy Saver.</h3>
-      <p>
-        Four rules share one corridor light. During a fire alarm, an empty
-        bright corridor needs the light ON—but the energy rules want it OFF.
-        Build your system and decide which rule wins.
-      </p>
+      <details className="s-context-help">
+        <summary>Your mission · choose which rule wins</summary>{" "}
+        <p>
+          Four rules share one corridor light. During a fire alarm, an empty
+          bright corridor needs the light ON—but the energy rules want it OFF.
+          Build your system and decide which rule wins.
+        </p>
+      </details>
       <div className="s-lab-builder">
         <div className="s-rule-stack">
           {[

@@ -338,3 +338,18 @@ College sign-in/sign-up credential checks and outgoing College API wiring are te
 - Turning demo mode off makes persisted `college-preview-demo:` sessions unauthenticated; users must sign in normally. Demo sessions are not sent as credentials to a live backend. Production should never be explicitly opted into the demo flag for real users.
 
 Verification: `node --test tests/college-demo.test.mjs` tests both switch states, request blocking, and demo-session invalidation. `node tests/college-demo.browser.mjs` (optional browser tooling above, against demo-enabled Vite) covers arbitrary/empty login, all five role dashboards, signup, social pause, zero outgoing College API requests and School isolation.
+
+### School presentation system and first-visit guidance
+
+`src/school/school-design.css` is a School-only presentation layer over the existing functional styles. It supplies a consistent 24 px / 16 px-radius card system, theme tokens, visible control states, keyboard focus, bounded comparison tables, and responsive layouts:
+
+- Classes 6–8: light explorer canvas, white cards, indigo actions and emerald rewards. Labs and scenarios sit side-by-side on laptops. Curiosity tasks lead each zone card; the unchanged descriptions/builds/facts expand under “Inside this zone”. Radar and star summaries remain available below the zones.
+- Classes 9–10: a structured teal/indigo comparison studio. Career dropdowns and the comparison matrix take priority; optional career browsing lives in an expandable filter panel. The matrix has a sticky header and its own keyboard-accessible scroll region rather than overflowing the page.
+- Classes 11–12: high-focus slate command cards, red conceptual-gap pills, amber time-trap pills, and emerald mastery feedback. Diagnosis guidance is expandable, and analytics and sprint controls have less introductory material ahead of them. Required caveats remain available, and fictional demo samples remain explicitly labelled.
+- Dashboard “Your Next Step” actions reflect existing activity and guide focus/navigation without adding points, changing grade locks or inventing a radar unlock. Page-purpose headers identify a section’s goal and offer a concrete entry action. Existing dialogs retain their keyboard/Escape behaviour.
+- At most **four visible navigation tabs**: senior Parallel Careers moves out of the top bar but remains available from the existing Exam Command shortcut and `/school/parallel`. `tierConfig` and route-access rules stay unchanged. Mobile tabs use short visual labels while preserving their full accessible names. Grade switching, confirmation-based reset, local profile protections and the College Portal bridge remain intact.
+- Buddy’s floating trigger keeps “Socratic Coach” / “Exam Strategist” readable on mobile. Reduced-motion preferences disable celebration and movement effects. Portfolio/error-sheet/revision printing remains isolated from navigation and guidance controls.
+
+No scoring models, activity banks, API wiring, saved-progress schema, or test expectations were changed for the visual pass. Existing explanatory material was retained in help disclosures where collapsed.
+
+With optional browser dependencies installed, run `node tests/school-design.browser.mjs`. This checks all seven grades at 390×844, 1366×768 and 1920×1080, theme selection, four visible tabs, primary-control/chart placement above the fold, no document overflow, readable persona labels, guided focus, direct fixer entry, preserved Parallel Careers routing, zone details, and reduced motion. `SCHOOL_BASE_URL` can target a production preview instead of the default port 5174. These are usability/layout regressions, not a claim of a complete accessibility audit.

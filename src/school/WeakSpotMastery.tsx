@@ -340,47 +340,58 @@ export default function WeakSpotMastery() {
         <span className="s-chip">WEAK-SPOT MASTERY ENGINE</span>
       </div>
       <h2>Turn mistakes into a recovery plan.</h2>
-      <StreamSelector />
-      <label className="s-field">
-        Practice exam model
-        <select
-          aria-label="Practice exam model"
-          disabled={!!drill && !drill.done}
-          value={exam}
-          onChange={(e) => {
-            setExam(e.target.value as keyof typeof practiceMarks);
-            setActive(null);
-            setDrill(null);
-          }}
-        >
-          {(stream === "Science"
-            ? ["JEE", "NEET"]
-            : stream === "Commerce"
-              ? ["CA"]
-              : ["CLAT"]
-          ).map((e) => (
-            <option key={e}>{e}</option>
-          ))}
-        </select>
-      </label>
-      <p>
-        Auto-diagnosis combines answer-choice patterns, skipped answers,
-        confidence tags and response time. Suggestions are editable—not a
-        psychological diagnosis. Time-Trap means &gt;1.5× the app’s illustrative
-        practice benchmark, <b>not verified topper data</b>.
-      </p>
-      <p className="s-small">
-        {exam} foundation practice · Science keeps JEE-only calculus and
-        NEET-only genetics in their appropriate views. Other-path errors stay
-        saved. The small original bank is not full-syllabus or official exam
-        material.
-      </p>
-      {sampleCount > 0 && (
-        <p className="s-mastery-demo">
-          {sampleCount} clearly labelled exhibition samples are included below.
-          They are fictional, are not added to sprint accuracy or College Bridge
-          readiness, and can be removed.
+      <div className="s-mastery-selectors">
+        {" "}
+        <StreamSelector />
+        <label className="s-field">
+          Practice exam model
+          <select
+            aria-label="Practice exam model"
+            disabled={!!drill && !drill.done}
+            value={exam}
+            onChange={(e) => {
+              setExam(e.target.value as keyof typeof practiceMarks);
+              setActive(null);
+              setDrill(null);
+            }}
+          >
+            {(stream === "Science"
+              ? ["JEE", "NEET"]
+              : stream === "Commerce"
+                ? ["CA"]
+                : ["CLAT"]
+            ).map((e) => (
+              <option key={e}>{e}</option>
+            ))}
+          </select>
+        </label>
+      </div>{" "}
+      <details className="s-context-help">
+        <summary>Diagnosis, timing & exam-model guidance</summary>{" "}
+        <p>
+          Auto-diagnosis combines answer-choice patterns, skipped answers,
+          confidence tags and response time. Suggestions are editable—not a
+          psychological diagnosis. Time-Trap means &gt;1.5× the app’s
+          illustrative practice benchmark, <b>not verified topper data</b>.
         </p>
+        <p className="s-small">
+          {exam} foundation practice · Science keeps JEE-only calculus and
+          NEET-only genetics in their appropriate views. Other-path errors stay
+          saved. The small original bank is not full-syllabus or official exam
+          material.
+        </p>
+      </details>
+      {sampleCount > 0 && (
+        <details className="s-mastery-demo">
+          <summary>
+            {sampleCount} fictional samples · excluded from real scores
+          </summary>
+          <p>
+            {sampleCount} clearly labelled exhibition samples are included
+            below. They are fictional, are not added to sprint accuracy or
+            College Bridge readiness, and can be removed.
+          </p>
+        </details>
       )}
       <div className="s-mastery-analytics">
         <div>
@@ -646,7 +657,7 @@ export default function WeakSpotMastery() {
               <div className="s-between">
                 <h3>{q.concept}</h3>
                 <span
-                  className={`s-chip ${status === "Mastered ✅" ? "green" : ""}`}
+                  className={`s-chip ${status === "Mastered ✅" ? "green" : (record.refinement || record.autoCause) === "Conceptual Gap" ? "s-status-gap" : (record.refinement || record.autoCause) === "Time-Trap / Guess" ? "s-status-time" : ""}`}
                 >
                   {status}
                 </span>

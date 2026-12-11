@@ -34,7 +34,7 @@ export default function LaunchpadDashboard() {
       <SectionHeading
         eyebrow="CLASS 11–12 / ACADEMIC COMMAND CENTRE"
         title="Your daily prep. One focused plan."
-        text="Practise, understand, revisit. Your college bridge is the final step—not the whole preparation journey."
+        text="Practise, understand, revisit. Build confidence one concept at a time."
       />
       <StreamSelector />
       <div className="s-prep-stats">

@@ -86,43 +86,53 @@ export default function CareerExplorer() {
       <SectionHeading
         eyebrow="CLASS 9–10 / DECISION & COMPARISON ENGINE"
         title="Compare the work. Not just the job title."
-        text="Pin any two of twelve career blueprints. No stream closes every door; check each programme’s current official eligibility before choosing subjects."
+        text="Compare two careers. Keep your possibilities open."
+        help="Pin any two of twelve career blueprints. No stream closes every door; check each programme’s current official eligibility before choosing subjects."
       />
-      <div className="s-tabs" aria-label="Filter career interest zones">
-        <button aria-pressed={filter === null} onClick={() => setFilter(null)}>
-          All 12 careers
-        </button>
-        {zones.map((zone, index) => (
+      <details className="s-context-help s-career-filter-tools">
+        <summary>Browse all 12 careers by interest</summary>{" "}
+        <div className="s-tabs" aria-label="Filter career interest zones">
           <button
-            key={zone.name}
-            aria-pressed={filter === index}
-            onClick={() => setFilter(index)}
+            aria-pressed={filter === null}
+            onClick={() => setFilter(null)}
           >
-            {zone.name}
+            All 12 careers
           </button>
-        ))}
-      </div>
-      <div className="s-career-pins">
-        {names
-          .filter(
-            (name) => filter === null || zones[filter].careers.includes(name),
-          )
-          .map((name) => (
+          {zones.map((zone, index) => (
             <button
-              className="s-button secondary"
-              key={name}
-              aria-pressed={pinned.includes(name)}
-              onClick={() => pin(name)}
+              key={zone.name}
+              aria-pressed={filter === index}
+              onClick={() => setFilter(index)}
             >
-              <Pin size={14} />
-              {careerBlueprints[name].label}
-              {pinned.includes(name) && " ✓"}
+              {zone.name}
             </button>
           ))}
-      </div>
-      <p role="status" className="s-small">
-        {message ||
-          `${pinned.length}/2 careers pinned. Use the dropdowns below to replace either career.`}
+        </div>
+        <div className="s-career-pins">
+          {names
+            .filter(
+              (name) => filter === null || zones[filter].careers.includes(name),
+            )
+            .map((name) => (
+              <button
+                className="s-button secondary"
+                key={name}
+                aria-pressed={pinned.includes(name)}
+                onClick={() => pin(name)}
+              >
+                <Pin size={14} />
+                {careerBlueprints[name].label}
+                {pinned.includes(name) && " ✓"}
+              </button>
+            ))}
+        </div>
+        <p role="status" className="s-small">
+          {message ||
+            `${pinned.length}/2 careers pinned. Use the dropdowns below to replace either career.`}
+        </p>
+      </details>
+      <p className="s-comparison-hint">
+        Compare columns. Scroll for the complete blueprint.
       </p>
       <div
         className="s-comparison-scroll"

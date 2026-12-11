@@ -65,12 +65,18 @@ export default function SchoolNavbar() {
           <button
             type="button"
             className="s-reset-booth"
+            aria-label="Reset Booth Demo"
             onClick={handleResetBoothDemo}
           >
-            <RotateCcw size={15} /> Reset Booth Demo
+            <RotateCcw size={15} />
+            <span className="s-reset-full">Reset Booth Demo</span>
+            <span className="s-reset-short" aria-hidden="true">
+              Reset Demo
+            </span>
           </button>
           <Link className="s-portal" to="/">
-            Switch to College Portal <ArrowUpRight size={16} />
+            <span className="s-portal-prefix">Switch to </span>College Portal{" "}
+            <ArrowUpRight size={16} />
           </Link>
           <button
             className="s-menu"
@@ -90,16 +96,19 @@ export default function SchoolNavbar() {
         className={`s-nav ${open ? "open" : ""}`}
         aria-label="School navigation"
       >
-        {tierConfig[getGradeTier(session.grade)].tabs.map((tab) => (
-          <NavLink
-            key={tab.path}
-            end
-            to={`/school/${tab.path}`}
-            onClick={() => setOpen(false)}
-          >
-            {tab.label}
-          </NavLink>
-        ))}
+        {tierConfig[getGradeTier(session.grade)].tabs
+          .filter((tab) => tab.path !== "parallel")
+          .map((tab) => (
+            <NavLink
+              key={tab.path}
+              aria-label={tab.label}
+              end
+              to={`/school/${tab.path}`}
+              onClick={() => setOpen(false)}
+            >
+              {tab.label}
+            </NavLink>
+          ))}
         <span className="s-nav-status">
           <i /> EXHIBITION EDITION / NO LOGIN
         </span>

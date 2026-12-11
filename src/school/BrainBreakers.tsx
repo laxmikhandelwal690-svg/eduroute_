@@ -13,7 +13,7 @@ export default function BrainBreakers({
   const puzzles = gradePuzzles[grade];
   const [feedback, setFeedback] = useState<Record<number, string>>({});
   return (
-    <section>
+    <section className="s-brain-breakers">
       <span className="s-chip">
         Class {session.grade} · Level {gradeDecks[grade].level} —{" "}
         {gradeDecks[grade].focus}
@@ -25,7 +25,8 @@ export default function BrainBreakers({
             ? "A quick win for your curious brain."
             : "Think. Try. Try differently."
         }
-        text="Bite-sized challenges. No timer pressure, no lost points—just another way to think."
+        text="Bite-sized challenges. No timer pressure. No lost points."
+        help="Bite-sized challenges. No timer pressure, no lost points—just another way to think."
       />
       <div className={compact ? "s-three" : "s-stack"}>
         {puzzles.map((puzzle, id) => {
@@ -118,7 +119,7 @@ export function SkillBadges() {
       <SectionHeading
         eyebrow="YOUR SKILL BADGES"
         title="Celebrate the effort. Keep the curiosity."
-        text="Badges reflect your real activity in this demo—not your marks or a ranking."
+        text="Celebrate your effort, not marks or rankings."
       />
       <div className="s-zone-grid">
         {badges.map((badge) => (

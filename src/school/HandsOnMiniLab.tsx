@@ -1,3 +1,4 @@
+import { ActivityPurpose } from "./SchoolGuidance";
 import EnergySaverLab from "./EnergySaverLab";
 import { gradeDecks, discoveryGrade } from "./gradeContent";
 import { useEffect, useRef, useState } from "react";
@@ -58,6 +59,11 @@ export default function HandsOnMiniLab() {
       className="s-card s-mini-lab"
       aria-label="30-second hands-on mini-lab"
     >
+      <ActivityPurpose
+        title="Build rules. Test your idea."
+        action="Try the controls"
+        selector=".s-mini-lab input"
+      />
       <div className="s-between">
         <span className="s-eyebrow">
           <FlaskConical size={16} /> 30-SECOND HANDS-ON MINI-LAB
@@ -72,11 +78,14 @@ export default function HandsOnMiniLab() {
       {junior ? (
         <>
           <h3>Build a Smart Flood Sensor.</h3>
-          <p>
-            {session.grade === 6
-              ? "Your garden pond is filling in the rain. Build three simple rules: move extra water away, stop when it is low, and ask a grown-up if the sensor breaks."
-              : "Your school tank fills during the day. Follow two linked effects: rising water starts the pump; falling water stops it. A broken sensor must stop the pump and alert the team."}
-          </p>
+          <details className="s-context-help">
+            <summary>Your mission · build, then test</summary>{" "}
+            <p>
+              {session.grade === 6
+                ? "Your garden pond is filling in the rain. Build three simple rules: move extra water away, stop when it is low, and ask a grown-up if the sensor breaks."
+                : "Your school tank fills during the day. Follow two linked effects: rising water starts the pump; falling water stops it. A broken sensor must stop the pump and alert the team."}
+            </p>
+          </details>
           <div className="s-lab-builder">
             <div className="s-rule-stack">
               {(session.grade === 6

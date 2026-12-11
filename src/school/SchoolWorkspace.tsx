@@ -1,3 +1,4 @@
+import { YourNextStep, PagePurpose } from "./SchoolGuidance";
 import DiscoveryJourney from "./DiscoveryJourney";
 import ExperimentStudio from "./ExperimentStudio";
 import CareerReality from "./CareerReality";
@@ -31,7 +32,7 @@ function GradeDashboard() {
         <SectionHeading
           eyebrow={`CLASS ${session.grade} / ${tierConfig[tier].title}`}
           title="Choose a direction. Not a label."
-          text="Your interests, subjects, and real careers—in one focused workspace for your next stream decision."
+          text="Explore your strengths. Compare paths without pressure."
         />
         <HandsOnMiniLab />
         <div className="s-two s-align-start">
@@ -57,13 +58,13 @@ function GradeDashboard() {
       <SectionHeading
         eyebrow={`CLASS ${session.grade} / ${tierConfig[tier].title}`}
         title="Explore your spark. One small challenge at a time."
-        text="Make five real-world choices, watch your talents grow, and give your brain a playful challenge."
+        text="Try a challenge. Discover what sparks your curiosity."
       />
-      <div className="s-workspace-section">
+      <div className="s-dashboard-primary">
         <HandsOnMiniLab />
+        <ScenarioQuiz />
       </div>
       <div className="s-lab-grid">
-        <ScenarioQuiz />
         <TalentRadar
           scores={scores}
           count={session.answers.length}
@@ -143,6 +144,11 @@ export default function SchoolWorkspace() {
       className="s-grade-workspace"
       data-grade-tier={getGradeTier(session.grade)}
     >
+      {requested === "dashboard" ? (
+        <YourNextStep />
+      ) : (
+        <PagePurpose page={requested} />
+      )}
       {pages[requested]}
       {requested === "dashboard" && (
         <>
