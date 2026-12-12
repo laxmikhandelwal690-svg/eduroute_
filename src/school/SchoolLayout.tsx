@@ -24,6 +24,7 @@ import "./school-stationery.css";
 import "./school-topics.css";
 import "./school-junior-soft.css";
 import "./school-storyboard.css";
+import "./school-junior-playful.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();

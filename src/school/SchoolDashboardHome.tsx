@@ -373,8 +373,10 @@ export default function SchoolDashboardHome() {
         ))}
       </div>
       <div className="s-home-bottom-links">
-        <Link to="/school/portfolio">
-          {say("Open Project Portfolio", "Project Portfolio kholo")}{" "}
+        <Link to={junior ? "/school/badges" : "/school/portfolio"}>
+          {junior
+            ? say("Open Skill Passport", "Skill Passport kholo")
+            : say("Open Project Portfolio", "Project Portfolio kholo")}{" "}
           <ArrowUpRight size={14} />
         </Link>
         {session.grade <= 10 ? (

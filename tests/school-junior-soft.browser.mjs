@@ -31,6 +31,17 @@ for (const grade of [6, 7, 8]) {
     )
     .waitFor();
   if (await page.locator(".s-world-canvas canvas").count()) {
+    const expected = {
+      6: "console rocket book",
+      7: "drone book rocket",
+      8: "vr atom drone",
+    };
+    assert.equal(
+      await page
+        .locator(".s-world-canvas [data-toys]")
+        .getAttribute("data-toys"),
+      expected[grade],
+    );
     await page
       .locator(".s-world-canvas canvas")
       .dispatchEvent("webglcontextlost");
