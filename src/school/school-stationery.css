@@ -1,0 +1,697 @@
+@font-face {
+  font-family: Gabarito;
+  src: url("./assets/fonts/Gabarito.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Kalam;
+  src: url("./assets/fonts/Kalam-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+/* Footing × Skillora-inspired field journal. Original styling, junior-only. */
+.school-app.school-junior[data-grade] {
+  --s-bg: #faf7f0;
+  --s-panel: #fffdf9;
+  --s-panel2: #fff6d8;
+  --s-text: #172033;
+  --s-muted: #545a67;
+  --s-line: #172033;
+  --s-accent: #355d4e;
+  --s-dock-accent: #233f36;
+  --s-dock-soft: #fef0a0;
+  background-color: #faf7f0;
+  background-image: radial-gradient(#9b927c26 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+  color: #172033;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.school-app.school-junior :is(h1, h2, h3) {
+  font-family: Gabarito, Inter, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 750;
+  color: #172033;
+  letter-spacing: -0.035em;
+}
+.school-app.school-junior .s-header {
+  background: #fffdf9f5;
+  border: 2px solid #172033;
+  border-radius: 25px;
+  box-shadow: 6px 6px 0 #172033;
+  backdrop-filter: blur(16px);
+}
+.school-app.school-junior .s-brand-icon {
+  border: 1.5px solid #172033;
+  background: #ecfdf5;
+  color: #172033;
+  box-shadow: 2px 2px 0 #172033;
+  transform: rotate(-5deg);
+}
+.school-app.school-junior .s-brand {
+  color: #172033;
+}
+.school-app.school-junior .s-brand > div > span {
+  color: #426f59;
+}
+.school-app.school-junior .s-grade {
+  background: #fef9c3;
+  border: 2px solid #172033;
+  border-radius: 13px;
+  box-shadow: 3px 3px 0 #172033;
+  color: #172033;
+}
+.school-app.school-junior .s-grade select {
+  color: #172033;
+  font-family: Gabarito, system-ui, sans-serif;
+  font-size: 17px;
+}
+.school-app.school-junior .s-nav > a {
+  color: #4b505e;
+  font-size: 11px;
+  padding: 14px 12px;
+}
+.school-app.school-junior .s-nav > a.active {
+  color: #172033;
+  font-weight: 750;
+}
+.school-app.school-junior .s-sidebar-active-pill {
+  background: #fef08a;
+  border: 1.5px solid #172033;
+  border-radius: 11px 14px 10px 12px;
+  box-shadow: 2px 2px 0 #172033;
+}
+.school-app.school-junior .s-sidebar-link-label {
+  position: relative;
+  z-index: 1;
+}
+.school-app.school-junior .s-nav-status {
+  border-top: 1px dashed #9d9c94;
+  color: #676a70;
+}
+.school-app.school-junior .s-reset-booth {
+  border: 1.5px solid #172033;
+  border-radius: 10px;
+  background: white;
+  color: #172033;
+  box-shadow: 2px 2px 0 #172033;
+}
+.school-app.school-junior .s-portal {
+  color: #172033;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.school-app.school-junior .s-desk-language {
+  display: flex;
+  gap: 4px;
+  border: 1.5px solid #172033;
+  border-radius: 10px;
+  padding: 3px;
+  background: white;
+}
+.school-app.school-junior .s-desk-language button {
+  flex: 1;
+  font-size: 9px;
+  padding: 6px 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #454b56;
+  line-height: 1.4;
+}
+.school-app.school-junior .s-desk-language button[aria-pressed="true"] {
+  background: #fde5eb;
+  color: #172033;
+  font-weight: 700;
+}
+.school-app.school-junior .s-home-heading h1 {
+  font-size: clamp(25px, 2.5vw, 37px);
+  line-height: 1.14;
+  max-width: 750px;
+}
+.school-app.school-junior .s-marker {
+  display: inline-block;
+  background: #fce37dbf;
+  color: inherit;
+  padding: 0 0.12em;
+  border-radius: 5px 8px 4px 7px;
+  transform: rotate(-1.4deg);
+  box-decoration-break: clone;
+}
+.school-app.school-junior .s-marker-mint {
+  background: #a5e6c5c7;
+  transform: rotate(1deg);
+}
+.school-app.school-junior .s-home-class-label {
+  background: #fff1f2;
+  border: 1.5px solid #172033;
+  border-radius: 11px;
+  box-shadow: 2px 2px 0 #172033;
+  color: #172033;
+  font-family: Kalam, "Comic Sans MS", cursive;
+  font-size: 12px;
+  transform: rotate(3deg);
+}
+.school-app.school-junior .s-companion-hero {
+  border: 2px solid #172033;
+  border-radius: 22px;
+  background: #fffdf9;
+  box-shadow: 5px 5px 0 #172033;
+  min-height: 280px;
+  overflow: visible;
+}
+.school-app.school-junior .s-home-hero-copy {
+  padding: 30px;
+  overflow: hidden;
+  border-radius: 20px 0 0 20px;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    #c7c3a833 28px,
+    #c7c3a833 29px
+  );
+}
+.school-app.school-junior .s-home-hero-copy h2 {
+  font-size: clamp(25px, 2.5vw, 37px);
+  line-height: 1.16;
+  color: #172033;
+}
+.school-app.school-junior .s-home-live-label {
+  color: #475f51;
+  font-size: 8px;
+}
+.school-app.school-junior .s-home-hero-copy p {
+  color: #545a67;
+}
+.school-app.school-junior .s-home-world {
+  overflow: hidden;
+  min-height: 280px;
+  border-left: 1.5px dashed #a9ab9d;
+  background: radial-gradient(ellipse at 70% 75%, #e2f0dfb0, transparent 65%);
+  border-radius: 0 20px 20px 0;
+}
+.school-app.school-junior .s-home-world .s-world-canvas {
+  top: 50px;
+  height: calc(100% - 40px);
+}
+.school-app.school-junior .s-desk-pink-slip {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  width: 180px;
+  z-index: 2;
+  background: #ffe1e8;
+  color: #4a3240;
+  border: 1.5px solid #172033;
+  padding: 15px 14px 10px;
+  box-shadow: 3px 3px 0 #172033;
+  font:
+    14px/1.25 Kalam,
+    "Comic Sans MS",
+    cursive;
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+.school-app.school-junior .s-desk-pink-slip::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 40%;
+  width: 48px;
+  height: 16px;
+  background: #fff9d6b3;
+  border: 1px solid #b6ab7b4d;
+  transform: rotate(-8deg);
+}
+.school-app.school-junior .s-desk-pink-slip > span {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.school-app.school-junior .s-home-hero-progress .s-progress-ring {
+  background: #fff9cf;
+  border: 1px solid #172033;
+  border-radius: 50%;
+}
+.school-app.school-junior .s-home-hero-progress b {
+  color: #293c33;
+}
+.school-app.school-junior .s-home-hero-progress small {
+  font-family: Kalam, "Comic Sans MS", cursive;
+  color: #616451;
+  font-size: 11px;
+}
+.school-app.school-junior .s-home-stat {
+  border: 2px solid #172033;
+  border-radius: 15px;
+  box-shadow: 3px 3px 0 #172033;
+  background: #fff;
+  gap: 10px;
+}
+.school-app.school-junior .s-home-stat:nth-child(2) {
+  background: #fff1f2;
+}
+.school-app.school-junior .s-home-stat:nth-child(3) {
+  background: #fef9c3;
+}
+.school-app.school-junior .s-home-stat strong {
+  font-family: Gabarito, system-ui, sans-serif;
+  color: #172033;
+  font-size: 23px;
+}
+.school-app.school-junior .s-home-stat-icon {
+  border: 1.5px solid #172033;
+  background: #ecfdf5;
+  color: #172033;
+  border-radius: 10px;
+}
+.school-app.school-junior .s-home-stat :is(small, .s-home-stat-note) {
+  color: #575b65;
+}
+.school-app.school-junior .s-home-section-title {
+  margin-top: 32px;
+}
+.school-app.school-junior .s-home-section-title h2 {
+  font-size: 25px;
+}
+.school-app.school-junior .s-home-section-title > span {
+  font-family: Kalam, "Comic Sans MS", cursive;
+  color: #63614f;
+  font-size: 12px;
+  transform: rotate(-3deg);
+}
+.school-app.school-junior .s-feature-portals {
+  gap: 18px;
+  padding: 3px 5px 7px 0;
+  align-items: stretch;
+}
+.school-app.school-junior .s-junior-portal-slot {
+  perspective: 1000px;
+  min-width: 0;
+  display: flex;
+}
+.school-app.school-junior .s-junior-card-tilt {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  transform: rotateX(var(--desk-tilt-x, 0deg)) rotateY(var(--desk-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+}
+.school-app.school-junior .s-feature-portal {
+  border: 2px solid #172033;
+  border-radius: 19px;
+  background: #ecfdf5;
+  box-shadow: 4px 4px 0 #172033;
+  padding: 22px 16px 16px;
+  flex: 1;
+  overflow: visible;
+  --portal-color: #244b3b;
+  --portal-soft: #bce8d2;
+}
+.school-app.school-junior .s-portal-tone-1 {
+  background: #fff1f2;
+  --portal-color: #70374c;
+  --portal-soft: #ffd3df;
+}
+.school-app.school-junior .s-portal-tone-2 {
+  background: #fef9c3;
+  --portal-color: #645218;
+  --portal-soft: #f5e494;
+}
+.school-app.school-junior .s-portal-tone-3 {
+  background: #eaf0ff;
+  --portal-color: #354675;
+  --portal-soft: #cddafd;
+}
+.school-app.school-junior .s-feature-portal::before {
+  display: none;
+}
+.school-app.school-junior .s-feature-portal-number {
+  color: #172033;
+  opacity: 0.6;
+  font-family: Kalam, cursive;
+  font-size: 12px;
+}
+.school-app.school-junior .s-portal-squircle {
+  border: 2px solid #172033;
+  border-radius: 17px;
+  background: white;
+  box-shadow: 3px 3px 0 #172033;
+  color: #172033;
+  width: 59px;
+  height: 59px;
+  margin-bottom: 18px;
+  transform: rotate(-5deg);
+}
+.school-app.school-junior .s-desk-margin-tag {
+  font-family: Kalam, "Comic Sans MS", cursive;
+  font-size: 13px;
+  color: var(--portal-color);
+  transform: rotate(-3deg);
+  display: block;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.school-app.school-junior .s-feature-portal h3 {
+  font-size: 21px;
+  line-height: 1.05;
+  color: #172033;
+}
+.school-app.school-junior .s-feature-portal p {
+  color: #4f5360;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.school-app.school-junior .s-portal-explore {
+  border: 1.5px solid #172033;
+  border-radius: 99px;
+  background: white;
+  color: #172033;
+  box-shadow: 2px 2px 0 #172033;
+  font-weight: 750;
+  font-size: 11px;
+  padding: 10px 13px;
+}
+.school-app.school-junior .s-home-bottom-links a {
+  color: #5c615a;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+/* The same paper craft follows every existing junior activity, without changing controls. */
+.school-app.school-junior :is(.s-card, .s-creation-glass) {
+  border: 2px solid #172033;
+  border-radius: 19px;
+  background: #fffdf9;
+  box-shadow: 4px 4px 0 #172033;
+}
+.school-app.school-junior :is(.s-page-purpose, .s-section-heading) {
+  border-color: #c4beac;
+}
+.school-app.school-junior :is(.s-page-purpose h1, .s-creation-header h2) {
+  text-decoration: underline;
+  text-decoration-color: #f5dc79;
+  text-decoration-thickness: 0.24em;
+  text-underline-offset: -0.1em;
+  text-decoration-skip-ink: none;
+}
+.school-app.school-junior .s-creation-lab {
+  border: 2px solid #172033;
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 #172033;
+  background-color: #f2f7ec;
+}
+.school-app.school-junior .s-creation-header h2 {
+  color: #172033;
+}
+.school-app.school-junior .s-creation-chapter {
+  background: #fef9c3;
+  border: 1.5px solid #172033;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 #172033;
+  transform: rotate(-0.6deg);
+}
+.school-app.school-junior .s-creation-chapter small {
+  opacity: 1;
+  color: #595743;
+}
+.school-app.school-junior .s-creation-companion {
+  background: #fff1f2;
+  transform-origin: center;
+}
+.school-app.school-junior .s-creation-companion p {
+  font-family: Kalam, "Comic Sans MS", cursive;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #55414b;
+}
+.school-app.school-junior .s-creation-steps li {
+  border: 1.5px solid #172033;
+  background: #fffdf9;
+  color: #4b505c;
+  border-radius: 9px;
+}
+.school-app.school-junior .s-creation-steps li[aria-current="step"] {
+  background: #fef08a;
+  color: #172033;
+  box-shadow: 2px 2px 0 #172033;
+}
+.school-app.school-junior :is(.s-creation-rule, .s-creation-priority) {
+  border: 1.5px solid #172033;
+  background: #ecfdf5;
+  border-radius: 11px;
+}
+.school-app.school-junior .s-creation-priority {
+  background: #edf0ff;
+}
+.school-app.school-junior .s-creation-predictions button {
+  border: 1.5px solid #172033;
+  box-shadow: 2px 2px 0 #172033;
+  border-radius: 10px;
+  background: white;
+  color: #172033;
+}
+.school-app.school-junior .s-creation-predictions button[aria-pressed="true"] {
+  background: #fef08a;
+  color: #172033;
+}
+.school-app.school-junior .s-creation-simulation {
+  border: 1.5px solid #172033;
+  background: #ecfdf5;
+}
+.school-app.school-junior .s-button {
+  border: 1.5px solid #172033;
+  border-radius: 99px;
+  box-shadow: 3px 3px 0 #172033;
+  background: #fef08a;
+  color: #172033;
+}
+.school-app.school-junior .s-button.secondary {
+  background: white;
+  color: #172033;
+  border: 1.5px solid #172033;
+  box-shadow: 2px 2px 0 #172033;
+}
+.school-app.school-junior :is(.s-flow-strip, .s-chip) {
+  border: 1px solid #aaa895;
+  background: #fffbe4;
+  color: #4b5050;
+}
+.school-app.school-junior .s-curiosity-grid > article {
+  background: #fffdf9;
+  border: 2px solid #172033;
+  box-shadow: 4px 4px 0 #172033;
+  overflow: hidden;
+}
+.school-app.school-junior .s-kid-zone-cover {
+  border: 1.5px solid #172033;
+  border-radius: 12px;
+  background: #ecfdf5;
+}
+.school-app.school-junior .s-kid-cover-1 {
+  background: #fff1f2;
+}
+.school-app.school-junior .s-kid-cover-2 {
+  background: #fef9c3;
+}
+.school-app.school-junior .s-kid-cover-3 {
+  background: #eaf0ff;
+}
+.school-app.school-junior .s-kid-cover-4 {
+  background: #f5e9fc;
+}
+.school-app.school-junior .s-kid-cover-5 {
+  background: #ffe9cd;
+}
+.school-app.school-junior .s-kid-cover-index {
+  font-family: Kalam, "Comic Sans MS", cursive;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #4e514d;
+}
+.school-app.school-junior :is(.s-language-toggle, .s-passport) {
+  background: #fef9c3;
+  border: 1.5px solid #172033;
+  box-shadow: 2px 2px 0 #172033;
+}
+.school-app.school-junior .s-language-toggle button[aria-pressed="true"] {
+  background: white;
+  color: #172033;
+}
+.school-app.school-junior .s-choices button {
+  border: 1.5px solid #172033;
+  box-shadow: 2px 2px 0 #172033;
+  background: white;
+  color: #172033;
+}
+.school-app.school-junior .s-choices button[aria-pressed="true"] {
+  background: #d7f3e4;
+  box-shadow: 3px 3px 0 #172033;
+}
+.school-app.school-junior .s-buddy-launch {
+  border: 2px solid #172033;
+  background: #fff1f2;
+  color: #172033;
+  border-radius: 17px;
+  box-shadow: 4px 4px 0 #172033;
+}
+.school-app.school-junior .s-buddy-launch small {
+  color: #62515b;
+}
+.school-app.school-junior .s-buddy-launch > svg {
+  color: #6e4654;
+}
+@media (max-width: 1200px) {
+  .school-app.school-junior .s-feature-portals {
+    gap: 20px;
+  }
+  .school-app.school-junior .s-feature-portal h3 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 800px) {
+  .school-app.school-junior .s-header {
+    box-shadow: 3px 3px 0 #172033;
+    border-radius: 17px;
+  }
+  .school-app.school-junior .s-desk-language {
+    display: none;
+  }
+  .school-app.school-junior .s-header:has(.s-nav.open) .s-desk-language {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 15px;
+    right: 15px;
+    z-index: 2;
+  }
+  .school-app.school-junior .s-nav.open {
+    padding-top: 55px;
+    border: 2px solid #172033;
+    border-top: 0;
+    box-shadow: 3px 4px 0 #172033;
+    background: #fffdf9;
+  }
+  .school-app.school-junior .s-home-heading h1 {
+    font-size: 27px;
+  }
+  .school-app.school-junior .s-companion-hero {
+    min-height: 240px;
+    box-shadow: 4px 4px 0 #172033;
+  }
+  .school-app.school-junior .s-home-hero-copy {
+    padding: 21px 16px;
+  }
+  .school-app.school-junior .s-home-hero-copy h2 {
+    font-size: 27px;
+  }
+  .school-app.school-junior .s-home-world {
+    min-height: 240px;
+  }
+  .school-app.school-junior .s-desk-pink-slip {
+    width: 135px;
+    right: 10px;
+    top: 10px;
+    padding: 11px 10px 8px;
+    font-size: 11px;
+  }
+  .school-app.school-junior .s-desk-pink-slip > span {
+    font-size: 9px;
+  }
+  .school-app.school-junior .s-home-world .s-world-canvas {
+    top: 70px;
+    height: calc(100% - 55px);
+  }
+  .school-app.school-junior .s-home-stat {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .school-app.school-junior .s-home-stat strong {
+    font-size: 20px;
+  }
+  .school-app.school-junior .s-home-section-title h2 {
+    font-size: 23px;
+  }
+  .school-app.school-junior .s-home-section-title > span {
+    font-size: 10px;
+  }
+  .school-app.school-junior .s-feature-portal {
+    padding: 19px 13px 14px;
+  }
+  .school-app.school-junior .s-feature-portal h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 420px) {
+  .school-app.school-junior .s-grade select {
+    font-size: 12px;
+  }
+  .school-app.school-junior .s-home-hero-copy h2 {
+    font-size: 24px;
+  }
+  .school-app.school-junior .s-desk-pink-slip {
+    width: 115px;
+    right: 6px;
+    font-size: 10px;
+  }
+  .school-app.school-junior .s-home-heading h1 {
+    font-size: 25px;
+  }
+  .school-app.school-junior .s-desk-margin-tag {
+    font-size: 11px;
+  }
+  .school-app.school-junior .s-portal-squircle {
+    width: 51px;
+    height: 51px;
+  }
+  .school-app.school-junior .s-feature-portals {
+    gap: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-app.school-junior .s-junior-card-tilt {
+    transform: none;
+    transition: none;
+  }
+  .school-app.school-junior .s-junior-portal-slot {
+    transform: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .school-app.school-junior .s-marker {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .school-app.school-junior .s-sidebar-active-pill {
+    border: 2px solid Highlight;
+  }
+  .school-app.school-junior .s-desk-pink-slip {
+    border: 2px solid CanvasText;
+  }
+}
+@media print {
+  .school-app.school-junior[data-grade] {
+    background: white;
+  }
+  .school-app.school-junior
+    :is(
+      .s-card,
+      .s-creation-glass,
+      .s-feature-portal,
+      .s-companion-hero,
+      .s-home-stat
+    ) {
+    box-shadow: none;
+    background: white;
+  }
+  .school-app.school-junior .s-desk-pink-slip {
+    display: none;
+  }
+  .school-app.school-junior .s-junior-card-tilt {
+    transform: none;
+  }
+}
