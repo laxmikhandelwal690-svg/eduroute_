@@ -1,5 +1,6 @@
 import StudioWelcome from "./StudioVisuals";
 import { KidsWelcome } from "./KidsVisuals";
+import ConceptCreationLab from "./ConceptCreationLab";
 import { YourNextStep, PagePurpose } from "./SchoolGuidance";
 import DiscoveryJourney from "./DiscoveryJourney";
 import ExperimentStudio from "./ExperimentStudio";
@@ -57,6 +58,7 @@ function GradeDashboard() {
     );
   return (
     <>
+      <ConceptCreationLab key={session.grade} />
       <KidsWelcome />
       <div className="s-discovery-workbench">
         <div className="s-dashboard-primary s-live-stage">
