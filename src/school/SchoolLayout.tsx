@@ -1,5 +1,11 @@
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
-import { Link, Outlet, useLocation, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useOutlet,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
 import { Bot, ShieldCheck } from "lucide-react";
 import { SchoolProvider, useSchool } from "./SchoolState";
 import { getGradeTier, tierConfig } from "./gradeTiers";
@@ -12,10 +18,13 @@ import "./school-workbench.css";
 import "./school-kids.css";
 import "./school-studio.css";
 import "./school-creation.css";
+import "./school-dock.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();
   const location = useLocation();
+  const outlet = useOutlet();
+  const reduceMotion = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const gradeParam = params.get("class");
   useEffect(() => {
@@ -40,6 +49,7 @@ function SchoolShell() {
   }, [location.pathname]);
   return (
     <div
+      data-grade={session.grade}
       data-stream={session.stream}
       className={`school-app school-${getGradeTier(session.grade)} ${session.grade >= 11 ? "school-focus" : "school-play"}`}
     >
@@ -61,7 +71,19 @@ function SchoolShell() {
             reset on refresh.
           </p>
         )}
-        {!gradeParam && <Outlet />}
+        {!gradeParam && (
+          <AnimatePresence key={session.grade} mode="wait" initial={false}>
+            <motion.div
+              key={location.pathname}
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+              transition={{ duration: reduceMotion ? 0 : 0.18 }}
+            >
+              {outlet}
+            </motion.div>
+          </AnimatePresence>
+        )}
       </main>
       <footer className="s-footer">
         <Link to="/school" className="s-brand">

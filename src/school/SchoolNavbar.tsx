@@ -1,3 +1,16 @@
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  House,
+  FlaskConical,
+  Compass,
+  Award,
+  Gamepad2,
+  BookOpen,
+  ChartNoAxesCombined,
+  GraduationCap,
+  NotebookPen,
+  FolderHeart,
+} from "lucide-react";
 import { activeProfile, ACTIVE_PROFILE } from "./journeyModel";
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
@@ -7,6 +20,34 @@ import { getGradeTier, tierConfig } from "./gradeTiers";
 export default function SchoolNavbar() {
   const { session, update, reset } = useSchool();
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
+  const tabs = [
+    { path: "dashboard", label: "Dashboard Home" },
+    { path: "lab", label: session.grade >= 11 ? "Exam Command" : "Skill Lab" },
+    ...tierConfig[getGradeTier(session.grade)].tabs
+      .filter((tab) => tab.path !== "dashboard" && tab.path !== "parallel")
+      .map((tab) => ({ ...tab })),
+    { path: "portfolio", label: "Project Portfolio" },
+  ];
+  if (session.grade <= 8) {
+    const zones = tabs.find((tab) => tab.path === "interests");
+    if (zones) zones.label = "Curiosity Zones";
+    const passport = tabs.find((tab) => tab.path === "badges");
+    if (passport) passport.label = "Skill Passport";
+  }
+  const icons: Record<string, typeof House> = {
+    dashboard: House,
+    lab: FlaskConical,
+    interests: Compass,
+    games: Gamepad2,
+    badges: Award,
+    report: ChartNoAxesCombined,
+    careers: Compass,
+    notebook: NotebookPen,
+    revision: BookOpen,
+    bridge: GraduationCap,
+    portfolio: FolderHeart,
+  };
   const [open, setOpen] = useState(false);
   const handleResetBoothDemo = () => {
     if (
@@ -44,7 +85,11 @@ export default function SchoolNavbar() {
           </div>
         </Link>
         <div className="s-header-actions">
-          <label className="s-grade">
+          <motion.label
+            className="s-grade"
+            whileHover={reduceMotion ? {} : { scale: 1.02 }}
+            whileTap={reduceMotion ? {} : { scale: 0.98 }}
+          >
             GRADE
             <select
               aria-label="Switch school grade"
@@ -61,7 +106,7 @@ export default function SchoolNavbar() {
                 </option>
               ))}
             </select>
-          </label>
+          </motion.label>
           <button
             type="button"
             className="s-reset-booth"
@@ -96,9 +141,9 @@ export default function SchoolNavbar() {
         className={`s-nav ${open ? "open" : ""}`}
         aria-label="School navigation"
       >
-        {tierConfig[getGradeTier(session.grade)].tabs
-          .filter((tab) => tab.path !== "parallel")
-          .map((tab) => (
+        {tabs.map((tab) => {
+          const Icon = icons[tab.path] || Compass;
+          return (
             <NavLink
               key={tab.path}
               aria-label={tab.label}
@@ -106,9 +151,35 @@ export default function SchoolNavbar() {
               to={`/school/${tab.path}`}
               onClick={() => setOpen(false)}
             >
-              {tab.label}
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      className="s-sidebar-active-pill"
+                      layoutId="activeSidebarPill"
+                      transition={
+                        reduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 34 }
+                      }
+                    />
+                  )}
+                  <Icon size={18} aria-hidden="true" />
+                  <span className="s-sidebar-link-label">{tab.label}</span>
+                </>
+              )}
             </NavLink>
-          ))}
+          );
+        })}
+        <div className="s-dock-mobile-utilities">
+          <button onClick={handleResetBoothDemo}>
+            <RotateCcw size={14} />
+            Reset Booth Demo
+          </button>
+          <Link to="/" onClick={() => setOpen(false)}>
+            College Portal <ArrowUpRight size={14} />
+          </Link>
+        </div>
         <span className="s-nav-status">
           <i /> EXHIBITION EDITION / NO LOGIN
         </span>
