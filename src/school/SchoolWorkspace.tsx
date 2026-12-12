@@ -1,6 +1,12 @@
 import SchoolDashboardHome from "./SchoolDashboardHome";
 import StudioWelcome from "./StudioVisuals";
 import JuniorSkillLab from "./JuniorSkillLab";
+import NepAlignmentDrawer from "./NepAlignmentDrawer";
+import OpticsWaveStudio from "./OpticsWaveStudio";
+import SketchCurveAnalyzer from "./SketchCurveAnalyzer";
+import PhysicsLabInspector from "./PhysicsLabInspector";
+import CareerConstellation from "./CareerConstellation";
+import ParakhSkillPassport from "./ParakhSkillPassport";
 import { PagePurpose } from "./SchoolGuidance";
 import DiscoveryJourney from "./DiscoveryJourney";
 import ExperimentStudio from "./ExperimentStudio";
@@ -39,12 +45,23 @@ export default function SchoolWorkspace() {
     dashboard: <SchoolDashboardHome />,
     lab:
       session.grade <= 8 ? (
-        <JuniorSkillLab key={session.grade} />
+        <>
+          <NepAlignmentDrawer grade={session.grade} language={session.language === "hinglish" ? "hi" : "en"} />
+          <JuniorSkillLab key={session.grade} />
+        </>
       ) : session.grade >= 11 ? (
-        <LaunchpadDashboard />
+        <>
+          <NepAlignmentDrawer grade={session.grade} language={session.language === "hinglish" ? "hi" : "en"} />
+          <LaunchpadDashboard />
+          <PhysicsLabInspector />
+          <SketchCurveAnalyzer />
+        </>
       ) : (
         <>
+          <NepAlignmentDrawer grade={session.grade} language={session.language === "hinglish" ? "hi" : "en"} />
           <StudioWelcome />
+          <OpticsWaveStudio />
+          <SketchCurveAnalyzer />
           <div className="s-live-stage">
             <HandsOnMiniLab />
           </div>
@@ -62,6 +79,7 @@ export default function SchoolWorkspace() {
       <>
         <DiscoveryJourney />
         {session.grade <= 10 && <SkillPassport />}
+        <ParakhSkillPassport />
         {session.grade <= 10 ? (
           <>
             <ExperimentStudio />
@@ -119,6 +137,7 @@ export default function SchoolWorkspace() {
           title="More than one path forward."
         />
         <ParallelCareers />
+        <CareerConstellation />
       </>
     ),
     revision: <RevisionVault />,
