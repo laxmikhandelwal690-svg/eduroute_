@@ -1,0 +1,637 @@
+/* Calm teacher's desk × soft modern bento. Junior-only; no activity state here. */
+.school-app.school-junior[data-grade] {
+  --s-bg: #faf8f5;
+  --s-panel: #fff;
+  --s-panel2: #e6f6ef;
+  --s-line: #e7e4de;
+  --s-text: #283c38;
+  --s-muted: #65726d;
+  --s-accent: #34765f;
+  --s-dock-accent: #34765f;
+  --s-dock-soft: #e6f6ef;
+  background-color: #faf8f5;
+  background-image: radial-gradient(#b7b1a21c 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+}
+.school-app.school-junior :is(h1, h2, h3) {
+  color: #293d38;
+}
+.school-app.school-junior .s-header {
+  border: 1px solid #ffffffd9;
+  border-radius: 24px;
+  background: #fffefaed;
+  box-shadow:
+    0 2px 5px #4b554508,
+    0 18px 44px -20px #4b554526;
+  backdrop-filter: blur(22px);
+}
+.school-app.school-junior .s-brand-icon {
+  border: 0;
+  background: #e6f6ef;
+  color: #34765f;
+  box-shadow: none;
+  transform: none;
+}
+.school-app.school-junior .s-brand {
+  color: #293d38;
+}
+.school-app.school-junior .s-grade {
+  background: linear-gradient(145deg, #fff, #e6f6ef);
+  border: 1px solid #dcece3;
+  box-shadow:
+    inset 0 1px 0 white,
+    0 5px 12px #4b554507;
+  border-radius: 14px;
+  color: #34765f;
+}
+.school-app.school-junior .s-grade select {
+  color: #34765f;
+}
+.school-app.school-junior .s-sidebar-active-pill {
+  background: #e6f6ef;
+  border: 1px solid #dceee3;
+  border-radius: 13px;
+  box-shadow:
+    inset 0 1px 0 white,
+    0 3px 8px #40745e06;
+}
+.school-app.school-junior .s-nav > a.active {
+  color: #34765f;
+}
+.school-app.school-junior .s-nav > a {
+  color: #69746f;
+  padding: 13px 12px;
+}
+.school-app.school-junior :is(.s-reset-booth, .s-desk-language) {
+  border: 1px solid #e3e9e2;
+  box-shadow: none;
+  background: #fff;
+  border-radius: 11px;
+  color: #64726b;
+}
+.school-app.school-junior .s-desk-language button[aria-pressed="true"] {
+  background: #e6f6ef;
+  color: #34765f;
+}
+.school-app.school-junior .s-portal {
+  color: #65746a;
+  text-decoration: none;
+}
+.school-app.school-junior .s-nav-status {
+  border-color: #e8e7de;
+  color: #8a9186;
+}
+.school-app.school-junior .s-effects-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f7f8f1;
+  color: #69756b;
+  border: 1px solid #e4e8de;
+  padding: 9px 11px;
+  border-radius: 11px;
+  font-size: 10px;
+}
+.school-app.school-junior .s-effects-switch > i {
+  font-style: normal;
+  margin-left: auto;
+  border-radius: 99px;
+  background: #e1e7dd;
+  padding: 2px 9px;
+  color: #6a7468;
+  font-size: 9px;
+}
+.school-app.school-junior .s-effects-switch[aria-checked="true"] > i {
+  background: #d8eee1;
+  color: #34765f;
+}
+.school-app.school-junior
+  :is(
+    .s-card,
+    .s-creation-glass,
+    .s-feature-portal,
+    .s-home-stat,
+    .s-topic-prompt,
+    .s-topic-chapters,
+    .s-topic-lesson
+  ) {
+  border: 1px solid #e8e6df;
+  border-radius: 18px;
+  box-shadow:
+    0 2px 4px #4e554506,
+    0 12px 24px -16px #4e554524;
+  background: #fff;
+}
+.school-app.school-junior .s-companion-hero {
+  border: 1px solid #e5ebe2;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 white,
+    0 4px 8px #4e554505,
+    0 20px 36px -24px #4e55452b;
+  background: #fffefa;
+  min-height: 270px;
+  overflow: hidden;
+}
+.school-app.school-junior .s-home-hero-copy {
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 29px,
+    #d9dbc532 30px,
+    #d9dbc532 31px
+  );
+  border-radius: 24px 0 0 24px;
+  padding: 30px;
+}
+.school-app.school-junior .s-home-hero-copy h2 {
+  color: #293d38;
+  font-size: clamp(25px, 2.5vw, 36px);
+}
+.school-app.school-junior .s-home-world {
+  border-left: 0;
+  background: radial-gradient(ellipse at 70% 80%, #e6f6ef, transparent 80%);
+  border-radius: 0 24px 24px 0;
+}
+.school-app.school-junior .s-desk-pink-slip {
+  background: #fce7f3;
+  border: 1px solid #f4dcea;
+  box-shadow:
+    0 3px 5px #815d6e08,
+    0 10px 20px -10px #815d6e25;
+  border-radius: 4px 4px 12px 4px;
+  color: #815b6b;
+  right: 16px;
+  top: 16px;
+  transform: rotate(3deg);
+  width: 160px;
+  font-size: 13px;
+}
+.school-app.school-junior .s-desk-pink-slip::before {
+  background: #fff2cdad;
+  border-color: #e7dab566;
+}
+.school-app.school-junior .s-home-world .s-world-canvas {
+  top: 54px;
+  height: calc(100% - 64px);
+}
+.school-app.school-junior .s-home-class-label {
+  background: #fef3c7;
+  border: 1px solid #f1e8c9;
+  box-shadow: 0 4px 10px #8a754008;
+  color: #847447;
+  transform: rotate(2deg);
+}
+.school-app.school-junior .s-marker {
+  background: #f9e7a3a6;
+  transform: rotate(-0.8deg);
+  border-radius: 6px;
+  color: #293d38;
+}
+.school-app.school-junior .s-marker-mint {
+  background: #d3eeddad;
+}
+.school-app.school-junior .s-home-hero-progress .s-progress-ring {
+  border: 0;
+  background: #eff7e9;
+  box-shadow: none;
+  color: #59856a;
+}
+.school-app.school-junior .s-home-stat:nth-child(2) {
+  background: #fce7f37d;
+}
+.school-app.school-junior .s-home-stat:nth-child(3) {
+  background: #fef3c78c;
+}
+.school-app.school-junior .s-home-stat strong {
+  color: #293d38;
+}
+.school-app.school-junior .s-home-stat-icon {
+  border: 0;
+  border-radius: 12px;
+  background: #e6f6ef;
+  color: #51806a;
+}
+.school-app.school-junior .s-feature-portal {
+  padding: 24px 18px 18px;
+  background: #e6f6ef;
+  --portal-soft: #cee9db;
+  --portal-color: #4c8065;
+  box-shadow:
+    inset 0 1px 0 #ffffffab,
+    0 3px 6px #4e554504,
+    0 18px 28px -21px #4e55452b;
+  border: 1px solid #deede3;
+  border-radius: 20px;
+}
+.school-app.school-junior .s-portal-tone-1 {
+  background: #fce7f3;
+  --portal-soft: #f3d0e4;
+  --portal-color: #a06a88;
+  border-color: #f0deea;
+}
+.school-app.school-junior .s-portal-tone-2 {
+  background: #fef3c7;
+  --portal-soft: #efdfaa;
+  --portal-color: #9d884d;
+  border-color: #f0e8c9;
+}
+.school-app.school-junior .s-portal-tone-3 {
+  background: #eaf0fc;
+  --portal-soft: #d4e0f3;
+  --portal-color: #738eb6;
+  border-color: #dfe7f3;
+}
+.school-app.school-junior .s-feature-portal h3 {
+  color: #34443e;
+  font-size: 22px;
+}
+.school-app.school-junior .s-feature-portal p {
+  color: #6b756c;
+}
+.school-app.school-junior .s-portal-squircle {
+  background: #ffffffbf;
+  border: 1px solid #ffffffcf;
+  box-shadow:
+    0 4px 7px #4e554505,
+    0 10px 17px -10px #4e554523;
+  border-radius: 18px;
+  color: var(--portal-color);
+  transform: rotate(-3deg);
+}
+.school-app.school-junior .s-portal-explore {
+  background: #ffffffc9;
+  border: 1px solid #ffffffd9;
+  color: var(--portal-color);
+  box-shadow: 0 3px 8px #4e554506;
+  font-size: 11px;
+}
+.school-app.school-junior .s-feature-portal-number {
+  color: var(--portal-color);
+}
+.school-app.school-junior .s-home-section-title h2 {
+  color: #34443e;
+}
+.school-app.school-junior :is(.s-button, .s-button.secondary) {
+  border: 1px solid #d3e5d9;
+  background: #dff0e6;
+  box-shadow: 0 3px 7px #3755420a;
+  border-radius: 13px;
+  color: #35694f;
+}
+.school-app.school-junior .s-button.secondary {
+  background: #fff;
+  border-color: #e3e9e0;
+  color: #65786a;
+}
+.school-app.school-junior .s-buddy-launch {
+  border: 1px solid #f0deea;
+  background: #fce7f3;
+  box-shadow: 0 10px 25px -12px #815d6e40;
+  border-radius: 18px;
+  color: #725565;
+}
+.school-app.school-junior .s-buddy-launch > svg {
+  color: #aa7995;
+}
+.school-app.school-junior .s-curiosity-grid > article {
+  background: white;
+  border: 1px solid #e8e6df;
+  box-shadow: 0 10px 25px -17px #4e554524;
+}
+.school-app.school-junior .s-kid-zone-cover {
+  border: 1px solid #e0ece2;
+  border-radius: 14px;
+  background: #e6f6ef;
+}
+.school-app.school-junior .s-kid-cover-1 {
+  background: #fce7f3;
+  border-color: #f0deea;
+}
+.school-app.school-junior .s-kid-cover-2 {
+  background: #fef3c7;
+  border-color: #f1e8cd;
+}
+.school-app.school-junior .s-kid-cover-icon {
+  border: 0;
+  box-shadow: 0 6px 15px #4e55450b;
+}
+.school-app.school-junior :is(.s-chip, .s-flow-strip) {
+  background: #f6f7ef;
+  border: 1px solid #e5e8d9;
+  color: #748064;
+}
+.school-app.school-junior .s-passport {
+  background: #fffbee;
+  border: 1px solid #ede8d8;
+  box-shadow: 0 10px 25px -18px #4e554524;
+}
+.school-app.school-junior .s-choices button {
+  background: white;
+  border: 1px solid #e2e8df;
+  box-shadow: 0 2px 4px #4e554504;
+  border-radius: 13px;
+  color: #465d4e;
+}
+.school-app.school-junior .s-choices button[aria-pressed="true"] {
+  background: #e6f6ef;
+  border-color: #a6cdb4;
+  box-shadow: 0 0 0 2px #d4ebdc66;
+}
+.school-app.school-junior .s-creation-lab {
+  border: 1px solid #dde9dd;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px -23px #3b665438;
+  background: #f0f8f1;
+}
+.school-app.school-junior .s-creation-chapter {
+  background: #fef3c7;
+  border: 1px solid #f0e5bf;
+  border-radius: 12px;
+  box-shadow: none;
+  transform: none;
+}
+.school-app.school-junior .s-creation-header h2 {
+  text-decoration: none;
+  color: #293d38;
+}
+.school-app.school-junior .s-page-purpose h1 {
+  text-decoration: none;
+}
+.school-app.school-junior .s-creation-companion {
+  background: #fce7f3a8;
+}
+.school-app.school-junior
+  :is(.s-creation-rule, .s-creation-priority, .s-creation-simulation) {
+  border: 1px solid #dce9df;
+  border-radius: 13px;
+  background: #edf7f0;
+}
+.school-app.school-junior .s-creation-priority {
+  background: #edf1fb;
+  border-color: #dfe6f1;
+}
+.school-app.school-junior .s-creation-predictions button {
+  background: white;
+  border: 1px solid #dce6dd;
+  box-shadow: 0 2px 5px #4e554507;
+  border-radius: 12px;
+  color: #4f705c;
+}
+.school-app.school-junior .s-creation-predictions button[aria-pressed="true"] {
+  background: #e6f6ef;
+  border-color: #9cc5ab;
+  color: #35694f;
+}
+.school-app.school-junior .s-creation-priority button {
+  border: 1px solid #d8e0ee;
+  box-shadow: none;
+  border-radius: 9px;
+}
+.school-app.school-junior .s-creation-steps {
+  gap: 7px;
+}
+.school-app.school-junior .s-creation-steps li {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+.school-app.school-junior .s-creation-steps button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ffffffb5;
+  border-radius: 12px;
+  padding: 12px 10px;
+  font-size: 11px;
+  text-align: left;
+  background: #ffffffa3;
+  color: #728475;
+  box-shadow: none;
+  line-height: 1.4;
+}
+.school-app.school-junior .s-creation-steps button[aria-current="step"] {
+  border-color: #c7e0cf;
+  color: #35694f;
+  font-weight: 700;
+}
+.school-app.school-junior .s-creation-steps button:disabled {
+  opacity: 0.47;
+  cursor: not-allowed;
+}
+.school-app.school-junior .s-mission-active-step {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 11px;
+  background: #e6f6ef;
+  box-shadow: 0 3px 10px #4b755010;
+}
+.school-app.school-junior .s-mission-step-hint {
+  grid-column: 1/-1;
+  font:
+    13px/1.4 Kalam,
+    cursive;
+  color: #5a7963;
+  margin: 0 3px;
+}
+.school-app.school-junior :is(.s-topic-prompt, .s-topic-quiz) {
+  background: #fff9e7;
+  border: 1px solid #ece5cd;
+  box-shadow: 0 12px 24px -20px #8a754029;
+}
+.school-app.school-junior
+  :is(
+    .s-topic-prompt input,
+    .s-topic-mic,
+    .s-topic-subjects button,
+    .s-topic-chapter-list button,
+    .s-topic-voice-toolbar button,
+    .s-topic-stage-labels button,
+    .s-topic-step-tabs button,
+    .s-topic-step-actions button,
+    .s-topic-quiz button
+  ) {
+  border: 1px solid #e0e6dc;
+  box-shadow: none;
+  border-radius: 11px;
+  color: #526c59;
+}
+.school-app.school-junior .s-topic-mic {
+  background: #fce7f3;
+}
+.school-app.school-junior .s-topic-subjects button[aria-pressed="true"] {
+  background: #e6f6ef;
+  border-color: #c0dbc7;
+  box-shadow: none;
+}
+.school-app.school-junior .s-topic-diagram {
+  border: 1px solid #dce8dc;
+  border-radius: 16px;
+  background-color: #f0f8ef;
+}
+.school-app.school-junior .s-topic-stage-labels button[aria-pressed="true"] {
+  background: #e6f6ef;
+  border-color: #b8d7c1;
+  box-shadow: none;
+}
+.school-app.school-junior .s-topic-simple {
+  border: 1px solid #eed4e2;
+  background: #fce7f3;
+  box-shadow: 0 5px 15px #815d6e09;
+  border-radius: 13px;
+  transform: none;
+}
+.school-app.school-junior .s-topic-step-tabs button[aria-pressed="true"] {
+  border-color: #eed4e2;
+  background: #fce7f3;
+}
+.school-app.school-junior .s-topic-simple button {
+  border: 1px solid #f0deea;
+}
+.school-app.school-junior .s-tutor-language-note {
+  font-size: 9px;
+  color: #788573;
+}
+.school-app.school-junior .s-living-world.is-static .s-world-fallback i {
+  animation: none;
+}
+@media (max-width: 800px) {
+  .school-app.school-junior .s-header {
+    border: 1px solid white;
+    box-shadow: 0 5px 20px #46594510;
+  }
+  .school-app.school-junior .s-nav.open {
+    border: 1px solid white;
+    border-top: 0;
+    box-shadow: 0 12px 24px #46594518;
+    background: #fffefafb;
+  }
+  .school-app.school-junior .s-header-actions > .s-effects-switch {
+    font-size: 0;
+    padding: 8px;
+    gap: 4px;
+    background: #e6f6ef;
+  }
+  .school-app.school-junior .s-effects-switch > i {
+    font-size: 8px;
+    padding: 2px 6px;
+  }
+  .school-app.school-junior .s-effects-switch > svg {
+    width: 13px;
+  }
+  .school-app.school-junior .s-home-hero-copy {
+    padding: 22px 16px;
+  }
+  .school-app.school-junior .s-home-hero-copy h2 {
+    font-size: 27px;
+  }
+  .school-app.school-junior .s-desk-pink-slip {
+    width: 132px;
+    font-size: 11px;
+    right: 10px;
+    top: 12px;
+  }
+  .school-app.school-junior .s-companion-hero {
+    min-height: 250px;
+  }
+  .school-app.school-junior .s-home-world .s-world-canvas {
+    top: 65px;
+    height: calc(100% - 70px);
+  }
+  .school-app.school-junior .s-creation-steps button {
+    font-size: 9px;
+    padding: 10px 6px;
+  }
+  .school-app.school-junior .s-desk-language {
+    border-color: #e3e9e2;
+  }
+  .school-app.school-junior .s-home-stat {
+    border-radius: 15px;
+  }
+}
+@media (max-width: 420px) {
+  .school-app.school-junior .s-home-hero-copy h2 {
+    font-size: 24px;
+  }
+  .school-app.school-junior .s-desk-pink-slip {
+    width: 106px;
+    font-size: 10px;
+  }
+  .school-app.school-junior .s-brand {
+    font-size: 11px;
+  }
+  .school-app.school-junior .s-brand-icon {
+    width: 27px;
+    height: 27px;
+  }
+  .school-app.school-junior .s-topbar {
+    gap: 5px;
+    padding: 10px;
+  }
+  .school-app.school-junior .s-header-actions {
+    gap: 5px;
+  }
+  .school-app.school-junior .s-grade {
+    padding: 6px;
+  }
+  .school-app.school-junior .s-grade select {
+    font-size: 11px;
+    max-width: 72px;
+  }
+  .school-app.school-junior .s-header-actions > .s-effects-switch > svg {
+    display: none;
+  }
+  .school-app.school-junior .s-feature-portal {
+    padding: 20px 13px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-app.school-junior .s-mission-active-step {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .school-app.school-junior
+    :is(
+      .s-header,
+      .s-card,
+      .s-creation-glass,
+      .s-feature-portal,
+      .s-topic-lesson
+    ) {
+    border: 1px solid CanvasText;
+  }
+  .school-app.school-junior .s-creation-steps button[aria-current="step"] {
+    outline: 2px solid Highlight;
+  }
+}
+@media print {
+  .school-app.school-junior
+    :is(.s-card, .s-creation-glass, .s-feature-portal, .s-topic-lesson) {
+    box-shadow: none;
+    background: white;
+  }
+  .school-app.school-junior .s-effects-switch {
+    display: none;
+  }
+}
+@media (min-width: 851px) {
+  .school-app.school-junior .s-creation-companion {
+    grid-row: 4;
+  }
+}
+@media (max-width: 800px) {
+  .school-app.school-junior .s-effects-switch > span {
+    font-size: 0;
+  }
+  .school-app.school-junior .s-effects-switch > span::before {
+    content: "3D";
+    font-size: 9px;
+    font-weight: 650;
+  }
+}

@@ -5,6 +5,7 @@ import { zones } from "./data";
 import { careerBlueprints } from "./careerBlueprints";
 import { useSchool } from "./SchoolState";
 import JuniorCareerExplorer from "./JuniorCareerExplorer";
+import CareerConstellation from "./CareerConstellation";
 import { SectionHeading } from "./SchoolUI";
 export default function CareerExplorer() {
   const { session, scores } = useSchool();
@@ -12,7 +13,7 @@ export default function CareerExplorer() {
   const [filter, setFilter] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   if (session.grade <= 8) return <JuniorCareerExplorer />;
-  if (session.grade >= 11) return null;
+  if (session.grade >= 11) return <CareerConstellation />;
   const names = Object.keys(careerBlueprints);
   function pin(name: string) {
     if (pinned.includes(name)) {
@@ -250,6 +251,7 @@ export default function CareerExplorer() {
         Scientist includes biotechnology pathways; Designer includes UI/UX
         pathways.
       </p>
+      <CareerConstellation />
     </>
   );
 }

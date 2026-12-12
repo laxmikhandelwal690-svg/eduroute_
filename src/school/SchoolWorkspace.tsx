@@ -1,6 +1,13 @@
+import SchoolDashboardHome from "./SchoolDashboardHome";
 import StudioWelcome from "./StudioVisuals";
-import { KidsWelcome } from "./KidsVisuals";
-import { YourNextStep, PagePurpose } from "./SchoolGuidance";
+import JuniorSkillLab from "./JuniorSkillLab";
+import NepAlignmentDrawer from "./NepAlignmentDrawer";
+import OpticsWaveStudio from "./OpticsWaveStudio";
+import SketchCurveAnalyzer from "./SketchCurveAnalyzer";
+import PhysicsLabInspector from "./PhysicsLabInspector";
+import CareerConstellation from "./CareerConstellation";
+import ParakhSkillPassport from "./ParakhSkillPassport";
+import { PagePurpose } from "./SchoolGuidance";
 import DiscoveryJourney from "./DiscoveryJourney";
 import ExperimentStudio from "./ExperimentStudio";
 import CareerReality from "./CareerReality";
@@ -24,74 +31,66 @@ import HandsOnMiniLab from "./HandsOnMiniLab";
 import SkillPassport from "./SkillPassport";
 import BrainBreakers, { SkillBadges } from "./BrainBreakers";
 
-function GradeDashboard() {
-  const { session, scores } = useSchool();
-  const tier = getGradeTier(session.grade);
-  if (tier === "senior") return <LaunchpadDashboard />;
-  if (tier === "decider")
-    return (
-      <>
-        <StudioWelcome />
-        <div className="s-discovery-workbench">
-          <div className="s-live-stage">
-            <HandsOnMiniLab />
-          </div>
-          <div className="s-two s-align-start s-telemetry-rail">
-            <TalentRadar
-              scores={scores}
-              count={session.answers.length}
-              starsCount={session.curiosityStars.length}
-            />
-            <StreamReport />
-          </div>
-        </div>
-        <details className="s-card s-radar-refresh">
-          <summary>
-            Discover or update my talent signals · 5 quick scenarios
-          </summary>
-          <ScenarioQuiz />
-        </details>
-        <SkillPassport />
-        <CareerExplorer />
-      </>
-    );
-  return (
-    <>
-      <KidsWelcome />
-      <div className="s-discovery-workbench">
-        <div className="s-dashboard-primary s-live-stage">
-          <HandsOnMiniLab />
-          <ScenarioQuiz />
-        </div>
-        <div className="s-dashboard-secondary s-telemetry-rail">
-          <TalentRadar
-            scores={scores}
-            count={session.answers.length}
-            starsCount={session.curiosityStars.length}
-          />
-          <SkillPassport />
-        </div>
-      </div>
-      <div className="s-workspace-section">
-        <Challenges visualOnly />
-      </div>
-      <BrainBreakers compact />
-    </>
-  );
-}
-
 /** A render-time guard: hidden-tier modules never mount, including on direct URLs. */
 export default function SchoolWorkspace() {
-  const { session } = useSchool();
+  const { session, scores } = useSchool();
   const { pathname, search } = useLocation();
   const requested = pathname.replace(/^\/school\/?/, "");
   // Preserve old bookmarks without letting an old link change the selected grade.
-  if (requested === "lab" || requested === "launchpad")
+  if (requested === "launchpad")
     return <Navigate to={`/school/dashboard${search}`} replace />;
   if (!canAccessSchoolPage(session.grade, requested))
     return <Navigate to="/school/dashboard" replace />;
   const pages: Record<string, ReactNode> = {
-    dashboard: <GradeDashboard />,
+    dashboard: <SchoolDashboardHome />,
+    lab:
+      session.grade <= 8 ? (
+        <>
+          <NepAlignmentDrawer grade={session.grade} language={session.language === "hinglish" ? "hi" : "en"} />
+          <JuniorSkillLab key={session.grade} />
+        </>
+      ) : session.grade >= 11 ? (
+        <>
+          <NepAlignmentDrawer grade={session.grade} language={session.language === "hinglish" ? "hi" : "en"} />
+          <LaunchpadDashboard />
+          <PhysicsLabInspector />
+          <SketchCurveAnalyzer />
+        </>
+      ) : (
+        <>
+          <NepAlignmentDrawer grade={session.grade} language={session.language === "hinglish" ? "hi" : "en"} />
+          <StudioWelcome />
+          <OpticsWaveStudio />
+          <SketchCurveAnalyzer />
+          <div className="s-live-stage">
+            <HandsOnMiniLab />
+          </div>
+        </>
+      ),
+    practice: (
+      <>
+        <HandsOnMiniLab />
+        <ScenarioQuiz />
+        <Challenges visualOnly />
+        <BrainBreakers compact />
+      </>
+    ),
+    portfolio: (
+      <>
+        <DiscoveryJourney />
+        {session.grade <= 10 && <SkillPassport />}
+        <ParakhSkillPassport />
+        {session.grade <= 10 ? (
+          <>
+            <ExperimentStudio />
+            {session.grade >= 9 && <CareerReality />}
+          </>
+        ) : (
+          <AdaptiveRevision />
+        )}
+        <SchoolTools />
+      </>
+    ),
     interests: <CareerExplorer />,
     careers: <CareerExplorer />,
     report: (
@@ -100,7 +99,14 @@ export default function SchoolWorkspace() {
           eyebrow="STREAM & CAREER DECIDER"
           title="Let your interests join the conversation."
         />
-        <StreamReport />
+        <div className="s-two s-align-start">
+          <TalentRadar
+            scores={scores}
+            count={session.answers.length}
+            starsCount={session.curiosityStars.length}
+          />
+          <StreamReport />
+        </div>
       </>
     ),
     games: (
@@ -131,6 +137,7 @@ export default function SchoolWorkspace() {
           title="More than one path forward."
         />
         <ParallelCareers />
+        <CareerConstellation />
       </>
     ),
     revision: <RevisionVault />,
@@ -142,21 +149,17 @@ export default function SchoolWorkspace() {
       className="s-grade-workspace"
       data-grade-tier={getGradeTier(session.grade)}
     >
-      {requested === "dashboard" ? (
-        <YourNextStep />
-      ) : (
-        <PagePurpose page={requested} />
-      )}
+      {requested !== "dashboard" &&
+        (requested === "lab" ||
+        requested === "practice" ||
+        requested === "portfolio" ? null : (
+          <PagePurpose page={requested} />
+        ))}
       {pages[requested]}
-      {requested === "dashboard" && (
-        <>
-          <DiscoveryJourney />
-          {session.grade <= 10 ? <ExperimentStudio /> : <AdaptiveRevision />}
-          {session.grade >= 9 && session.grade <= 10 && <CareerReality />}
-        </>
-      )}
       {requested === "revision" && <AdaptiveRevision />}
-      <SchoolTools />
+      {requested !== "dashboard" && requested !== "portfolio" && (
+        <SchoolTools />
+      )}
     </div>
   );
 }
