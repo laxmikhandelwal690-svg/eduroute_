@@ -126,10 +126,9 @@ export default function JuniorTopicExplorer() {
       );
     } else void explain(`${chapterName}: ${focus}`);
   }
-  function voiceLanguage(lang: "en" | "hi") {
+  useEffect(() => {
     tutor.stop();
-    update({ language: lang === "hi" ? "hinglish" : "en" });
-  }
+  }, [language]);
   return (
     <section
       className="s-topic-explorer"
@@ -269,20 +268,13 @@ export default function JuniorTopicExplorer() {
           <span className="s-topic-source">{source}</span>
           <h2 ref={lessonHeading}>{lesson.title[language]}</h2>
           <div className="s-topic-voice-toolbar">
-            <div role="group" aria-label="Tutor language">
-              <button
-                aria-pressed={language === "en"}
-                onClick={() => voiceLanguage("en")}
-              >
-                EN
-              </button>
-              <button
-                aria-pressed={language === "hi"}
-                onClick={() => voiceLanguage("hi")}
-              >
-                HI / Hinglish
-              </button>
-            </div>
+            <span className="s-tutor-language-note">
+              {language === "hi" ? "HI / Hinglish" : "EN"} ·{" "}
+              {say(
+                "Language follows your sidebar setting",
+                "Language sidebar setting se aati hai",
+              )}
+            </span>
             <button
               onClick={() =>
                 tutor.playing
@@ -381,11 +373,6 @@ export default function JuniorTopicExplorer() {
             <aside className="s-topic-simple" aria-label="Simple step analogy">
               <strong>{say("Think of it like this…", "Aise socho…")}</strong>
               <p>{lesson.steps[active].analogy[language]}</p>
-              <button
-                onClick={() => voiceLanguage(language === "hi" ? "en" : "hi")}
-              >
-                {language === "hi" ? "English" : "Hinglish mein"}
-              </button>
             </aside>
           )}
           <fieldset className="s-topic-quiz">

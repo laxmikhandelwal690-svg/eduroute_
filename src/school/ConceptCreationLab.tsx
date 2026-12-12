@@ -14,7 +14,7 @@ import {
 import { RangeBubble } from "./SchoolVisuals";
 
 export default function ConceptCreationLab() {
-  const { session, update, scores } = useSchool();
+  const { session, scores } = useSchool();
   const grade = session.grade;
   const hi = session.language === "hinglish";
   const say = (en: string, h: string) => (hi ? h : en);
@@ -29,7 +29,21 @@ export default function ConceptCreationLab() {
   const header = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const reduce = useReducedMotion();
+  const [selectedStage, setSelectedStage] = useState<number | null>(null);
   const earned = entries.some((e) => e.id === creationIdentity(grade));
+  const currentStage =
+    selectedStage ??
+    (prediction === null ? 0 : !result ? 1 : result.safe ? 3 : 2);
+  useEffect(() => setSelectedStage(null), [prediction, result, earned]);
+  function goToStage(stage: number) {
+    setSelectedStage(stage);
+    const target = document.getElementById(`creation-${grade}-stage-${stage}`);
+    target?.scrollIntoView({
+      behavior: reduce ? "instant" : "smooth",
+      block: "center",
+    });
+    target?.focus({ preventScroll: true });
+  }
   const preview = evaluateCreation(grade, input);
   const index = grade - 6;
   const name = ["Sprout", "Spark", "Nova"][index];
@@ -155,51 +169,87 @@ export default function ConceptCreationLab() {
               ][index],
             )}
           </p>
-          <div
-            role="group"
-            aria-label="Mission language"
-            className="s-language-toggle"
-          >
-            <button
-              aria-pressed={!hi}
-              onClick={() => update({ language: "en" })}
-            >
-              English
-            </button>
-            <button
-              aria-pressed={hi}
-              onClick={() => update({ language: "hinglish" })}
-            >
-              Hinglish
-            </button>
-          </div>
         </div>
-        <ol className="s-creation-steps" aria-label="Mission steps">
+        <ol
+          className="s-creation-steps grid grid-cols-4 gap-2"
+          aria-label="Mission steps"
+        >
           {[
             say("Predict", "Socho"),
             say("Build & test", "Banao aur test karo"),
             say("Understand", "Samjho"),
             say("Save your creation", "Creation save karo"),
           ].map((s, i) => (
-            <li
-              key={i}
-              aria-current={
-                (prediction === null
-                  ? 0
-                  : !result
-                    ? 1
-                    : result.safe
-                      ? 3
-                      : 2) === i
-                  ? "step"
-                  : undefined
-              }
-            >
-              {i + 1}. {s}
+            <li key={i}>
+              <motion.button
+                type="button"
+                aria-current={currentStage === i ? "step" : undefined}
+                disabled={
+                  i === 1
+                    ? prediction === null
+                    : i === 2
+                      ? !result
+                      : i === 3
+                        ? !earned
+                        : false
+                }
+                onClick={() => goToStage(i)}
+                whileTap={reduce ? {} : { scale: 0.98 }}
+              >
+                {currentStage === i && (
+                  <motion.span
+                    className="s-mission-active-step"
+                    layoutId={`creationStep-${grade}`}
+                    transition={
+                      reduce
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 350, damping: 32 }
+                    }
+                  />
+                )}
+                <span>
+                  {i + 1}. {s}
+                </span>
+              </motion.button>
             </li>
           ))}
         </ol>
-        <div className="s-creation-glass">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p
+            className="s-mission-step-hint"
+            key={currentStage}
+            initial={reduce ? false : { opacity: 0, y: 3 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.15 }}
+          >
+            {
+              [
+                say(
+                  "Make a prediction to unlock your workspace.",
+                  "Prediction karke apna workspace unlock karo.",
+                ),
+                say(
+                  "Adjust your design and run a safe simulation.",
+                  "Design badlo aur safe simulation chalao.",
+                ),
+                say(
+                  "Read your companion’s explanation before trying again.",
+                  "Dobara try karne se pehle companion ka explanation padho.",
+                ),
+                say(
+                  "Your successful creation reward is saved to your portfolio.",
+                  "Tumhari successful creation ka reward portfolio mein saved hai.",
+                ),
+              ][currentStage]
+            }
+          </motion.p>
+        </AnimatePresence>
+        <div
+          className="s-creation-glass"
+          id={`creation-${grade}-stage-0`}
+          tabIndex={-1}
+        >
           <h3>
             1. {say("Predict like a scientist", "Scientist ki tarah socho")}
           </h3>
@@ -262,6 +312,8 @@ export default function ConceptCreationLab() {
           {prediction !== null && (
             <motion.div
               className="s-creation-glass"
+              id={`creation-${grade}-stage-1`}
+              tabIndex={-1}
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
             >
@@ -537,6 +589,8 @@ export default function ConceptCreationLab() {
         </AnimatePresence>
         <motion.aside
           className="s-creation-companion s-creation-glass"
+          id={`creation-${grade}-stage-2`}
+          tabIndex={-1}
           animate={
             reduce
               ? {}
@@ -576,7 +630,11 @@ export default function ConceptCreationLab() {
             </p>
           </div>
         </motion.aside>
-        <section className="s-creation-glass">
+        <section
+          className="s-creation-glass"
+          id={`creation-${grade}-stage-3`}
+          tabIndex={-1}
+        >
           <h3>
             4. {say("Your Project Portfolio", "Tumhara Project Portfolio")}
           </h3>

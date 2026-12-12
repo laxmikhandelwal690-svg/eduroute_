@@ -1,3 +1,4 @@
+import { JuniorEffectsProvider } from "./JuniorEffects";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
 import {
@@ -21,6 +22,7 @@ import "./school-creation.css";
 import "./school-dock.css";
 import "./school-stationery.css";
 import "./school-topics.css";
+import "./school-junior-soft.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();
@@ -125,7 +127,9 @@ function SchoolShell() {
 export default function SchoolLayout() {
   return (
     <SchoolProvider>
-      <SchoolShell />
+      <JuniorEffectsProvider>
+        <SchoolShell />
+      </JuniorEffectsProvider>
     </SchoolProvider>
   );
 }

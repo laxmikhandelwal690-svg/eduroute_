@@ -1,3 +1,4 @@
+import { useJuniorEffects } from "./JuniorEffects";
 import { StationeryPortal, useDeskEntrance } from "./JuniorStationery";
 import { activityStreak } from "./dashboardModel";
 import { useRef, useState } from "react";
@@ -29,6 +30,7 @@ export default function SchoolDashboardHome() {
   const { session, scores } = useSchool();
   const { entries } = useJourney(session.grade);
   const reduced = useReducedMotion();
+  const { enabled: effectsEnabled } = useJuniorEffects();
   const junior = session.grade <= 8,
     senior = session.grade >= 11;
   const hi = junior && session.language === "hinglish";
@@ -257,7 +259,9 @@ export default function SchoolDashboardHome() {
           )}
           <span className="s-world-caption">
             {junior
-              ? "MOVE YOUR CURSOR · EXPLORE YOUR WORLD"
+              ? effectsEnabled && !reduced
+                ? "FLOATING IDEAS · MOVE YOUR CURSOR"
+                : "CALM VIEW · YOUR WORLD, AT YOUR PACE"
               : "FOCUS ON WHAT COMES NEXT"}
           </span>
         </div>

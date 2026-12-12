@@ -1,3 +1,4 @@
+import { useJuniorEffects } from "./JuniorEffects";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   House,
@@ -19,6 +20,7 @@ import { useSchool } from "./SchoolState";
 import { getGradeTier, tierConfig } from "./gradeTiers";
 export default function SchoolNavbar() {
   const { session, update, reset } = useSchool();
+  const { enabled: effectsEnabled, toggle: toggleEffects } = useJuniorEffects();
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
   const tabs = [
@@ -128,6 +130,20 @@ export default function SchoolNavbar() {
                 Hinglish
               </button>
             </div>
+          )}
+          {session.grade <= 8 && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={effectsEnabled}
+              aria-label="Toggle 3D Effects"
+              className="s-effects-switch flex items-center gap-2 rounded-xl"
+              onClick={toggleEffects}
+            >
+              <Orbit size={14} />
+              <span>3D Effects</span>
+              <i aria-hidden="true">{effectsEnabled ? "On" : "Off"}</i>
+            </button>
           )}
           <button
             type="button"
