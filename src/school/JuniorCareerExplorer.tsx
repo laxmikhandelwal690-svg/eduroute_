@@ -8,7 +8,7 @@ import { useSchool } from "./SchoolState";
 import { SectionHeading } from "./SchoolUI";
 import TalentRadar from "./TalentRadar";
 export default function JuniorCareerExplorer() {
-  const { session, setSession, update, scores } = useSchool();
+  const { session, setSession, scores } = useSchool();
   const [active, setActive] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Record<number, string>>({});
   if (session.grade < 6 || session.grade > 8) return null;
@@ -31,21 +31,6 @@ export default function JuniorCareerExplorer() {
             : "Try tiny tasks. Earn stars. Discover what you enjoy."
         }
       />
-      <div
-        className="s-language-toggle"
-        role="group"
-        aria-label="Curiosity language"
-      >
-        <button aria-pressed={!hi} onClick={() => update({ language: "en" })}>
-          English
-        </button>
-        <button
-          aria-pressed={hi}
-          onClick={() => update({ language: "hinglish" })}
-        >
-          Hinglish
-        </button>
-      </div>
       <div className="s-curiosity-grid">
         {curiosityZones.map((zone, index) => {
           const copy = hi ? zone.hi : zone.en;
