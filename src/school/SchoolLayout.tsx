@@ -19,6 +19,7 @@ import "./school-kids.css";
 import "./school-studio.css";
 import "./school-creation.css";
 import "./school-dock.css";
+import "./school-stationery.css";
 function SchoolShell() {
   const { session, update, askBuddy, buddyOpen, storageWarning, reset } =
     useSchool();

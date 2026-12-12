@@ -34,6 +34,8 @@ export default function SchoolNavbar() {
     if (zones) zones.label = "Curiosity Zones";
     const passport = tabs.find((tab) => tab.path === "badges");
     if (passport) passport.label = "Skill Passport";
+    const games = tabs.find((tab) => tab.path === "games");
+    if (games) games.label = "Daily Brain-Breaker";
   }
   const icons: Record<string, typeof House> = {
     dashboard: House,
@@ -107,6 +109,26 @@ export default function SchoolNavbar() {
               ))}
             </select>
           </motion.label>
+          {session.grade <= 8 && (
+            <div
+              className="s-desk-language"
+              role="group"
+              aria-label="School language"
+            >
+              <button
+                aria-pressed={session.language === "en"}
+                onClick={() => update({ language: "en" })}
+              >
+                English
+              </button>
+              <button
+                aria-pressed={session.language === "hinglish"}
+                onClick={() => update({ language: "hinglish" })}
+              >
+                Hinglish
+              </button>
+            </div>
+          )}
           <button
             type="button"
             className="s-reset-booth"

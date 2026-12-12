@@ -1,5 +1,6 @@
+import { StationeryPortal, useDeskEntrance } from "./JuniorStationery";
 import { activityStreak } from "./dashboardModel";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -32,6 +33,8 @@ export default function SchoolDashboardHome() {
     senior = session.grade >= 11;
   const hi = junior && session.language === "hinglish";
   const [pulse, setPulse] = useState(0);
+  const desk = useRef<HTMLDivElement>(null);
+  useDeskEntrance(desk, junior, reduced, session.grade);
   const say = (en: string, h: string) => (hi ? h : en);
   const sprintResults = Object.entries(session.sprints)
     .map(([stream, sprint]) => ({
@@ -153,16 +156,23 @@ export default function SchoolDashboardHome() {
           },
         ];
   return (
-    <div className="s-dashboard-home">
+    <div ref={desk} className="s-dashboard-home">
       <div className="s-home-heading">
         <div>
           <span className="s-eyebrow">
             YOUR SPACE TO GROW / CLASS {session.grade}
           </span>
           <h1>
-            {say(
-              "A little curiosity. A world of possibilities.",
-              "Thodi curiosity. Dher saari possibilities.",
+            {junior ? (
+              <>
+                {hi ? "Thodi " : "A little "}
+                <mark className="s-marker">curiosity.</mark>
+                {hi
+                  ? " Dher saari possibilities."
+                  : " A world of possibilities."}
+              </>
+            ) : (
+              "A little curiosity. A world of possibilities."
             )}
           </h1>
         </div>
@@ -189,14 +199,19 @@ export default function SchoolDashboardHome() {
                 : "YOUR CAREER STUDIO"}
           </span>
           <h2>
-            {junior
-              ? say(
-                  `Hey explorer, ${["Sprout", "Spark", "Nova"][session.grade - 6]} is ready.`,
-                  `${["Sprout", "Spark", "Nova"][session.grade - 6]} ready hai. Tum bhi?`,
-                )
-              : senior
-                ? "Small steps. Sharper thinking."
-                : "Your future has more than one direction."}
+            {junior ? (
+              <>
+                {hi ? "" : "Hey explorer, "}
+                <mark className="s-marker s-marker-mint">
+                  {["Sprout", "Spark", "Nova"][session.grade - 6]}
+                </mark>
+                {hi ? " ready hai. Tum bhi?" : " is ready."}
+              </>
+            ) : senior ? (
+              "Small steps. Sharper thinking."
+            ) : (
+              "Your future has more than one direction."
+            )}
           </h2>
           <p>
             {say(
@@ -224,6 +239,17 @@ export default function SchoolDashboardHome() {
           </div>
         </div>
         <div className="s-home-world">
+          {junior && (
+            <aside className="s-desk-pink-slip">
+              <span>
+                {["Sprout", "Spark", "Nova"][session.grade - 6]} says…
+              </span>
+              {say(
+                "Try. Wonder. Try again. That’s how good ideas grow!",
+                "Try karo. Socho. Phir try karo. Aise hi ideas badhte hain!",
+              )}
+            </aside>
+          )}
           {junior ? (
             <ClassLivingWorld grade={session.grade} activityPulse={pulse} />
           ) : (
@@ -287,32 +313,59 @@ export default function SchoolDashboardHome() {
       </div>
       <div className="s-feature-portals">
         {portals.map(({ path, title, text, Icon }, i) => (
-          <motion.article
-            key={path}
-            className={`s-feature-portal s-portal-tone-${i}`}
-            whileHover={reduced ? {} : { y: -6 }}
-            transition={{ duration: 0.2 }}
-          >
-            <span className="s-feature-portal-number">0{i + 1}</span>
-            <div className="s-portal-squircle">
-              <Icon size={32} strokeWidth={1.6} />
-            </div>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <motion.div
-              whileHover={reduced ? {} : { scale: 1.02 }}
-              whileTap={reduced ? {} : { scale: 0.98 }}
+          <StationeryPortal key={path} junior={junior} reduced={reduced}>
+            <motion.article
+              className={`s-feature-portal s-portal-tone-${i}`}
+              whileHover={reduced ? {} : { y: -6 }}
+              transition={{ duration: 0.2 }}
             >
-              <Link
-                to={`/school/${path}`}
-                className="s-portal-explore"
-                aria-label={`Explore ${title}`}
+              <span className="s-feature-portal-number">0{i + 1}</span>
+              <div className="s-portal-squircle">
+                <Icon size={32} strokeWidth={1.6} />
+              </div>
+              {junior && (
+                <span className="s-desk-margin-tag">
+                  {say(
+                    [
+                      "Build & test",
+                      "No exams!",
+                      "Made by you",
+                      "A little brain stretch",
+                    ][i],
+                    [
+                      "Banao aur test karo",
+                      "Koi exam nahi!",
+                      "Tumhari apni story",
+                      "Thodi dimaagi kasrat",
+                    ][i],
+                  )}
+                </span>
+              )}
+              <h3>
+                {junior
+                  ? path === "lab"
+                    ? "Skill Lab"
+                    : path === "games"
+                      ? "Daily Brain-Breaker"
+                      : title
+                  : title}
+              </h3>
+              <p>{text}</p>
+              <motion.div
+                whileHover={reduced ? {} : { scale: 1.02 }}
+                whileTap={reduced ? {} : { scale: 0.98 }}
               >
-                {say("Explore", "Explore karo")}
-                <ArrowUpRight size={17} />
-              </Link>
-            </motion.div>
-          </motion.article>
+                <Link
+                  to={`/school/${path}`}
+                  className="s-portal-explore"
+                  aria-label={`Explore ${title}`}
+                >
+                  {junior ? say("Open", "Kholo") : "Explore"}
+                  <ArrowUpRight size={17} />
+                </Link>
+              </motion.div>
+            </motion.article>
+          </StationeryPortal>
         ))}
       </div>
       <div className="s-home-bottom-links">
