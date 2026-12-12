@@ -1,6 +1,6 @@
 import SchoolDashboardHome from "./SchoolDashboardHome";
 import StudioWelcome from "./StudioVisuals";
-import ConceptCreationLab from "./ConceptCreationLab";
+import JuniorSkillLab from "./JuniorSkillLab";
 import { PagePurpose } from "./SchoolGuidance";
 import DiscoveryJourney from "./DiscoveryJourney";
 import ExperimentStudio from "./ExperimentStudio";
@@ -39,7 +39,7 @@ export default function SchoolWorkspace() {
     dashboard: <SchoolDashboardHome />,
     lab:
       session.grade <= 8 ? (
-        <ConceptCreationLab key={session.grade} />
+        <JuniorSkillLab key={session.grade} />
       ) : session.grade >= 11 ? (
         <LaunchpadDashboard />
       ) : (

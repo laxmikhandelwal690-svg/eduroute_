@@ -1,0 +1,505 @@
+/* Junior-only unified visual/voice lab. Existing mission controls are untouched. */
+.school-junior .s-topic-explorer {
+  color: #172033;
+  margin: 10px 0 30px;
+}
+.school-junior .s-topic-header {
+  margin-bottom: 22px;
+}
+.school-junior .s-topic-header h1 {
+  font-size: clamp(27px, 3vw, 40px);
+  line-height: 1.12;
+  max-width: 720px;
+  margin: 10px 0;
+  letter-spacing: -0.04em;
+}
+.school-junior .s-topic-header p {
+  font-size: 13px;
+  color: #5b605b;
+  max-width: 740px;
+}
+.school-junior .s-topic-prompt {
+  border: 2px solid #172033;
+  box-shadow: 4px 4px 0 #172033;
+  border-radius: 18px;
+  background: #fef9c3;
+  padding: 20px;
+}
+.school-junior .s-topic-prompt > label {
+  display: block;
+  font:
+    600 20px Gabarito,
+    system-ui,
+    sans-serif;
+  margin-bottom: 12px;
+}
+.school-junior .s-topic-prompt > div {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+}
+.school-junior .s-topic-prompt input {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  color: #172033;
+  border: 1.5px solid #172033;
+  border-radius: 11px;
+  padding: 13px 14px;
+  font-size: 13px;
+  width: 100%;
+}
+.school-junior .s-topic-prompt .s-button {
+  background: #ecfdf5;
+  white-space: nowrap;
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 12px;
+}
+.school-junior .s-topic-mic {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1.5px solid #172033;
+  border-radius: 11px;
+  background: #fff1f2;
+  color: #172033;
+  padding: 12px;
+}
+.school-junior .s-topic-prompt > small {
+  display: block;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #655f47;
+  margin-top: 12px;
+}
+.school-junior .s-topic-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 17px 0 22px;
+}
+.school-junior .s-topic-quick-chips button {
+  border: 1px solid #a4a18f;
+  border-radius: 99px;
+  padding: 8px 12px;
+  font-size: 10px;
+  background: #fffdf9;
+  color: #50574e;
+  text-align: left;
+}
+.school-junior .s-topic-quick-chips button:hover {
+  background: #ecfdf5;
+  border-color: #172033;
+}
+.school-junior .s-topic-status {
+  font-size: 12px;
+  line-height: 1.6;
+  border-left: 3px solid #b88932;
+  background: #fff6de;
+  padding: 12px 15px;
+  border-radius: 0 10px 10px 0;
+  color: #635021;
+}
+.school-junior .s-topic-workbench {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.65fr) minmax(0, 2fr);
+  gap: 22px;
+  align-items: start;
+}
+.school-junior .s-topic-chapters {
+  border: 1.5px solid #172033;
+  border-radius: 16px;
+  background: #fffdf9;
+  padding: 17px;
+  box-shadow: 3px 3px 0 #172033;
+}
+.school-junior .s-topic-chapters h2 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+.school-junior .s-topic-chapters > p {
+  font-size: 9px;
+  line-height: 1.65;
+  color: #62645b;
+}
+.school-junior .s-topic-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.school-junior .s-topic-subjects button {
+  border: 1px solid #172033;
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: white;
+  color: #4c5259;
+  font-size: 10px;
+}
+.school-junior .s-topic-subjects button[aria-pressed="true"] {
+  background: #e1f2e7;
+  color: #233d31;
+  box-shadow: 1px 1px 0 #172033;
+  font-weight: 700;
+}
+.school-junior .s-topic-chapter-list {
+  max-height: 440px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  padding: 0 4px 5px 0;
+  scrollbar-width: thin;
+}
+.school-junior .s-topic-chapter-list button {
+  text-align: left;
+  border: 1px solid #d4ceba;
+  border-radius: 10px;
+  background: #faf8ef;
+  color: #384135;
+  padding: 11px 10px;
+  min-width: 0;
+}
+.school-junior .s-topic-chapter-list button strong {
+  font-size: 11px;
+  line-height: 1.35;
+  display: block;
+}
+.school-junior .s-topic-chapter-list button small {
+  display: block;
+  font-size: 9px;
+  line-height: 1.5;
+  margin-top: 5px;
+  color: #6a6d5e;
+}
+.school-junior .s-topic-chapter-list button:hover {
+  border-color: #172033;
+  background: #fef9c3;
+}
+.school-junior .s-topic-chapters > a {
+  display: block;
+  font:
+    13px/1.5 Kalam,
+    cursive;
+  margin-top: 18px;
+  color: #4b6652;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.school-junior .s-topic-lesson {
+  border: 2px solid #172033;
+  border-radius: 20px;
+  background: #fffdf9;
+  box-shadow: 4px 4px 0 #172033;
+  padding: 22px;
+  min-width: 0;
+}
+.school-junior .s-topic-source {
+  font-size: 9px;
+  color: #71624d;
+  background: #fbf3d8;
+  padding: 6px 9px;
+  display: inline-block;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+.school-junior .s-topic-lesson > h2 {
+  font-size: 27px;
+  line-height: 1.15;
+  margin: 15px 0 18px;
+}
+.school-junior .s-topic-voice-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.school-junior .s-topic-voice-toolbar > div {
+  display: flex;
+  border: 1px solid #172033;
+  border-radius: 9px;
+  padding: 3px;
+  background: white;
+  gap: 3px;
+}
+.school-junior .s-topic-voice-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10px;
+  border: 1px solid #172033;
+  border-radius: 9px;
+  background: #ecfdf5;
+  color: #254436;
+  padding: 9px 11px;
+}
+.school-junior .s-topic-voice-toolbar > div button {
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  color: #535c55;
+}
+.school-junior .s-topic-voice-toolbar > div button[aria-pressed="true"] {
+  background: #fff1f2;
+  color: #172033;
+  font-weight: 700;
+}
+.school-junior .s-topic-voice-note {
+  display: block;
+  color: #717467;
+  font-size: 9px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.school-junior .s-topic-diagram {
+  margin: 20px 0;
+  border: 1.5px solid #172033;
+  border-radius: 15px;
+  background: radial-gradient(#c5c8b52e 0.7px, transparent 0.7px), #f6fbf6;
+  background-size: 12px 12px;
+  padding: 12px;
+  color: #35564b;
+}
+.school-junior .s-topic-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+}
+.school-junior .s-topic-stage-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.school-junior .s-topic-stage-labels button {
+  border: 1px solid #a5b6a8;
+  padding: 8px 6px;
+  background: white;
+  border-radius: 8px;
+  font-size: 10px;
+  color: #3c594a;
+  overflow-wrap: anywhere;
+}
+.school-junior .s-topic-stage-labels button[aria-pressed="true"] {
+  background: #fef08a;
+  border-color: #172033;
+  box-shadow: 1px 1px 0 #172033;
+}
+.school-junior .s-topic-diagram > small {
+  display: block;
+  margin-top: 11px;
+  font-size: 8px;
+  color: #707e70;
+}
+.school-junior .s-topic-step-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 15px 0;
+}
+.school-junior .s-topic-step-tabs button {
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: left;
+  border: 1px solid #bbbcae;
+  border-radius: 8px;
+  padding: 9px;
+  background: white;
+  color: #545b50;
+}
+.school-junior .s-topic-step-tabs button[aria-pressed="true"] {
+  border-color: #172033;
+  background: #fff1f2;
+  color: #402f38;
+}
+.school-junior .s-topic-step {
+  padding: 16px 18px;
+  background: repeating-linear-gradient(
+    #fffaf0,
+    #fffaf0 27px,
+    #ece7d7 28px,
+    #ece7d7 29px
+  );
+  border-radius: 10px;
+  min-height: 130px;
+}
+.school-junior .s-topic-step h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.school-junior .s-topic-step p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #4a5048;
+  margin: 0;
+}
+.school-junior .s-topic-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.school-junior .s-topic-step-actions button {
+  font-size: 10px;
+  border: 1px solid #172033;
+  background: white;
+  border-radius: 99px;
+  padding: 8px 12px;
+  color: #3c4f44;
+}
+.school-junior .s-topic-step-actions button:last-child {
+  background: #fff1f2;
+}
+.school-junior .s-topic-simple {
+  background: #ffe3ec;
+  border: 1.5px solid #172033;
+  box-shadow: 2px 2px 0 #172033;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  font-family: Kalam, cursive;
+  transform: rotate(-0.5deg);
+}
+.school-junior .s-topic-simple p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #5a3949;
+}
+.school-junior .s-topic-simple button {
+  font:
+    10px Inter,
+    system-ui,
+    sans-serif;
+  background: white;
+  border: 1px solid #172033;
+  padding: 7px 12px;
+  border-radius: 99px;
+  color: #5a3949;
+}
+.school-junior .s-topic-quiz {
+  border: 1.5px dashed #8a896d;
+  border-radius: 12px;
+  background: #fefce8;
+  padding: 16px;
+  margin: 22px 0 0;
+  min-width: 0;
+}
+.school-junior .s-topic-quiz legend {
+  font:
+    600 17px Gabarito,
+    system-ui,
+    sans-serif;
+  padding: 0 6px;
+  color: #61572e;
+}
+.school-junior .s-topic-quiz p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #5c573f;
+}
+.school-junior .s-topic-quiz button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid #beb792;
+  border-radius: 8px;
+  background: white;
+  color: #4d4c3e;
+  font-size: 11px;
+}
+.school-junior .s-topic-quiz button[aria-pressed="true"] {
+  background: #def3df;
+  border-color: #274b36;
+}
+.school-junior .s-topic-quiz > small {
+  font-size: 9px;
+  color: #736f57;
+}
+.school-junior .s-creation-mission-anchor {
+  scroll-margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px dashed #a59f87;
+}
+@media (max-width: 1000px) {
+  .school-junior .s-topic-workbench {
+    grid-template-columns: 1fr;
+  }
+  .school-junior .s-topic-chapter-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 220px;
+  }
+  .school-junior .s-topic-chapters > p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .school-junior .s-topic-prompt {
+    padding: 15px;
+  }
+  .school-junior .s-topic-prompt > div {
+    flex-wrap: wrap;
+  }
+  .school-junior .s-topic-prompt input {
+    flex-basis: calc(100% - 55px);
+    font-size: 12px;
+  }
+  .school-junior .s-topic-prompt .s-button {
+    width: 100%;
+    justify-content: center;
+    padding: 11px;
+  }
+  .school-junior .s-topic-header h1 {
+    font-size: 29px;
+  }
+  .school-junior .s-topic-header p {
+    font-size: 12px;
+  }
+  .school-junior .s-topic-workbench {
+    gap: 17px;
+  }
+  .school-junior .s-topic-lesson {
+    padding: 16px;
+  }
+  .school-junior .s-topic-lesson > h2 {
+    font-size: 25px;
+  }
+  .school-junior .s-topic-chapter-list {
+    grid-template-columns: 1fr;
+  }
+  .school-junior .s-topic-step {
+    padding: 14px;
+  }
+  .school-junior .s-topic-step-tabs button {
+    font-size: 9px;
+    padding: 8px 6px;
+  }
+  .school-junior .s-topic-quick-chips {
+    gap: 7px;
+  }
+  .school-junior .s-topic-quick-chips button {
+    font-size: 9px;
+  }
+  .school-junior .s-creation-mission-anchor {
+    scroll-margin-top: 100px;
+  }
+}
+@media print {
+  .school-junior .s-topic-prompt,
+  .school-junior .s-topic-quick-chips,
+  .school-junior .s-topic-chapters,
+  .school-junior .s-topic-voice-toolbar {
+    display: none;
+  }
+  .school-junior .s-topic-workbench {
+    display: block;
+  }
+  .school-junior .s-topic-lesson {
+    box-shadow: none;
+  }
+  .school-junior .s-topic-simple {
+    transform: none;
+  }
+}
