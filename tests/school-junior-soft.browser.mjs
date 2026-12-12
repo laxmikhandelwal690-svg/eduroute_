@@ -25,7 +25,11 @@ for (const grade of [6, 7, 8]) {
       .evaluate((el) => getComputedStyle(el).backgroundColor),
     "rgb(250, 248, 245)",
   );
-  await page.locator('.s-living-world[data-render-state="ready"],.s-living-world[data-render-state="unavailable"]').waitFor();
+  await page
+    .locator(
+      '.s-living-world[data-render-state="ready"],.s-living-world[data-render-state="unavailable"]',
+    )
+    .waitFor();
   if (await page.locator(".s-world-canvas canvas").count()) {
     await page
       .locator(".s-world-canvas canvas")
@@ -66,6 +70,7 @@ await page.waitForFunction(() =>
 await page.screenshot({ path: ".cache/junior-soft-home.png" });
 await page.emulateMedia({ reducedMotion: "reduce" });
 await page.goto(base + "/school/lab?class=6");
+await page.getByRole("button", { name: /Try it yourself: Monsoon/ }).click();
 const lab = page.getByRole("region", { name: "Concept-to-Creation Skill Lab" });
 await lab.waitFor();
 assert.equal(
@@ -112,9 +117,7 @@ await page
 await lab.locator("input[type=checkbox]").nth(1).check();
 await lab.locator("input[type=checkbox]").nth(2).check();
 await lab.locator("button.s-button").click();
-await lab
-  .getByText("30 XP · 1 Mastery Crystal saved", { exact: true })
-  .waitFor();
+await lab.getByText(/30 XP · 1 Mastery Crystal saved/).waitFor();
 await steps.nth(2).click();
 assert.equal(await steps.nth(2).getAttribute("aria-current"), "step");
 await steps.nth(3).click();

@@ -29,7 +29,9 @@ export default function SchoolNavbar() {
     ...tierConfig[getGradeTier(session.grade)].tabs
       .filter((tab) => tab.path !== "dashboard" && tab.path !== "parallel")
       .map((tab) => ({ ...tab })),
-    { path: "portfolio", label: "Project Portfolio" },
+    ...(session.grade <= 8
+      ? []
+      : [{ path: "portfolio", label: "Project Portfolio" }]),
   ];
   if (session.grade <= 8) {
     const zones = tabs.find((tab) => tab.path === "interests");

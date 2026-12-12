@@ -1,3 +1,4 @@
+import CreationPortfolio from "./CreationPortfolio";
 import SchoolDashboardHome from "./SchoolDashboardHome";
 import StudioWelcome from "./StudioVisuals";
 import JuniorSkillLab from "./JuniorSkillLab";
@@ -35,6 +36,8 @@ export default function SchoolWorkspace() {
     return <Navigate to={`/school/dashboard${search}`} replace />;
   if (!canAccessSchoolPage(session.grade, requested))
     return <Navigate to="/school/dashboard" replace />;
+  if (session.grade <= 8 && requested === "portfolio")
+    return <Navigate to={`/school/badges${search}`} replace />;
   const pages: Record<string, ReactNode> = {
     dashboard: <SchoolDashboardHome />,
     lab:
@@ -101,6 +104,7 @@ export default function SchoolWorkspace() {
       <>
         <SkillBadges />
         <SkillPassport />
+        {session.grade <= 8 && <CreationPortfolio />}
       </>
     ),
     notebook: (

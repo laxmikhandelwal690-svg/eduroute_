@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
-import { Diamond, Leaf, Zap, Radio, ArrowUp, ArrowDown } from "lucide-react";
+import { Leaf, Zap, Radio, ArrowUp, ArrowDown } from "lucide-react";
 import { useSchool } from "./SchoolState";
 import { useJourney } from "./useJourney";
-import { axes } from "./data";
+import { Link } from "react-router-dom";
 import ClassLivingWorld from "./ClassLivingWorld";
 import {
   creationIdentity,
@@ -13,8 +13,12 @@ import {
 } from "./creationModel";
 import { RangeBubble } from "./SchoolVisuals";
 
-export default function ConceptCreationLab() {
-  const { session, scores } = useSchool();
+export default function ConceptCreationLab({
+  embedded = false,
+}: {
+  embedded?: boolean;
+}) {
+  const { session } = useSchool();
   const grade = session.grade;
   const hi = session.language === "hinglish";
   const say = (en: string, h: string) => (hi ? h : en);
@@ -126,7 +130,7 @@ export default function ConceptCreationLab() {
       className={`s-creation-lab s-creation-${grade}`}
       aria-label="Concept-to-Creation Skill Lab"
     >
-      <ClassLivingWorld grade={grade} activityPulse={pulse} />
+      {!embedded && <ClassLivingWorld grade={grade} activityPulse={pulse} />}
       <div className="s-creation-content">
         <div ref={header} className="s-creation-header">
           <div data-mission-reveal className="s-eyebrow">
@@ -630,117 +634,17 @@ export default function ConceptCreationLab() {
             </p>
           </div>
         </motion.aside>
-        <section
-          className="s-creation-glass"
+        {warning && <p role="alert">{warning}</p>}
+        <p
+          className="s-mission-saved"
           id={`creation-${grade}-stage-3`}
           tabIndex={-1}
         >
-          <h3>
-            4. {say("Your Project Portfolio", "Tumhara Project Portfolio")}
-          </h3>
-          <p>
-            <Diamond size={17} />{" "}
-            {earned
-              ? say(
-                  "30 XP · 1 Mastery Crystal saved",
-                  "30 XP · 1 Mastery Crystal saved",
-                )
-              : say(
-                  "Complete a successful test to earn 30 XP and one Mastery Crystal.",
-                  "Successful test complete karke 30 XP aur ek Mastery Crystal kamao.",
-                )}
-          </p>
-          <small>
-            {say(
-              "Practice reward, not certified mastery. One reward per class; repeats never farm XP.",
-              "Practice reward hai, certified mastery nahi. Har class mein ek reward; repeat se extra XP nahi.",
-            )}
-          </small>
-          <svg
-            className="s-creation-radar"
-            viewBox="0 0 260 220"
-            role="img"
-            aria-label={say(
-              "Six-axis creation practice radar",
-              "Six-axis creation practice radar",
-            )}
-          >
-            {[0.5, 1].map((scale) => (
-              <polygon
-                key={scale}
-                points={axes
-                  .map((_, i) => {
-                    const a = (i * Math.PI) / 3 - Math.PI / 2;
-                    return `${130 + Math.cos(a) * 75 * scale},${110 + Math.sin(a) * 75 * scale}`;
-                  })
-                  .join(" ")}
-                fill="none"
-                stroke="#b9d5d1"
-              />
-            ))}
-            <polygon
-              points={axes
-                .map((axis, i) => {
-                  const gain =
-                    earned && [0, grade === 7 ? 2 : 3].includes(i) ? 4 : 0;
-                  const radius = Math.min(100, scores[axis] + gain) * 0.75;
-                  const a = (i * Math.PI) / 3 - Math.PI / 2;
-                  return `${130 + Math.cos(a) * radius},${110 + Math.sin(a) * radius}`;
-                })
-                .join(" ")}
-              fill="var(--s-accent)"
-              fillOpacity=".2"
-              stroke="var(--s-accent)"
-              strokeWidth="2"
-            />
-            {axes.map((axis, i) => {
-              const a = (i * Math.PI) / 3 - Math.PI / 2;
-              return (
-                <text
-                  key={axis}
-                  x={130 + Math.cos(a) * 105}
-                  y={114 + Math.sin(a) * 95}
-                  textAnchor="middle"
-                  fontSize="9"
-                  fill="#426069"
-                >
-                  {axis}
-                </text>
-              );
-            })}
-          </svg>
-          <div
-            className="s-creation-axis"
-            aria-label="Six-axis creation practice signals"
-          >
-            {axes.map((axis, i) => {
-              const gain = earned
-                ? [6, 7, 8].includes(grade) &&
-                  [0, grade === 7 ? 2 : 3].includes(i)
-                  ? 4
-                  : 0
-                : 0;
-              return (
-                <label key={axis}>
-                  {axis}
-                  <meter
-                    min="0"
-                    max="100"
-                    value={Math.min(100, scores[axis] + gain)}
-                  />
-                  <small>+{gain}</small>
-                </label>
-              );
-            })}
-          </div>
-          <small>
-            {say(
-              "Existing interest signals + 4 illustrative practice points on Logic and Science (Finance in Class 7). Not an aptitude score.",
-              "Existing interest signals + Logic aur Science par 4 illustrative practice points (Class 7 mein Finance). Aptitude score nahi.",
-            )}
-          </small>
-          {warning && <p role="alert">{warning}</p>}
-        </section>
+          {earned
+            ? "30 XP · 1 Mastery Crystal saved. "
+            : "Your saved projects live in Skill Passport. "}
+          <Link to="/school/badges">Open Skill Passport →</Link>
+        </p>
       </div>
     </motion.section>
   );

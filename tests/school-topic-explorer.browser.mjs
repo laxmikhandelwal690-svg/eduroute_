@@ -73,39 +73,41 @@ await explorer
 await explorer
   .getByRole("heading", { name: cachedLessons.plant.title.hi, exact: true })
   .waitFor();
-await explorer.getByRole("button", { name: "EN", exact: true }).click();
+await explorer.getByRole("button", { name: "English", exact: true }).click();
 await explorer
-  .getByRole("button", { name: "Listen / Voice Tutor", exact: true })
+  .getByRole("button", { name: "Listen to Step", exact: true })
   .click();
 assert.equal(await page.evaluate(() => window.__voice.texts.length), 1);
 await page.evaluate(() => window.__voice.last.onend());
-await page.waitForFunction(() => window.__voice.texts.length === 2);
-await page.evaluate(() => window.__voice.last.onend());
-await page.waitForFunction(() => window.__voice.texts.length === 3);
-await page.evaluate(() => window.__voice.last.onend());
+assert.equal(
+  await page.evaluate(() => window.__voice.texts.length),
+  1,
+  "Listen to Step must not autoplay later steps",
+);
 await explorer
-  .getByRole("button", { name: "Listen / Voice Tutor", exact: true })
+  .getByRole("button", { name: "Listen to Step", exact: true })
   .waitFor();
-await explorer.locator(".s-topic-stage-labels button").nth(1).click();
+await explorer.locator(".s-story-progress button").nth(1).click();
 await explorer
-  .getByRole("button", { name: "Listen / Voice Tutor", exact: true })
+  .getByRole("button", { name: "Listen to Step", exact: true })
   .click();
 
 await explorer
-  .getByRole("button", { name: "Wait, explain this step simply", exact: true })
+  .getByRole("button", { name: "💡 Explain Simply (Analogy)", exact: true })
   .click();
 await explorer
   .getByRole("complementary", { name: "Simple step analogy" })
   .waitFor();
 assert.ok((await page.evaluate(() => window.__voice.paused)) > 0);
-await explorer
-  .getByRole("button", { name: "Hinglish mein", exact: true })
-  .click();
+await explorer.getByRole("button", { name: "Hinglish", exact: true }).click();
 await explorer
   .getByRole("complementary", { name: "Simple step analogy" })
   .getByText(cachedLessons.plant.steps[1].analogy.hi, { exact: true })
   .waitFor();
-await explorer.getByRole("button", { name: "EN", exact: true }).click();
+await explorer.getByRole("button", { name: "English", exact: true }).click();
+await explorer
+  .getByRole("button", { name: "Test Yourself on This Chapter →", exact: true })
+  .click();
 await explorer.locator(".s-topic-quiz button").nth(0).click();
 await explorer.getByText(/That’s it!/).waitFor();
 await explorer
@@ -159,7 +161,7 @@ assert.equal(
 await page.screenshot({ path: ".cache/topic-explorer-mobile.png" });
 await page.setViewportSize({ width: 1440, height: 1000 });
 await explorer
-  .getByRole("button", { name: "Listen / Voice Tutor", exact: true })
+  .getByRole("button", { name: "Listen to Step", exact: true })
   .click();
 const cancelledBefore = await page.evaluate(() => window.__voice.cancelled);
 await page
@@ -185,13 +187,13 @@ await fallback
   .click();
 await fallback.getByText(/Voice input is unavailable here/).waitFor();
 await fallback
-  .getByRole("button", { name: "Listen / Voice Tutor", exact: true })
+  .getByRole("button", { name: "Listen to Step", exact: true })
   .click();
 await fallback
   .getByText(/Voice Tutor is unavailable in this browser/)
   .waitFor();
 assert.deepEqual(errors, []);
 console.log(
-  "PASS cached Hinglish fallback, safe live response pipeline, three-step narration and pause, simple analogy, quick check, voice transcription without auto-submit, four chapter subjects, mobile, unsupported voice fallback, senior isolation and cleanup",
+  "PASS cached Hinglish fallback, safe live response pipeline, current-step-only narration and pause, simple analogy, quick check, voice transcription without auto-submit, four chapter subjects, mobile, unsupported voice fallback, senior isolation and cleanup",
 );
 await browser.close();

@@ -38,14 +38,17 @@ await lab
     exact: true,
   })
   .waitFor();
-await lab.locator(".s-topic-stage-labels button").nth(2).click();
+await lab.locator(".s-story-progress button").nth(2).click();
 assert.equal(
   await lab
-    .locator(".s-topic-stage-labels button")
+    .locator(".s-story-progress button")
     .nth(2)
-    .getAttribute("aria-pressed"),
-  "true",
+    .getAttribute("aria-current"),
+  "step",
 );
+await lab
+  .getByRole("button", { name: "Test Yourself on This Chapter →", exact: true })
+  .click();
 await lab.locator(".s-topic-quiz button").nth(1).click();
 await lab.getByText(/That’s it!/).waitFor();
 await page.reload();

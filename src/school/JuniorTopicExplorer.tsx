@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  Mic,
-  MicOff,
-  Volume2,
-  Pause,
-  Play,
-  Square,
-  Sparkles,
-} from "lucide-react";
+import { Mic, MicOff, Volume2, Sparkles } from "lucide-react";
 import { useSchool } from "./SchoolState";
 import {
   cachedLessons,
@@ -20,6 +12,7 @@ import {
 import { validateVisualLesson, type VisualLesson } from "./visualLessonModel";
 import { useBrowserTutor } from "./useBrowserTutor";
 import TopicDiagram from "./TopicDiagram";
+import ConceptCreationLab from "./ConceptCreationLab";
 export default function JuniorTopicExplorer() {
   const { session, update } = useSchool();
   const language = session.language === "hinglish" ? "hi" : "en";
@@ -34,6 +27,8 @@ export default function JuniorTopicExplorer() {
   const [source, setSource] = useState(
     "Offline-ready example · curated topic lesson",
   );
+  const [mode, setMode] = useState<"learn" | "quiz">("learn");
+  const [simulation, setSimulation] = useState(false);
   const [active, setActive] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [simple, setSimple] = useState(false);
@@ -55,6 +50,8 @@ export default function JuniorTopicExplorer() {
     tutor.stop();
     tutor.stopMic();
     setLesson(next);
+    setMode("learn");
+    setSimulation(false);
     setSource(label);
     setActive(0);
     setAnswer(null);
@@ -257,153 +254,272 @@ export default function JuniorTopicExplorer() {
               </button>
             ))}
           </div>
-          <a href="#creation-mission">
-            {say(
-              "Or build your class creation mission ↓",
-              "Ya apna class creation mission banao ↓",
-            )}
-          </a>
         </aside>
         <article className="s-topic-lesson" aria-busy={busy}>
-          <span className="s-topic-source">{source}</span>
-          <h2 ref={lessonHeading}>{lesson.title[language]}</h2>
-          <div className="s-topic-voice-toolbar">
-            <span className="s-tutor-language-note">
-              {language === "hi" ? "HI / Hinglish" : "EN"} ·{" "}
-              {say(
-                "Language follows your sidebar setting",
-                "Language sidebar setting se aati hai",
-              )}
-            </span>
-            <button
-              onClick={() =>
-                tutor.playing
-                  ? tutor.paused
-                    ? tutor.resume()
-                    : tutor.pause()
-                  : tutor.narrate(lesson, active, language, (index) => {
-                      setActive(index);
-                      setSimple(false);
-                    })
-              }
-            >
-              {tutor.playing ? (
-                tutor.paused ? (
-                  <Play size={15} />
-                ) : (
-                  <Pause size={15} />
-                )
-              ) : (
-                <Volume2 size={15} />
-              )}{" "}
-              {tutor.playing
-                ? tutor.paused
-                  ? "Resume Voice Tutor"
-                  : "Pause Voice Tutor"
-                : "Listen / Voice Tutor"}
-            </button>
-            {tutor.playing && (
-              <button onClick={tutor.stop}>
-                <Square size={14} />
-                Stop
-              </button>
-            )}
-          </div>
-          <small className="s-topic-voice-note">
-            Browser speech has no app usage charge. Voices, pronunciation and
-            offline availability depend on your device. HI narrates Roman-script
-            Hinglish.
-          </small>
-          <TopicDiagram
-            lesson={lesson}
-            active={active}
-            language={language}
-            onStep={step}
-          />
-          <div
-            className="s-topic-step-tabs"
-            role="group"
-            aria-label="Lesson steps"
-          >
-            {lesson.steps.map((item, i) => (
-              <button
-                key={i}
-                aria-pressed={active === i}
-                onClick={() => step(i)}
+          <div className="s-story-header">
+            <div>
+              <span className="s-topic-source">{source}</span>
+              <h2 ref={lessonHeading} className="text-2xl font-bold">
+                {lesson.title[language]}
+              </h2>
+            </div>
+            <div className="s-story-tools">
+              <div
+                className="s-story-language"
+                role="group"
+                aria-label="Lesson language"
               >
-                {i + 1}. {item.title[language]}
+                {(
+                  [
+                    ["en", "English"],
+                    ["hi", "Hinglish"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    aria-pressed={language === value}
+                    onClick={() =>
+                      update({
+                        language: value === "hi" ? "hinglish" : "en",
+                      })
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <button
+                className="s-story-listen"
+                onClick={() =>
+                  tutor.playing
+                    ? tutor.stop()
+                    : tutor.narrate(
+                        lesson,
+                        active,
+                        language,
+                        (index) => {
+                          setActive(index);
+                          setSimple(false);
+                        },
+                        true,
+                      )
+                }
+              >
+                <Volume2 size={18} />
+                {tutor.playing
+                  ? say("Stop listening", "Sunna roko")
+                  : say("Listen to Step", "Step suno")}
               </button>
-            ))}
+            </div>
+          </div>
+          <div className="s-story-modes" role="group" aria-label="Lesson mode">
+            <button
+              aria-pressed={mode === "learn"}
+              onClick={() => {
+                tutor.stop();
+                setMode("learn");
+              }}
+            >
+              1. {say("Visual Concept Animation", "Visual Concept Animation")}
+            </button>
+            <button
+              aria-pressed={mode === "quiz"}
+              onClick={() => {
+                tutor.stop();
+                setMode("quiz");
+              }}
+            >
+              2. {say("Real-Life Challenge Quiz", "Real-Life Challenge Quiz")}
+            </button>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={`${lesson.title.en}-${active}-${language}`}
-              className="s-topic-step"
-              initial={reduced ? false : { opacity: 0, y: 5 }}
+              key={mode}
+              initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduced ? 0 : 0.12 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: reduced ? 0 : 0.18 }}
             >
-              <h3>
-                {active + 1}. {lesson.steps[active].title[language]}
-              </h3>
-              <p>{lesson.steps[active].explanation[language]}</p>
+              {mode === "learn" ? (
+                <>
+                  <div
+                    className="s-story-progress"
+                    role="group"
+                    aria-label="Lesson steps"
+                  >
+                    {lesson.steps.map((item, i) => (
+                      <button
+                        key={i}
+                        aria-label={`${say("Step", "Step")} ${i + 1}: ${item.title[language]}`}
+                        aria-current={i === active ? "step" : undefined}
+                        onClick={() => step(i)}
+                      >
+                        <span>{i + 1}</span>
+                        <span>
+                          {say("Step", "Step")} {i + 1} {say("of", "/")} 3
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <TopicDiagram
+                    lesson={lesson}
+                    active={active}
+                    language={language}
+                  />
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={`${lesson.title.en}-${active}-${language}`}
+                      className="s-topic-step"
+                      initial={reduced ? false : { opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: reduced ? 0 : 0.12 }}
+                    >
+                      <h3>
+                        {active + 1}. {lesson.steps[active].title[language]}
+                      </h3>
+                      <p>{lesson.steps[active].explanation[language]}</p>
+                    </motion.div>
+                  </AnimatePresence>
+                  <div className="s-topic-step-actions">
+                    <button
+                      onClick={() => {
+                        tutor.pause();
+                        setSimple(!simple);
+                      }}
+                      aria-expanded={simple}
+                    >
+                      💡{" "}
+                      {say(
+                        "Explain Simply (Analogy)",
+                        "Aasaan misaal se samjhao",
+                      )}
+                    </button>
+                    <button
+                      disabled={active === 0}
+                      onClick={() => step(active - 1)}
+                    >
+                      ← {say("Back", "Peechhe")}
+                    </button>
+                    <button
+                      className="s-story-next"
+                      onClick={() =>
+                        active < 2
+                          ? step(active + 1)
+                          : (tutor.stop(), setMode("quiz"))
+                      }
+                    >
+                      {active < 2
+                        ? say("Next Step →", "Agla step →")
+                        : say(
+                            "Test Yourself on This Chapter →",
+                            "Is chapter ka challenge →",
+                          )}
+                    </button>
+                  </div>
+                  {simple && (
+                    <aside
+                      className="s-topic-simple"
+                      aria-label="Simple step analogy"
+                    >
+                      <strong>
+                        {say("Think of it like this…", "Aise socho…")}
+                      </strong>
+                      <p>{lesson.steps[active].analogy[language]}</p>
+                    </aside>
+                  )}
+                  {active < 2 && (
+                    <button
+                      className="s-story-test"
+                      onClick={() => {
+                        tutor.stop();
+                        setMode("quiz");
+                      }}
+                    >
+                      {say(
+                        "Test Yourself on This Chapter →",
+                        "Is chapter ka challenge →",
+                      )}
+                    </button>
+                  )}
+                  {((session.grade === 6 && lesson.kind === "water") ||
+                    (session.grade === 7 && lesson.kind === "balance") ||
+                    (session.grade === 8 && lesson.kind === "circuit")) && (
+                    <div className="s-chapter-simulation">
+                      <button
+                        aria-expanded={simulation}
+                        onClick={() => setSimulation(!simulation)}
+                      >
+                        {simulation ? "−" : "+"}{" "}
+                        {say("Try it yourself: ", "Khud aazmao: ")}
+                        {session.grade === 6
+                          ? "Monsoon Dam & Flood Gates"
+                          : session.grade === 7
+                            ? "Eco-market pricing"
+                            : "Smart power grid"}
+                      </button>
+                      {simulation && <ConceptCreationLab embedded />}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <fieldset className="s-topic-quiz">
+                    <legend>
+                      {say(
+                        "Your real-life challenge",
+                        "Tumhara real-life challenge",
+                      )}
+                    </legend>
+                    <p>{lesson.quiz.question[language]}</p>
+                    {lesson.quiz.options.map((option, i) => (
+                      <button
+                        type="button"
+                        key={i}
+                        aria-pressed={answer === i}
+                        className={
+                          answer === i
+                            ? i === lesson.quiz.correct
+                              ? "is-correct"
+                              : "is-retry"
+                            : ""
+                        }
+                        onClick={() => setAnswer(i)}
+                      >
+                        {option[language]}
+                      </button>
+                    ))}
+                    {answer !== null && (
+                      <p role="status">
+                        <strong>
+                          {answer === lesson.quiz.correct
+                            ? say("That’s it! ", "Sahi! ")
+                            : say("Not quite. ", "Thoda aur socho. ")}
+                        </strong>
+                        {lesson.quiz.explanation[language]}
+                      </p>
+                    )}
+                    <small>
+                      Practice only · no changes to existing quiz scores or
+                      rewards.
+                    </small>
+                  </fieldset>
+                  <button
+                    className="s-story-test"
+                    onClick={() => setMode("learn")}
+                  >
+                    ← {say("Back to the animation", "Animation par waapas")}
+                  </button>
+                </>
+              )}
             </motion.div>
           </AnimatePresence>
-          <div className="s-topic-step-actions">
-            <button disabled={active === 0} onClick={() => step(active - 1)}>
-              ← {say("Previous", "Peechhe")}
-            </button>
-            <button disabled={active === 2} onClick={() => step(active + 1)}>
-              {say("Next step", "Agla step")} →
-            </button>
-            <button
-              onClick={() => {
-                tutor.pause();
-                setSimple(true);
-              }}
-            >
-              {say(
-                "Wait, explain this step simply",
-                "Ruko, yeh step simple samjhao",
-              )}
-            </button>
-          </div>
-          {simple && (
-            <aside className="s-topic-simple" aria-label="Simple step analogy">
-              <strong>{say("Think of it like this…", "Aise socho…")}</strong>
-              <p>{lesson.steps[active].analogy[language]}</p>
-            </aside>
-          )}
-          <fieldset className="s-topic-quiz">
-            <legend>
-              {say("One-click quick check", "Ek-click quick check")}
-            </legend>
-            <p>{lesson.quiz.question[language]}</p>
-            {lesson.quiz.options.map((option, i) => (
-              <button
-                type="button"
-                key={i}
-                aria-pressed={answer === i}
-                onClick={() => setAnswer(i)}
-              >
-                {option[language]}
-              </button>
-            ))}
-            {answer !== null && (
-              <p role="status">
-                <strong>
-                  {answer === lesson.quiz.correct
-                    ? say("That’s it! ", "Sahi! ")
-                    : say("Not quite. ", "Thoda aur socho. ")}
-                </strong>
-                {lesson.quiz.explanation[language]}
-              </p>
+          <small className="s-story-footnote">
+            {say(
+              "Concept model · not to scale. Browser voices depend on your device; text always works.",
+              "Concept model · scale par nahi. Browser voice device par depend karti hai; text hamesha available hai.",
             )}
-            <small>
-              Practice only · no changes to existing quiz scores or rewards.
-            </small>
-          </fieldset>
+          </small>
         </article>
       </div>
     </section>

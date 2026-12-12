@@ -75,6 +75,7 @@ export function useBrowserTutor() {
     start: number,
     lang: "en" | "hi",
     onStep: (step: number) => void,
+    singleStep = false,
   ) {
     if (!supported) {
       setNotice(
@@ -104,7 +105,7 @@ export function useBrowserTutor() {
       utterance.rate = 0.9;
       utterance.onend = () => {
         if (generation.current !== id) return;
-        if (step < 2) speak(step + 1);
+        if (!singleStep && step < 2) speak(step + 1);
         else {
           ownsSpeech.current = false;
           setPlaying(false);
