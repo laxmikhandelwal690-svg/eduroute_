@@ -33,5 +33,8 @@ export function getGradeTier(grade: number): GradeTier {
   return grade <= 8 ? "junior" : grade <= 10 ? "decider" : "senior";
 }
 export function canAccessSchoolPage(grade: number, page: string): boolean {
+  if (!Number.isInteger(grade) || grade < 6 || grade > 12) return false;
+  if (page === "lab" || page === "portfolio") return true;
+  if (page === "practice") return grade <= 10;
   return tierConfig[getGradeTier(grade)].tabs.some((tab) => tab.path === page);
 }

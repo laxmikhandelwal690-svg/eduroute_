@@ -49,28 +49,6 @@ export default function ScenarioQuiz() {
           {complete ? "5 / 5 complete" : `CARD ${index + 1} / 5`}
         </span>
       </div>
-      {junior && (
-        <div
-          className="s-language-toggle"
-          role="group"
-          aria-label="Scenario language"
-        >
-          <button
-            type="button"
-            aria-pressed={!hinglish}
-            onClick={() => update({ language: "en" })}
-          >
-            English
-          </button>
-          <button
-            type="button"
-            aria-pressed={hinglish}
-            onClick={() => update({ language: "hinglish" })}
-          >
-            Hinglish
-          </button>
-        </div>
-      )}
       <div className="s-progress">
         {scenarios.map((_, i) => (
           <button

@@ -1,0 +1,54 @@
+/* Adapted from the supplied dashboard reference; existing routes/state remain owners. */
+.school-app.school-junior[data-grade] {
+  background-image: none;
+}
+.school-app.school-junior ::selection {
+  background: #fde68a;
+  color: #283c38;
+}
+@media (min-width: 901px) {
+  .school-app.school-junior .s-header {
+    background: #f6f3ec;
+    border: 1px solid #e7e2d8;
+    box-shadow: 0 8px 32px -20px #6e665b38;
+  }
+}
+.school-app.school-junior .s-desk-language {
+  border-radius: 999px;
+  padding: 4px;
+  background: #eae9e1;
+}
+.school-app.school-junior .s-desk-language button {
+  border-radius: 999px;
+}
+.school-app.school-junior .s-desk-language button[aria-pressed="true"] {
+  background: #fffdf8;
+  box-shadow: 0 2px 6px #53605612;
+}
+.school-app.school-junior .s-reset-booth {
+  min-height: 38px;
+  border-radius: 12px;
+  background: #fffdf9;
+}
+.school-app.school-junior .s-nav > a {
+  min-height: 48px;
+}
+.school-app.school-junior .s-nav > a:hover {
+  color: #256a54;
+  background: #e8eee4aa;
+  border-radius: 14px;
+}
+.school-app.school-junior .s-nav > a.active:hover {
+  background: transparent;
+}
+.school-app.school-junior .s-home-world .s-world-canvas {
+  filter: drop-shadow(0 12px 10px #48635312);
+}
+@media (forced-colors: active) {
+  .school-app.school-junior .s-header {
+    border-color: CanvasText;
+  }
+  .school-app.school-junior .s-desk-language button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
