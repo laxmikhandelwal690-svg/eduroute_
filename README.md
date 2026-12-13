@@ -471,3 +471,21 @@ Verified against the production build: new `school-storyboard.browser.mjs` (thre
 Adapted the supplied partial React/R3F dashboard into the existing junior dashboard, not a second disconnected demo. `JuniorPlayfulProps.tsx` contains local rounded-console, orange-finned rocket, open amber storybook, animated-propeller drone, orbiting atom and rounded VR meshes. Current groups follow that reference: Class 6 console/rocket/book, Class 7 drone/book/rocket, Class 8 VR/atom/drone (superseding the earlier four-toy groups). Rounded-box radii fit the actual thicknesses. Existing low-power Canvas has a valid camera, warm key/mint fill lighting and no external Environment/HDR dependency. Floats, bounded pointer parallax, grade switching, context-loss fallback, hidden-tab/reduced-motion unmount and persisted effects switch remain intact.
 
 `school-junior-playful.css` adds the reference's plain warm-paper background, cream dock and pill language controls, with junior-only scope. Decorative toys remain confined to the dashboard hero rather than a fixed overlay above readable lesson/quiz text. No monolithic local `activeNav` or demo-only reset replaces the real router, progress or reset controls. The chapter/storyboard cleanup stays in place; junior portfolio links use Skill Passport. Production build, updated soft browser regression (including explicit grade-prop groups), storyboard regression and 41 model/endpoint checks pass; no School-specific TypeScript diagnostics. Existing unrelated project diagnostics remain.
+
+### School AI: xAI Grok + Google Gemini + existing Groq
+
+Both `POST /api/school-buddy` and `POST /api/school-visual-lesson` now use the School-only server adapter `netlify/functions/_lib/schoolAi.js`. College/general Buddy integration is unchanged. **Grok (xAI) and Groq are different services.**
+
+Set these in your deployment's server/function environment (never browser `VITE_` variables, never commit actual keys):
+
+| Provider selection | Required secret | Optional School model override (default) |
+| --- | --- | --- |
+| `SCHOOL_AI_PROVIDER=grok` | `XAI_API_KEY` | `GROK_SCHOOL_MODEL` (`grok-3-mini`) |
+| `SCHOOL_AI_PROVIDER=gemini` | `GEMINI_API_KEY` | `GEMINI_SCHOOL_MODEL` (`gemini-2.5-flash`) |
+| `SCHOOL_AI_PROVIDER=groq` | `GROQ_API_KEY` | `GROQ_SCHOOL_MODEL` (`llama-3.3-70b-versatile`) |
+
+`SCHOOL_AI_PROVIDER=auto` (default) selects the first configured key in **Groq → Grok → Gemini** order, preserving existing deployments. Use an explicit provider when multiple keys exist. Each request goes to one provider only: there is no cross-company retry/failover. Provider API usage/billing, supported models and quotas depend on your account. Defaults are configurable, not a guarantee of availability.
+
+Grok/Groq use server-authenticated chat completions; Gemini uses `generateContent`, `systemInstruction` and JSON response mode for structured lessons. Gemini credentials go in `x-goog-api-key`, not URLs. Thinking parts are excluded from visible responses, safety-blocked/empty responses fail safely, and lesson JSON still passes the existing strict bilingual schema. Existing grade/size validation, 3.4s Buddy / 6s lesson aborts and labelled offline fallback remain. Explicit invalid provider or missing credentials return generic unavailability, not provider error bodies or secrets. Redeploy/restart functions after setting environment variables. Plain Vite does not run server functions.
+
+Validation: 42 tests pass, including mocked request/response contracts for all three providers on both endpoints, invalid configuration, explicit-provider isolation, Gemini safety blocking, malformed lessons, rate limits, secret non-disclosure and offline failures. Production build passes. **No real provider call or deployed-key verification was performed**; the sandbox cannot reach provider API hosts and no keys were supplied. Public production deployment still needs distributed abuse/rate limiting, cost controls and a child-data/privacy review; provider wiring alone does not supply those protections.

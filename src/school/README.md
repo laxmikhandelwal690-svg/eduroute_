@@ -71,9 +71,9 @@ The existing `eduroute-school-demo-v1` localStorage key stores grade, quiz answe
 
 ## Buddy and deployment
 
-`POST /api/school-buddy` maps through Netlify's existing `/api/*` rewrite. Configure `GROQ_API_KEY` only server-side, optionally `GROQ_SCHOOL_MODEL`. The function has a 3.4-second upstream timeout; the browser has a four-second total fetch/parse deadline. Missing keys, network errors, invalid replies and timeouts use explicitly labelled pre-cached guidance. The offline debate score is a disclosed keyword rubric.
+`POST /api/school-buddy` maps through Netlify's existing `/api/*` rewrite. Configure a School AI provider only server-side: `SCHOOL_AI_PROVIDER=grok` with `XAI_API_KEY`, `gemini` with `GEMINI_API_KEY`, or `groq` with `GROQ_API_KEY`. Optional model overrides are `GROK_SCHOOL_MODEL`, `GEMINI_SCHOOL_MODEL` and `GROQ_SCHOOL_MODEL`. With `auto` (default), the first configured key wins in Groq → Grok → Gemini order. An explicitly selected missing/invalid provider fails closed. The function has a 3.4-second upstream timeout; the browser has a four-second total fetch/parse deadline. Missing keys, network errors, invalid replies and timeouts use explicitly labelled pre-cached guidance. The offline debate score is a disclosed keyword rubric.
 
-Vite alone does not execute Netlify functions; offline guidance is expected locally and on hosts without this handler. No provider call was made during implementation validation. Messages are not saved by this function, but live requests send message, grade and stream to Groq; the UI discloses this and warns against personal details. Real consent, safeguarding, moderation, distributed API abuse protection and provider privacy review remain production work.
+Vite alone does not execute Netlify functions; offline guidance is expected locally and on hosts without this handler. No provider call was made during implementation validation. Messages are not saved by this function, but live requests send message, grade and stream to the configured AI provider; the UI discloses this and warns against personal details. Real consent, safeguarding, moderation, distributed API abuse protection and provider privacy review remain production work.
 
 ## Judge walkthrough
 
